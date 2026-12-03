@@ -295,3 +295,4 @@ textarea{min-height:120px;resize:vertical}
 .kstat b.na{font-size:13.5px;font-weight:600;color:var(--teal-d)}
 @media(max-width:980px){.kgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.kcard{grid-template-columns:minmax(0,1fr)}.kimg{align-self:stretch}}
+.kdate{font-size:13px;color:var(--muted);margin:-4px 0 10px}

@@ -54,52 +54,13 @@
   ],
   "campaigns": [
     {
-      "url": "https://kitabisa.com/campaign/putussekolahbogor",
-      "platform": "Kitabisa",
-      "organizer": "Yayasan Lentera Visioner Indonesia",
-      "title": "Bantu Rafli, Pengemis Cilik dan Putus Sekolah Lain",
-      "image": "campaigns/putussekolahbogor.jpg",
-      "raised": "Rp5.234.773"
-    },
-    {
-      "url": "https://kitabisa.com/campaign/putussekolahipb",
-      "platform": "Kitabisa",
-      "organizer": "Yayasan Lentera Visioner Indonesia",
-      "title": "Terancam Kembali Putus Sekolah - Anak Jalanan IPB",
-      "image": "campaigns/putussekolahipb.jpg",
-      "raised": "Rp19.914.634"
-    },
-    {
-      "url": "https://kitabisa.com/campaign/pemulungcilkipb",
-      "platform": "Kitabisa",
-      "organizer": "Yayasan Lentera Visioner Indonesia",
-      "title": "Terancam Runtuh! Deri Menabung Dari Sampah di IPB",
-      "image": "campaigns/pemulungcilkipb.jpg",
-      "raised": "Rp4.636.644"
-    },
-    {
-      "url": "https://www.kitabisa.com/putussekolah2021",
-      "platform": "Kitabisa",
-      "organizer": "Yayasan Lentera Visioner Indonesia",
-      "title": "Bantu Kuatkan Raka dan Anak Putus Sekolah Lainnya",
-      "image": "campaigns/putussekolah2021.jpg",
-      "raised": ""
-    },
-    {
       "url": "https://kitabisa.com/campaign/unterbaikputussekolah",
       "platform": "Kitabisa",
       "organizer": "Yayasan Lentera Visioner Indonesia",
       "title": "Nilai UN Tertinggi, Sekolah Terhenti. Bantu Apri!",
       "image": "campaigns/unterbaikputussekolah.jpg",
-      "raised": ""
-    },
-    {
-      "url": "https://kitabisa.com/campaign/bantuayahpengamen",
-      "platform": "Kitabisa",
-      "organizer": "Yayasan Lentera Visioner Indonesia",
-      "title": "Kepala Retak & Electric-Injury, Bantu Ayah Pengamen",
-      "image": "campaigns/bantuayahpengamen.jpg",
-      "raised": ""
+      "raised": "",
+      "start": "2025-06-29"
     },
     {
       "url": "https://kitabisa.com/campaign/salambantubeasiswa",
@@ -107,7 +68,17 @@
       "organizer": "Salam Setara",
       "title": "Peduli Pendidikan! Bantu Bunga Lanjutkan Meraih Cita-Cita",
       "image": "campaigns/salambantubeasiswa.jpg",
-      "raised": ""
+      "raised": "",
+      "start": "2023-02-17"
+    },
+    {
+      "url": "https://kitabisa.com/campaign/bantuayahpengamen",
+      "platform": "Kitabisa",
+      "organizer": "Yayasan Lentera Visioner Indonesia",
+      "title": "Kepala Retak & Electric-Injury, Bantu Ayah Pengamen",
+      "image": "campaigns/bantuayahpengamen.jpg",
+      "raised": "",
+      "start": "2022-07-25"
     },
     {
       "url": "https://aksisosial.id/campaign/detail/66/beasiswa-untuk-anak-putus-sekolah-bogor",
@@ -115,7 +86,44 @@
       "organizer": "Bakrie Amanah",
       "title": "Beasiswa Untuk Anak Putus Sekolah Bogor",
       "image": "kejar-paket-abc.jpg",
-      "raised": "Rp6.240.543"
+      "raised": "Rp6.240.543",
+      "start": "2022"
+    },
+    {
+      "url": "https://www.kitabisa.com/putussekolah2021",
+      "platform": "Kitabisa",
+      "organizer": "Yayasan Lentera Visioner Indonesia",
+      "title": "Bantu Kuatkan Raka dan Anak Putus Sekolah Lainnya",
+      "image": "campaigns/putussekolah2021.jpg",
+      "raised": "",
+      "start": "2021-08-09"
+    },
+    {
+      "url": "https://kitabisa.com/campaign/putussekolahbogor",
+      "platform": "Kitabisa",
+      "organizer": "Yayasan Lentera Visioner Indonesia",
+      "title": "Bantu Rafli, Pengemis Cilik dan Putus Sekolah Lain",
+      "image": "campaigns/putussekolahbogor.jpg",
+      "raised": "Rp5.234.773",
+      "start": "2019-09-13"
+    },
+    {
+      "url": "https://kitabisa.com/campaign/putussekolahipb",
+      "platform": "Kitabisa",
+      "organizer": "Yayasan Lentera Visioner Indonesia",
+      "title": "Terancam Kembali Putus Sekolah - Anak Jalanan IPB",
+      "image": "campaigns/putussekolahipb.jpg",
+      "raised": "Rp19.914.634",
+      "start": "2018-03-05"
+    },
+    {
+      "url": "https://kitabisa.com/campaign/pemulungcilkipb",
+      "platform": "Kitabisa",
+      "organizer": "Yayasan Lentera Visioner Indonesia",
+      "title": "Terancam Runtuh! Deri Menabung Dari Sampah di IPB",
+      "image": "campaigns/pemulungcilkipb.jpg",
+      "raised": "Rp4.636.644",
+      "start": "2017-12-18"
     }
   ]
 }

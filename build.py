@@ -803,7 +803,15 @@ def p_protect(lang, src, alt):
 def p_campaign(lang, src, alt):
     L = lambda en, idn: en if lang == "en" else idn
     A = lambda k: rel(src, out_path(lang, PAGES[k][0]))
-    camps = CFG.get("campaigns", [])
+    camps = sorted(CFG.get("campaigns", []), key=lambda c: c.get("start", ""), reverse=True)  # newest first
+
+    def started(v):
+        if not v:
+            return ""
+        if len(v) == 4:
+            return L(f"Started around {v}", f"Dimulai sekitar {v}")
+        y, m = int(v[:4]), int(v[5:7])
+        return L(f"Started {MONTHS_EN[m - 1]} {y}", f"Dimulai {MONTHS_ID[m - 1]} {y}")
     platforms = sorted({c["platform"] for c in camps})
     ext = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>'
     borders = ["lb", "lb lb-sun", "lb lb-pink", "lb lb-red"]
@@ -816,6 +824,7 @@ def p_campaign(lang, src, alt):
 <div class="kimg"><img src="{rel(src, "assets/img/" + c["image"])}" alt="{E(c["title"])}" loading="lazy"><span class="kplat">{E(c["platform"])}</span></div>
 <div class="kbody"><h3>{E(c["title"])}</h3>
 <p class="korg">{E(c["organizer"])} {check}</p>
+<p class="kdate">{started(c.get("start", ""))}</p>
 <div class="kbar"><i></i></div>
 <div class="kstat">{raised}<div class="r"><span class="muted">Status</span><b>{L("Completed", "Selesai")}</b></div></div></div></a>''')
     cards = "".join(ccard(c) for c in camps)
