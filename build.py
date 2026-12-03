@@ -841,7 +841,7 @@ def p_campaign(lang, src, alt):
 <div class="kgrid">{cards}</div>
 <p class="note" style="margin-top:20px">{L("Campaign pages are managed by each platform. Click a card to read the full story.", "Halaman campaign dikelola oleh masing-masing platform. Klik kartu untuk membaca kisah lengkapnya.")}</p>
 </div></section>
-<section class="cta band" style="background:var(--sun-l)"><div class="wrap center">
+<section class="sec soft"><div class="wrap center">
 <h2>{L("Prefer steady, long-term support?", "Ingin mendukung secara rutin dan jangka panjang?")}</h2>
 <p class="lead" style="margin:0 auto 22px">{L("Campaigns help in urgent moments. Monthly Kakak Visioner support lets us stay with a child until they finish.", "Campaign membantu di saat mendesak. Dukungan bulanan Kakak Visioner membuat kami bisa menemani anak sampai tuntas.")}</p>
 <div class="row" style="justify-content:center"><a class="btn btn-pink" href="{A("kakak")}">{L("Be a Kakak Visioner", "Jadi Kakak Visioner")}</a><a class="btn btn-line" href="{A("blog")}">{L("Read their stories", "Baca kisah mereka")}</a></div>
