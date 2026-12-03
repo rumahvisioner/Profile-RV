@@ -29,7 +29,7 @@ PAGES = {  # key: (file, EN nav label, ID nav label)
     "contact": ("contact-us.html", "Contact Us", "Kontak"),
     "kakak": ("kakak-visioner.html", "Kakak Visioner", "Kakak Visioner"),
     "protect": ("child-protection.html", "Child Protection", "Perlindungan Anak"),
-    "campaign": ("our-campaign.html", "Our Campaign", "Kampanye"),
+    "campaign": ("our-campaign.html", "Our Campaign", "Campaign"),
 }
 NAV = ["home", "who", "programs", "impact", "campaign", "collab", "involved", "blog", "contact"]
 
@@ -346,7 +346,7 @@ def p_home(lang, src, alt):
                "Rumah Visioner memberi pendampingan jangka panjang dan menyeluruh agar anak putus sekolah di Indonesia bisa kembali belajar, tumbuh tangguh, dan menata masa depannya."),
         og="slide-deri.jpg",
         body=f'''
-<section class="slider" aria-roledescription="carousel" aria-label="{L("Rumah Visioner highlights", "Sorotan Rumah Visioner")}" tabindex="0">
+<section class="slider" aria-roledescription="carousel" aria-label="{L("Rumah Visioner highlights", "Highlight Rumah Visioner")}" tabindex="0">
 <div class="slides">{sl}</div>
 <button class="sbtn prev" type="button" aria-label="{L("Previous slide", "Slide sebelumnya")}">‹</button><button class="sbtn next" type="button" aria-label="{L("Next slide", "Slide berikutnya")}">›</button>
 <div class="dots"></div></section>
@@ -361,7 +361,7 @@ def p_home(lang, src, alt):
 </div></div></div></section>
 
 <section class="sec"><div class="wrap">
-<h2>{L("Impact at a Glance", "Dampak Sekilas")}</h2><p class="eyebrow">2017–2025</p>
+<h2>{L("Impact at a Glance", "Dampak dalam Angka")}</h2><p class="eyebrow">2017–2025</p>
 <div class="grid g3">{impact_cards(lang)}</div>
 <p style="margin-top:22px"><a href="{A("impact")}">{L("See our full impact and accountability report →", "Lihat dampak dan laporan akuntabilitas lengkap →")}</a></p>
 </div></section>
@@ -391,7 +391,7 @@ def p_home(lang, src, alt):
 <section class="sec soft"><div class="wrap split">
 <div class="ph" style="aspect-ratio:4/3"><img src="{rel(src, "assets/img/aidah.jpg")}" alt="{L("Beneficiary A. holding her certificate in front of the Rumah Visioner backdrop", "Penerima A. memegang ijazah di depan latar Rumah Visioner")}" loading="lazy" style="object-position:center 30%"></div>
 <div><h2>{L("Become a Kakak Visioner", "Jadi Kakak Visioner")}</h2>
-<p class="lead">{L("Sponsor one child through school with one-on-one support, and receive monthly updates from their mentor.", "Dampingi satu anak sampai lulus lewat program sponsor satu-satu, dan terima kabar perkembangannya setiap bulan dari mentornya.")}</p>
+<p class="lead">{L("Sponsor one child through school with one-on-one support, and receive monthly updates from their mentor.", "Dampingi satu anak sampai lulus lewat program sponsor one-on-one, dan terima kabar perkembangannya setiap bulan dari mentornya.")}</p>
 {quote(L("Seeing his growth and eventually celebrating his high school graduation was incredibly fulfilling.", "Melihat perkembangannya hingga akhirnya merayakan kelulusan SMA-nya adalah pengalaman yang sangat membahagiakan."), "Khalid", L("Kakak Visioner Sponsorship Program 2022–2025", "Program Sponsor Kakak Visioner 2022–2025"), "margin:18px 0 24px")}
 <div class="row"><a class="btn btn-pink" href="{A("kakak")}">{L("Be a Kakak Visioner", "Jadi Kakak Visioner")}</a></div></div>
 </div></section>
@@ -407,7 +407,7 @@ def p_home(lang, src, alt):
 TEAM = [
     ("team-arif.jpg", "Mohamad Arif Pramarta, S.Stat", ("President", "Ketua"), ("Leads organizational strategy, partnerships, and long-term vision.", "Memimpin strategi organisasi, kemitraan, dan visi jangka panjang."),
      [("Director of a Rumah Visioner initiative awarded the Best Project Award at the national level by Inspiring Asia in 2025.", "Direktur inisiatif Rumah Visioner yang meraih Best Project Award tingkat nasional dari Inspiring Asia pada 2025."),
-      ("Recognized as the Best Participant of LEAD Indonesia 2022 at the national level and has served as a judge and speaker in national leadership and education programs.", "Peserta Terbaik LEAD Indonesia 2022 tingkat nasional; pernah menjadi juri dan pembicara di program kepemimpinan dan pendidikan nasional.")]),
+      ("Recognized as the Best Participant of LEAD Indonesia 2022 at the national level and has served as a judge and speaker in national leadership and education programs.", "Best Participant LEAD Indonesia 2022 tingkat nasional; pernah menjadi juri dan pembicara di program kepemimpinan dan pendidikan nasional.")]),
     ("team-reza.jpg", "Muhammad Reza M., S.Mat", ("Foundation Treasurer", "Bendahara Yayasan"), ("Oversees financial governance, reporting, and accountability.", "Mengawasi tata kelola keuangan, pelaporan, dan akuntabilitas."),
      [("Holds a Bachelor’s degree in Mathematics and is currently pursuing a Master’s degree in Accounting with a strong analytical and financial background.", "Sarjana Matematika yang sedang menempuh S2 Akuntansi, dengan latar analitis dan keuangan yang kuat.")]),
     ("team-maitsaa.jpg", "Maitsaa Rifdah, S.Si., M.Si", ("Secretary", "Sekretaris"), None,
@@ -434,15 +434,15 @@ def p_who(lang, src, alt):
     values = [("L", "Lifelong Learning", ("Inspiring continuous growth", "Menginspirasi pertumbuhan tanpa henti")), ("I", "Integrity", ("Upholding honesty and accountability", "Menjunjung kejujuran dan akuntabilitas")),
               ("G", "Gratitude", ("Appreciating every opportunity and contribution", "Menghargai setiap kesempatan dan kontribusi")), ("H", "High Empathy", ("Prioritizing compassion for all stakeholders", "Mengutamakan kepedulian pada semua pihak")),
               ("T", "Transparency", ("Openness in fund management and reporting", "Terbuka dalam pengelolaan dan pelaporan dana")), ("S", "Spirituality", ("Religious character and ethical values", "Karakter religius dan nilai etis"))]
-    achievements = [("Awarded 3rd Place (Best Project) at the Inspiring Asia Micro Film Festival for an impactful short film and social campaign with cross-Asia outreach (2025).", "Juara 3 (Best Project) Inspiring Asia Micro Film Festival untuk film pendek dan kampanye sosial yang menjangkau lintas Asia (2025)."),
+    achievements = [("Awarded 3rd Place (Best Project) at the Inspiring Asia Micro Film Festival for an impactful short film and social campaign with cross-Asia outreach (2025).", "Juara 3 (Best Project) Inspiring Asia Micro Film Festival untuk film pendek dan campaign sosial yang menjangkau lintas Asia (2025)."),
                     ("Selected as a project partner for “Innotalentxcel: AI-Enhanced Empowerment for School Dropout Talents” from Komunitas Uang Kita, Ministry of Finance of Indonesia (2023).", "Terpilih sebagai mitra proyek “Innotalentxcel: AI-Enhanced Empowerment for School Dropout Talents” dari Komunitas Uang Kita, Kementerian Keuangan RI (2023)."),
-                    ("Best Participant in the social project LEAD Indonesia – Underprivileged Children Education Cluster by Bakrie Center Foundation (2022).", "Peserta Terbaik proyek sosial LEAD Indonesia – Klaster Pendidikan Anak Prasejahtera dari Bakrie Center Foundation (2022)."),
-                    ("Top 3 Participants Across All Categories of LEAD Indonesia – Bakrie Center Foundation (2022).", "Top 3 Peserta dari Seluruh Kategori LEAD Indonesia – Bakrie Center Foundation (2022)."),
-                    ("Most Favorite Community at IPB Appreciation Week (2022).", "Komunitas Terfavorit di IPB Appreciation Week (2022)."),
+                    ("Best Participant in the social project LEAD Indonesia – Underprivileged Children Education Cluster by Bakrie Center Foundation (2022).", "Best Participant proyek sosial LEAD Indonesia – Underprivileged Children Education Cluster dari Bakrie Center Foundation (2022)."),
+                    ("Top 3 Participants Across All Categories of LEAD Indonesia – Bakrie Center Foundation (2022).", "Top 3 Participants Across All Categories LEAD Indonesia – Bakrie Center Foundation (2022)."),
+                    ("Most Favorite Community at IPB Appreciation Week (2022).", "Most Favorite Community di IPB Appreciation Week (2022)."),
                     ("Best New Organizer by Campaign.com (2022).", "Best New Organizer dari Campaign.com (2022).")]
     return dict(
         title=L("Who We Are · Rumah Visioner", "Tentang Kami · Rumah Visioner"),
-        desc=L("Vision, mission, theory of change, core values and team of Rumah Visioner, under Lentera Visioner Indonesia Foundation.", "Visi, misi, teori perubahan, nilai, dan pengurus Rumah Visioner di bawah Yayasan Lentera Visioner Indonesia."),
+        desc=L("Vision, mission, theory of change, core values and team of Rumah Visioner, under Lentera Visioner Indonesia Foundation.", "Visi, misi, theory of change, nilai, dan pengurus Rumah Visioner di bawah Yayasan Lentera Visioner Indonesia."),
         og="salman-itb.jpg",
         body=f'''{ptitle(L("Who We Are", "Tentang Kami"))}
 {banner(src, "salman-itb.jpg", L("Rumah Visioner team and beneficiaries holding a banner at Rumah Amal Salman ITB", "Tim dan anak dampingan Rumah Visioner membentangkan spanduk di Rumah Amal Salman ITB"), L("Who We Are", "Tentang Kami"), L("Indonesia With No School Dropouts by 2045.", "Indonesia Tanpa Anak Putus Sekolah pada 2045."))}
@@ -455,7 +455,7 @@ def p_who(lang, src, alt):
 <div class="card lb"><h3>{L("Our Mission", "Misi")}</h3><ul class="muted" style="margin:0;padding-left:20px"><li>{L("Provide financial support for drop-out children to formal education.", "Memberikan dukungan biaya agar anak putus sekolah dapat kembali ke pendidikan formal.")}</li><li>{L("Mentorship program to instill educational character and religious values.", "Menjalankan program mentoring untuk menanamkan karakter belajar dan nilai-nilai keagamaan.")}</li><li>{L("Develop the academic and non-academic potential of beneficiaries.", "Mengembangkan potensi akademik dan nonakademik anak dampingan.")}</li></ul></div>
 </div></div></section>
 <section class="sec teal"><div class="wrap split" style="align-items:start">
-<div><h2>{L("Our Theory of Change", "Teori Perubahan Kami")}</h2><p>{L("We believe that sustainable educational outcomes for dropout school children can only be achieved through long-term and holistic interventions.", "Kami percaya hasil pendidikan yang berkelanjutan bagi anak putus sekolah hanya bisa dicapai lewat intervensi jangka panjang dan menyeluruh.")}</p><p>{L("By integrating educational funding, mentorship, and family assistance, Rumah Visioner creates a safe and nurturing environment where children can rebuild their future with dignity.", "Dengan memadukan pembiayaan pendidikan, mentoring, dan pendampingan keluarga, Rumah Visioner menciptakan lingkungan yang aman dan suportif agar anak bisa menata masa depannya dengan bermartabat.")}</p></div>
+<div><h2>{L("Our Theory of Change", "Theory of Change Kami")}</h2><p>{L("We believe that sustainable educational outcomes for dropout school children can only be achieved through long-term and holistic interventions.", "Kami percaya hasil pendidikan yang berkelanjutan bagi anak putus sekolah hanya bisa dicapai lewat intervensi jangka panjang dan menyeluruh.")}</p><p>{L("By integrating educational funding, mentorship, and family assistance, Rumah Visioner creates a safe and nurturing environment where children can rebuild their future with dignity.", "Dengan memadukan pembiayaan pendidikan, mentoring, dan pendampingan keluarga, Rumah Visioner menciptakan lingkungan yang aman dan suportif agar anak bisa menata masa depannya dengan bermartabat.")}</p></div>
 <div><p style="font-weight:600;color:#fff">{L("Our approach is based on three key principles:", "Pendekatan kami bertumpu pada tiga prinsip:")}</p><ol style="padding-left:22px;margin:0">
 <li style="margin-bottom:12px"><b style="color:#fff">{L("Emotional support:", "Dukungan emosional:")}</b> {L("children require consistent emotional support to remain engaged in education.", "anak membutuhkan dukungan emosional yang konsisten agar tetap terlibat dalam pendidikan.")}</li>
 <li style="margin-bottom:12px"><b style="color:#fff">{L("Personalized mentorship:", "Mentoring personal:")}</b> {L("long-term guidance to build resilience, strengthen motivation, confidence, and life skills.", "bimbingan jangka panjang untuk membangun ketangguhan, motivasi, rasa percaya diri, dan kecakapan hidup.")}</li>
@@ -513,9 +513,9 @@ def p_impact(lang, src, alt):
         desc=L("80+ out-of-school children supported, 10 graduated from high school, IDR 100+ million distributed. Stories, accountability records and reports.", "80+ anak putus sekolah didampingi, 10 lulus SMA, Rp100 juta+ tersalurkan. Cerita, bukti akuntabilitas, dan laporan."),
         og="raka.jpg",
         body=f'''{ptitle(L("Our Social Impact", "Dampak"))}
-{banner(src, "salman-itb.jpg", L("Rumah Visioner team and beneficiaries at Rumah Amal Salman ITB", "Tim dan anak dampingan Rumah Visioner di Rumah Amal Salman ITB"), L("Our Social Impact", "Dampak Kami"), L("Impact at a Glance (2017–2025)", "Dampak Sekilas (2017–2025)"))}
+{banner(src, "salman-itb.jpg", L("Rumah Visioner team and beneficiaries at Rumah Amal Salman ITB", "Tim dan anak dampingan Rumah Visioner di Rumah Amal Salman ITB"), L("Our Social Impact", "Dampak Kami"), L("Impact at a Glance (2017–2025)", "Dampak dalam Angka (2017–2025)"))}
 <section class="sec"><div class="wrap">
-<h2 style="color:var(--ink)">{L("Our Social Impact", "Dampak Kami")}</h2><p class="eyebrow">{L("Impact at a Glance (2017–2025)", "Dampak Sekilas (2017–2025)")}</p>
+<h2 style="color:var(--ink)">{L("Our Social Impact", "Dampak Kami")}</h2><p class="eyebrow">{L("Impact at a Glance (2017–2025)", "Dampak dalam Angka (2017–2025)")}</p>
 <div class="grid g3">{impact_cards(lang)}</div>
 <p class="muted" style="margin-top:24px">{L("Beyond education, we provide complementary family support, including food aid, medical assistance, and home renovation support, ensuring children can focus on learning without being burdened by urgent household challenges.", "Di luar pendidikan, kami juga memberi dukungan bagi keluarga, seperti bantuan pangan, kesehatan, dan renovasi rumah, agar anak bisa fokus belajar tanpa terbebani masalah rumah tangga yang mendesak.")}</p>
 </div></section>
@@ -541,8 +541,8 @@ def p_impact(lang, src, alt):
 <p style="margin-top:8px"><a href="{rel(src, out_path(lang, "child-protection.html"))}">{L("How we protect children’s identity and safety →", "Cara kami melindungi identitas dan keamanan anak →")}</a></p>
 </div></section>
 <section class="sec soft"><div class="wrap split">
-<div class="ph"><img src="{rel(src, "assets/img/impact-report.jpg")}" alt="{L("Cover of the Rumah Visioner impact report", "Sampul laporan dampak Rumah Visioner")}" loading="lazy"></div>
-<div><h2 style="color:var(--ink)">{L("Available Reports", "Laporan")}</h2><p class="lead">{L("Impact Report 2023 (latest published, Indonesian version).", "Laporan Dampak 2023 (terbitan terbaru, berbahasa Indonesia).")}</p><a class="btn btn-pink" href="https://www.canva.com/design/DAF3nuHUElw/vzxeE_MS-rJBrw8uiyXrCg/view">{L("Download Impact Report 2023", "Unduh Laporan Dampak 2023")}</a></div>
+<div class="ph"><img src="{rel(src, "assets/img/impact-report.jpg")}" alt="{L("Cover of the Rumah Visioner impact report", "Sampul impact report Rumah Visioner")}" loading="lazy"></div>
+<div><h2 style="color:var(--ink)">{L("Available Reports", "Laporan")}</h2><p class="lead">{L("Impact Report 2023 (latest published, Indonesian version).", "Impact Report 2023 (terbitan terbaru, berbahasa Indonesia).")}</p><a class="btn btn-pink" href="https://www.canva.com/design/DAF3nuHUElw/vzxeE_MS-rJBrw8uiyXrCg/view">{L("Download Impact Report 2023", "Unduh Impact Report 2023")}</a></div>
 </div></section>''')
 
 
@@ -562,7 +562,7 @@ def p_collab(lang, src, alt):
 </div></section>
 <section class="sec soft"><div class="wrap split">
 {quote(L("We are truly grateful to have collaborated with Rumah Visioner over the past three years. Sharing the same vision to advance education in Indonesia, Rumah Visioner has consistently demonstrated strong commitment and meaningful impact.", "Kami sungguh bersyukur dapat berkolaborasi dengan Rumah Visioner selama tiga tahun terakhir. Dengan visi yang sama untuk memajukan pendidikan Indonesia, Rumah Visioner konsisten menunjukkan komitmen yang kuat dan dampak yang bermakna."), "Ismail", L("Chairman of Permata Foundation · Partner 2019–2025", "Ketua Permata Foundation · Mitra 2019–2025"))}
-<div><h2>{L("Let’s collaborate", "Mari berkolaborasi")}</h2><p class="lead">{L("CSR programs, collective scholarships, campaigns, research, or volunteering: tell us what you have in mind.", "Program CSR, beasiswa kolektif, kampanye, riset, atau kerelawanan: ceritakan rencana Anda.")}</p>
+<div><h2>{L("Let’s collaborate", "Mari berkolaborasi")}</h2><p class="lead">{L("CSR programs, collective scholarships, campaigns, research, or volunteering: tell us what you have in mind.", "Program CSR, beasiswa kolektif, campaign, riset, atau kerelawanan: ceritakan rencana Anda.")}</p>
 <div class="row">{wa_btn(L("Hello Rumah Visioner, I would like to discuss a collaboration.", "Halo Rumah Visioner, saya ingin berdiskusi tentang kolaborasi."), L("Collaboration via WhatsApp", "Kolaborasi lewat WhatsApp"))}<a class="btn btn-line" href="{A("contact")}">{L("Contact form", "Formulir kontak")}</a></div></div>
 </div></section>''')
 
@@ -584,7 +584,7 @@ def p_involved(lang, src, alt):
 <p>{L("The Kakak Visioner Program is a donor-based initiative by Rumah Visioner that supports dropout school children through comprehensive educational assistance and mentorship. Donors help fund education costs, learning materials, and examinations, while beneficiaries receive monthly mentoring and guidance both online and offline.", "Program Kakak Visioner adalah inisiatif berbasis donatur dari Rumah Visioner untuk mendampingi anak putus sekolah lewat bantuan pendidikan dan mentoring yang menyeluruh. Donatur membantu membiayai sekolah, perlengkapan belajar, dan ujian, sementara anak mendapat mentoring dan bimbingan bulanan secara daring maupun luring.")}</p>
 <p>{L("For children who are no longer eligible for formal schooling, the program provides access to Package A, B, or C equivalency education, enabling them to earn high school certificates. Through this program, donors empower children to continue learning, develop essential skills, and build a better future.", "Bagi anak yang sudah tidak bisa kembali ke sekolah formal, program ini membuka akses ke pendidikan kesetaraan Paket A, B, atau C agar mereka bisa memperoleh ijazah. Lewat program ini, donatur membantu anak terus belajar, mengembangkan keterampilan penting, dan membangun masa depan yang lebih baik.")}</p>
 <h3 style="color:var(--teal-d);margin-top:24px">{L("Donor (Kakak Visioner) Testimonial", "Testimoni Donatur (Kakak Visioner)")}</h3>
-{quote(L("I initially joined the one-on-one sponsorship program because I wanted to support a child who was highly motivated to continue school but faced financial barriers. What truly impressed me was how transparent and communicative the process was. I was supported by a dedicated mentor who consistently shared monthly updates on K.’s progress.<br><br>Through this journey, I felt genuinely connected to his educational path. Seeing his growth and eventually celebrating his high school graduation was incredibly fulfilling. I am truly grateful to have been a small part of his journey.", "Awalnya saya ikut program sponsor satu-satu karena ingin membantu anak yang sangat ingin melanjutkan sekolah tetapi terkendala biaya. Yang paling berkesan adalah prosesnya yang transparan dan komunikatif. Saya didampingi mentor yang rutin mengabarkan perkembangan K. setiap bulan.<br><br>Lewat perjalanan ini, saya merasa benar-benar terhubung dengan pendidikannya. Melihat perkembangannya hingga akhirnya merayakan kelulusan SMA-nya adalah pengalaman yang sangat membahagiakan. Saya bersyukur bisa menjadi bagian kecil dari perjalanannya."), "Khalid", L("Kakak Visioner Sponsorship Program 2022–2025", "Program Sponsor Kakak Visioner 2022–2025"), "margin:16px 0 24px")}
+{quote(L("I initially joined the one-on-one sponsorship program because I wanted to support a child who was highly motivated to continue school but faced financial barriers. What truly impressed me was how transparent and communicative the process was. I was supported by a dedicated mentor who consistently shared monthly updates on K.’s progress.<br><br>Through this journey, I felt genuinely connected to his educational path. Seeing his growth and eventually celebrating his high school graduation was incredibly fulfilling. I am truly grateful to have been a small part of his journey.", "Awalnya saya ikut program sponsor one-on-one karena ingin membantu anak yang sangat ingin melanjutkan sekolah tetapi terkendala biaya. Yang paling berkesan adalah prosesnya yang transparan dan komunikatif. Saya didampingi mentor yang rutin mengabarkan perkembangan K. setiap bulan.<br><br>Lewat perjalanan ini, saya merasa benar-benar terhubung dengan pendidikannya. Melihat perkembangannya hingga akhirnya merayakan kelulusan SMA-nya adalah pengalaman yang sangat membahagiakan. Saya bersyukur bisa menjadi bagian kecil dari perjalanannya."), "Khalid", L("Kakak Visioner Sponsorship Program 2022–2025", "Program Sponsor Kakak Visioner 2022–2025"), "margin:16px 0 24px")}
 <div class="row"><a class="btn btn-pink" href="{A("kakak")}">{L("I want to be a “Kakak Visioner”", "Saya ingin jadi “Kakak Visioner”")}</a></div></div>
 </div></section>
 <section class="sec soft"><div class="wrap grid g3">
@@ -608,15 +608,15 @@ def donation_block(lang, src):
 def p_kakak(lang, src, alt):
     L = lambda en, idn: en if lang == "en" else idn
     A = lambda k: rel(src, out_path(lang, PAGES[k][0]))
-    opts = [("sponsor", L("Sponsor one child", "Sponsor satu anak"), L("One-on-one sponsorship with monthly mentor updates.", "Sponsor satu-satu dengan kabar bulanan dari mentor.")),
+    opts = [("sponsor", L("Sponsor one child", "Sponsor satu anak"), L("One-on-one sponsorship with monthly mentor updates.", "Sponsor one-on-one dengan update bulanan dari mentor.")),
             ("monthly", L("Contribute monthly", "Donasi bulanan"), L("Any amount, pooled to support children in the program.", "Nominal bebas, dihimpun untuk anak-anak dalam program.")),
             ("group", L("Group or company", "Kelompok atau perusahaan"), L("Sponsor several children together.", "Sponsori beberapa anak sekaligus."))]
     radios = "".join(f'<label class="opt"><input type="radio" name="type" value="{E(t)}"{" checked" if i == 0 else ""}><span><b>{t}</b><span>{d}</span></span></label>' for i, (k, t, d) in enumerate(opts))
     return dict(
         title=L("Be a Kakak Visioner · Rumah Visioner", "Jadi Kakak Visioner · Rumah Visioner"),
-        desc=L("Sponsor an out-of-school child through one-on-one support and receive monthly updates from their mentor. Join the Kakak Visioner program.", "Dampingi satu anak putus sekolah lewat sponsor satu-satu dan terima kabar bulanan dari mentornya. Bergabung dengan program Kakak Visioner."),
+        desc=L("Sponsor an out-of-school child through one-on-one support and receive monthly updates from their mentor. Join the Kakak Visioner program.", "Dampingi satu anak putus sekolah lewat sponsor one-on-one dan terima update bulanan dari mentornya. Bergabung dengan program Kakak Visioner."),
         og="slide-deri.jpg",
-        body=f'''{banner(src, "slide-deri.jpg", L("Beneficiary D. holding his certificate", "Penerima D. memegang ijazah"), L("Be a Kakak Visioner", "Jadi Kakak Visioner"), L("Sponsor a child’s journey back to school with one-on-one support, and follow their progress through monthly updates from a dedicated mentor.", "Dampingi perjalanan seorang anak kembali belajar lewat sponsor satu-satu, dan ikuti perkembangannya lewat kabar bulanan dari mentornya."), tag="h1", extra=f'<div class="row" style="margin-top:22px"><a class="btn btn-pink" href="#join">{L("Join now", "Daftar sekarang")}</a><a class="btn btn-white" href="#how">{L("How it works", "Cara kerjanya")}</a></div>')}
+        body=f'''{banner(src, "slide-deri.jpg", L("Beneficiary D. holding his certificate", "Penerima D. memegang ijazah"), L("Be a Kakak Visioner", "Jadi Kakak Visioner"), L("Sponsor a child’s journey back to school with one-on-one support, and follow their progress through monthly updates from a dedicated mentor.", "Dampingi perjalanan seorang anak kembali belajar lewat sponsor one-on-one, dan ikuti perkembangannya lewat update bulanan dari mentornya."), tag="h1", extra=f'<div class="row" style="margin-top:22px"><a class="btn btn-pink" href="#join">{L("Join now", "Daftar sekarang")}</a><a class="btn btn-white" href="#how">{L("How it works", "Cara kerjanya")}</a></div>')}
 <section class="sec"><div class="wrap split" style="align-items:start">
 <div><h2>{L("What is Kakak Visioner?", "Apa itu Kakak Visioner?")}</h2>
 <p>{L("The Kakak Visioner Program is a donor-based initiative by Rumah Visioner that supports dropout school children through comprehensive educational assistance and mentorship.", "Program Kakak Visioner adalah inisiatif berbasis donatur dari Rumah Visioner untuk mendampingi anak putus sekolah lewat bantuan pendidikan dan mentoring yang menyeluruh.")}</p>
@@ -625,7 +625,7 @@ def p_kakak(lang, src, alt):
 <div class="card lb lb-sun"><h3>{L("Education costs", "Biaya pendidikan")}</h3><p class="muted">{L("Tuition, exam fees, uniforms, books and transportation.", "SPP, ujian, seragam, buku, dan transportasi.")}</p></div>
 <div class="card lb"><h3>{L("Monthly mentoring", "Mentoring bulanan")}</h3><p class="muted">{L("A dedicated mentor, online and offline.", "Mentor pribadi, daring dan luring.")}</p></div>
 <div class="card lb lb-pink"><h3>{L("Package A, B, C", "Paket A, B, C")}</h3><p class="muted">{L("A path to a certificate for children past school age.", "Jalan menuju ijazah bagi anak yang melewati usia sekolah.")}</p></div>
-<div class="card lb lb-red"><h3>{L("Monthly updates", "Kabar bulanan")}</h3><p class="muted">{L("Progress shared with you by the child’s mentor.", "Perkembangan anak dikabarkan langsung oleh mentornya.")}</p></div>
+<div class="card lb lb-red"><h3>{L("Monthly updates", "Update bulanan")}</h3><p class="muted">{L("Progress shared with you by the child’s mentor.", "Perkembangan anak dikabarkan langsung oleh mentornya.")}</p></div>
 </div></div></section>
 <section class="sec soft"><div class="wrap">
 <h2>{L("What one child’s school year has cost", "Berapa biaya satu tahun ajaran per anak")}</h2>
@@ -639,7 +639,7 @@ def p_kakak(lang, src, alt):
 <li><div><h3>{L("Register", "Daftar")}</h3><p class="muted">{L("Fill in the form. It opens a WhatsApp message to our team.", "Isi formulir. Formulir akan membuka pesan WhatsApp ke tim kami.")}</p></div></li>
 <li><div><h3>{L("Meet your child’s story", "Kenali kisah anak yang Anda dampingi")}</h3><p class="muted">{L("Our team discusses the child you will support, the plan and your contribution.", "Tim kami menjelaskan anak yang akan Anda dampingi, rencananya, dan besaran kontribusi.")}</p></div></li>
 <li><div><h3>{L("Give monthly", "Berdonasi rutin")}</h3><p class="muted">{L("Your contribution goes to the child’s education and mentoring.", "Kontribusi Anda dipakai untuk pendidikan dan mentoring anak.")}</p></div></li>
-<li><div><h3>{L("Follow their progress", "Ikuti perkembangannya")}</h3><p class="muted">{L("Receive monthly updates from the child’s mentor, up to milestones like graduation.", "Terima kabar bulanan dari mentor, hingga momen penting seperti kelulusan.")}</p></div></li>
+<li><div><h3>{L("Follow their progress", "Ikuti perkembangannya")}</h3><p class="muted">{L("Receive monthly updates from the child’s mentor, up to milestones like graduation.", "Terima update bulanan dari mentor, hingga momen penting seperti kelulusan.")}</p></div></li>
 </ol>
 {quote(L("What truly impressed me was how transparent and communicative the process was. I was supported by a dedicated mentor who consistently shared monthly updates on K.’s progress.", "Yang paling berkesan adalah prosesnya yang transparan dan komunikatif. Saya didampingi mentor yang rutin mengabarkan perkembangan K. setiap bulan."), "Khalid", L("Kakak Visioner Sponsorship Program 2022–2025", "Program Sponsor Kakak Visioner 2022–2025"), "margin-top:32px")}
 </div>
@@ -829,21 +829,21 @@ def p_campaign(lang, src, alt):
 <div class="kstat">{raised}<div class="r"><span class="muted">Status</span><b>{L("Completed", "Selesai")}</b></div></div></div></a>''')
     cards = "".join(ccard(c) for c in camps)
     return dict(
-        title=L("Our Campaign · Rumah Visioner", "Kampanye · Rumah Visioner"),
-        desc=L("Fundraising campaigns Rumah Visioner has run to help out-of-school children back to education.", "Kampanye penggalangan dana yang pernah dijalankan Rumah Visioner untuk membantu anak putus sekolah kembali belajar."),
+        title=L("Our Campaign · Rumah Visioner", "Campaign · Rumah Visioner"),
+        desc=L("Fundraising campaigns Rumah Visioner has run to help out-of-school children back to education.", "Campaign penggalangan dana yang pernah dijalankan Rumah Visioner untuk membantu anak putus sekolah kembali belajar."),
         og="kelas-mentoring.jpg",
-        body=f'''{ptitle(L("Our Campaign", "Kampanye"))}
-{banner(src, "kelas-mentoring.jpg", L("A Rumah Visioner mentoring class", "Kelas mentoring Rumah Visioner"), L("Every campaign is a child’s story", "Setiap kampanye adalah kisah seorang anak"), L("Since 2017 we have told the stories of children we support to raise funds for their education and their families.", "Sejak 2017 kami mengangkat kisah anak-anak dampingan untuk menggalang dana bagi pendidikan dan keluarga mereka."))}
+        body=f'''{ptitle(L("Our Campaign", "Campaign"))}
+{banner(src, "kelas-mentoring.jpg", L("A Rumah Visioner mentoring class", "Kelas mentoring Rumah Visioner"), L("Every campaign is a child’s story", "Setiap campaign adalah kisah seorang anak"), L("Since 2017 we have told the stories of children we support to raise funds for their education and their families.", "Sejak 2017 kami mengangkat kisah anak-anak dampingan untuk menggalang dana bagi pendidikan dan keluarga mereka."))}
 <section class="sec"><div class="wrap">
 <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:24px">
-<div><h2 style="margin:0">{L("Campaigns we have run", "Kampanye yang pernah kami jalankan")}</h2>
-<p class="muted" style="margin:6px 0 0">{len(camps)} {L("campaigns", "kampanye")} · {", ".join(platforms)}</p></div></div>
+<div><h2 style="margin:0">{L("Campaigns we have run", "Campaign yang pernah kami jalankan")}</h2>
+<p class="muted" style="margin:6px 0 0">{len(camps)} {L("campaigns", "campaign")} · {", ".join(platforms)}</p></div></div>
 <div class="kgrid">{cards}</div>
-<p class="note" style="margin-top:20px">{L("Campaign pages are managed by each platform. Click a card to read the full story.", "Halaman kampanye dikelola oleh masing-masing platform. Klik kartu untuk membaca kisah lengkapnya.")}</p>
+<p class="note" style="margin-top:20px">{L("Campaign pages are managed by each platform. Click a card to read the full story.", "Halaman campaign dikelola oleh masing-masing platform. Klik kartu untuk membaca kisah lengkapnya.")}</p>
 </div></section>
 <section class="cta band" style="background:var(--sun-l)"><div class="wrap center">
 <h2>{L("Prefer steady, long-term support?", "Ingin mendukung secara rutin dan jangka panjang?")}</h2>
-<p class="lead" style="margin:0 auto 22px">{L("Campaigns help in urgent moments. Monthly Kakak Visioner support lets us stay with a child until they finish.", "Kampanye membantu di saat mendesak. Dukungan bulanan Kakak Visioner membuat kami bisa menemani anak sampai tuntas.")}</p>
+<p class="lead" style="margin:0 auto 22px">{L("Campaigns help in urgent moments. Monthly Kakak Visioner support lets us stay with a child until they finish.", "Campaign membantu di saat mendesak. Dukungan bulanan Kakak Visioner membuat kami bisa menemani anak sampai tuntas.")}</p>
 <div class="row" style="justify-content:center"><a class="btn btn-pink" href="{A("kakak")}">{L("Be a Kakak Visioner", "Jadi Kakak Visioner")}</a><a class="btn btn-line" href="{A("blog")}">{L("Read their stories", "Baca kisah mereka")}</a></div>
 </div></section>''')
 
