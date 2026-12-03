@@ -168,7 +168,7 @@ def footer(lang, src):
 <a class="wa-float" href="{E(wa(hello))}" aria-label="{L("Chat on WhatsApp", "Chat lewat WhatsApp")}">{WA_SVG}</a>'''
 
 
-def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg"):
+def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg", schema=None):
     L = lambda en, idn: en if lang == "en" else idn
     en_url = SITE + "/" + (src if lang == "en" else alt_src)
     id_url = SITE + "/" + (src if lang == "id" else alt_src)
@@ -199,6 +199,7 @@ def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg"):
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel(src, "assets/css/style.css")}">
 {analytics}
+{('<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace("</", "<\\/") + '</script>') if schema else ""}
 </head>
 <body data-page="{key}">
 {header(lang, key, src, alt_src)}
@@ -279,13 +280,19 @@ def gallery(src, imgs, label, lang):
     return f'<div data-gal><div class="galctl"><button type="button" data-dir="-1" aria-label="{prev}">‹</button><button type="button" data-dir="1" aria-label="{nxt}">›</button></div><div class="gal" aria-label="{E(label)}">{items}</div></div>'
 
 
-PARTNERS = [("komdigi", "Komdigi"), ("inspiring-asia", "Inspiring Asia"), ("gnfi", "Good News From Indonesia"), ("fisib-unpak", "FISIB Universitas Pakuan"),
-            ("dinsos-bogor", "Dinas Sosial Kota Bogor"), ("rri", "Radio Republik Indonesia"), ("mafindo", "MAFINDO"), ("pondok-inspirasi", "Pondok Inspirasi Foundation"),
-            ("bakrie-center", "Bakrie Center Foundation"), ("dunia-lebih-baik", "Yayasan Dunia Lebih Baik (Campaign.com)"), ("laz-ummul-quro", "LAZ Ummul Quro"), ("bogor-ngariung", "Bogor Ngariung")]
+# (logo file, name, official website or "" when none could be verified)
+PARTNERS = [("komdigi", "Komdigi", "https://www.komdigi.go.id"), ("inspiring-asia", "Inspiring Asia", "https://inspiringasia.org"),
+            ("gnfi", "Good News From Indonesia", "https://www.goodnewsfromindonesia.id"), ("fisib-unpak", "FISIB Universitas Pakuan", "https://fisib.unpak.ac.id"),
+            ("dinsos-bogor", "Dinas Sosial Kota Bogor", ""), ("rri", "Radio Republik Indonesia", "https://www.rri.co.id"), ("mafindo", "MAFINDO", "https://mafindo.or.id"),
+            ("pondok-inspirasi", "Pondok Inspirasi Foundation", ""), ("bakrie-center", "Bakrie Center Foundation", "https://bcf.or.id"),
+            ("dunia-lebih-baik", "Yayasan Dunia Lebih Baik (Campaign.com)", "https://www.campaign.com"), ("laz-ummul-quro", "LAZ Ummul Quro", ""), ("bogor-ngariung", "Bogor Ngariung", "")]
 
 
 def partners(src):
-    return '<div class="partners">' + "".join(f'<div><img src="{rel(src, "assets/img/partners/" + f + ".jpg")}" alt="{E(n)}" title="{E(n)}" loading="lazy"></div>' for f, n in PARTNERS) + "</div>"
+    def one(f, n, u):
+        img = f'<img src="{rel(src, "assets/img/partners/" + f + ".jpg")}" alt="{E(n)}" title="{E(n)}" loading="lazy">'
+        return f'<a href="{E(u)}" target="_blank" rel="noopener" aria-label="{E(n)}">{img}</a>' if u else f'<div>{img}</div>'
+    return '<div class="partners">' + "".join(one(*x) for x in PARTNERS) + "</div>"
 
 
 # Child identity outside the blog: initials only
@@ -388,7 +395,12 @@ def p_home(lang, src, alt):
 <div class="grid g3">{latest}</div>
 </div></section>
 
-<section class="sec soft"><div class="wrap split">
+<section class="sec soft"><div class="wrap">
+<div class="row" style="justify-content:space-between;margin-bottom:24px"><div><h2 style="margin:0">{L("Our Campaigns", "Campaign Kami")}</h2><p class="muted" style="margin:6px 0 0">{L("Children’s stories we have raised funds for since 2017.", "Kisah anak-anak yang pernah kami galang dananya sejak 2017.")}</p></div><a class="btn btn-line btn-sm" href="{A("campaign")}">{L("See all campaigns", "Lihat semua campaign")}</a></div>
+<div class="kgrid kgrid3">{"".join(campaign_card(c, lang, src) for c in sorted(CFG.get("campaigns", []), key=lambda c: c.get("start", ""), reverse=True)[:3])}</div>
+</div></section>
+
+<section class="sec"><div class="wrap split">
 <div class="ph" style="aspect-ratio:4/3"><img src="{rel(src, "assets/img/aidah.jpg")}" alt="{L("Beneficiary A. holding her certificate in front of the Rumah Visioner backdrop", "Penerima A. memegang ijazah di depan latar Rumah Visioner")}" loading="lazy" style="object-position:center 30%"></div>
 <div><h2>{L("Become a Kakak Visioner", "Jadi Kakak Visioner")}</h2>
 <p class="lead">{L("Sponsor one child through school with one-on-one support, and receive monthly updates from their mentor.", "Dampingi satu anak sampai lulus lewat program sponsor one-on-one, dan terima kabar perkembangannya setiap bulan dari mentornya.")}</p>
@@ -800,34 +812,40 @@ def p_protect(lang, src, alt):
 </div></section>''')
 
 
+def started(v, lang):
+    if not v:
+        return ""
+    if len(v) == 4:
+        return f"Started around {v}" if lang == "en" else f"Dimulai sekitar {v}"
+    y, m = int(v[:4]), int(v[5:7])
+    return f"Started {MONTHS_EN[m - 1]} {y}" if lang == "en" else f"Dimulai {MONTHS_ID[m - 1]} {y}"
+
+
+CHECK_SVG = '<svg class="vf" viewBox="0 0 24 24" aria-label="verified"><circle cx="12" cy="12" r="10" fill="#1d9bf0"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#fff" stroke-width="2.4"/></svg>'
+
+
+def campaign_card(c, lang, src):
+    L = lambda en, idn: en if lang == "en" else idn
+    raised = (f'<div><span class="muted">{L("Raised", "Terkumpul")}</span><b>{E(c["raised"])}</b></div>' if c.get("raised")
+              else f'<div><span class="muted">{L("Raised", "Terkumpul")}</span><b class="na">{L("See on", "Lihat di")} {E(c["platform"])}</b></div>')
+    return (f'''<a class="kcard" href="{E(c["url"])}" target="_blank" rel="noopener">
+<div class="kimg"><img src="{rel(src, "assets/img/" + c["image"])}" alt="{E(c["title"])}" loading="lazy"><span class="kplat">{E(c["platform"])}</span></div>
+<div class="kbody"><h3>{E(c["title"])}</h3>
+<p class="korg">{E(c["organizer"])} {CHECK_SVG}</p>
+<p class="kdate">{started(c.get("start", ""), lang)}</p>
+<div class="kbar"><i></i></div>
+<div class="kstat">{raised}<div class="r"><span class="muted">Status</span><b>{L("Completed", "Selesai")}</b></div></div></div></a>''')
+
+
 def p_campaign(lang, src, alt):
     L = lambda en, idn: en if lang == "en" else idn
     A = lambda k: rel(src, out_path(lang, PAGES[k][0]))
     camps = sorted(CFG.get("campaigns", []), key=lambda c: c.get("start", ""), reverse=True)  # newest first
 
-    def started(v):
-        if not v:
-            return ""
-        if len(v) == 4:
-            return L(f"Started around {v}", f"Dimulai sekitar {v}")
-        y, m = int(v[:4]), int(v[5:7])
-        return L(f"Started {MONTHS_EN[m - 1]} {y}", f"Dimulai {MONTHS_ID[m - 1]} {y}")
     platforms = sorted({c["platform"] for c in camps})
     ext = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>'
     borders = ["lb", "lb lb-sun", "lb lb-pink", "lb lb-red"]
-    check = '<svg class="vf" viewBox="0 0 24 24" aria-label="verified"><circle cx="12" cy="12" r="10" fill="#1d9bf0"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#fff" stroke-width="2.4"/></svg>'
-
-    def ccard(c):
-        raised = (f'<div><span class="muted">{L("Raised", "Terkumpul")}</span><b>{E(c["raised"])}</b></div>' if c.get("raised")
-                  else f'<div><span class="muted">{L("Raised", "Terkumpul")}</span><b class="na">{L("See on", "Lihat di")} {E(c["platform"])}</b></div>')
-        return (f'''<a class="kcard" href="{E(c["url"])}" target="_blank" rel="noopener">
-<div class="kimg"><img src="{rel(src, "assets/img/" + c["image"])}" alt="{E(c["title"])}" loading="lazy"><span class="kplat">{E(c["platform"])}</span></div>
-<div class="kbody"><h3>{E(c["title"])}</h3>
-<p class="korg">{E(c["organizer"])} {check}</p>
-<p class="kdate">{started(c.get("start", ""))}</p>
-<div class="kbar"><i></i></div>
-<div class="kstat">{raised}<div class="r"><span class="muted">Status</span><b>{L("Completed", "Selesai")}</b></div></div></div></a>''')
-    cards = "".join(ccard(c) for c in camps)
+    cards = "".join(campaign_card(c, lang, src) for c in camps)
     return dict(
         title=L("Our Campaign · Rumah Visioner", "Campaign · Rumah Visioner"),
         desc=L("Fundraising campaigns Rumah Visioner has run to help out-of-school children back to education.", "Campaign penggalangan dana yang pernah dijalankan Rumah Visioner untuk membantu anak putus sekolah kembali belajar."),
@@ -851,6 +869,59 @@ def p_campaign(lang, src, alt):
 BUILDERS = {"campaign": lambda lang, src, alt: p_campaign(lang, src, alt), "protect": lambda lang, src, alt: p_protect(lang, src, alt), "home": p_home, "who": p_who, "programs": p_programs, "impact": p_impact, "collab": p_collab, "involved": p_involved, "kakak": p_kakak, "blog": p_blog, "contact": p_contact}
 
 
+def org_schema():
+    return {
+        "@context": "https://schema.org", "@type": "NGO", "name": "Rumah Visioner",
+        "legalName": "Yayasan Lentera Visioner Indonesia", "alternateName": ["Rumah Visioner Indonesia", "Lentera Visioner Indonesia Foundation"],
+        "url": SITE + "/", "logo": SITE + "/assets/img/logo.png", "image": SITE + "/assets/img/rv-full-team.jpg",
+        "description": "Social-educational organization in Bogor supporting out-of-school children through education financing, mentoring, equivalency education and family support.",
+        "foundingDate": "2017", "email": CFG["email"], "telephone": "+" + CFG["whatsapp"],
+        "address": {"@type": "PostalAddress", "streetAddress": "Jl. Nurkim Gang Acing No. 87, RT 02 RW 04, Desa Cibogel", "addressLocality": "Ciomas",
+                    "addressRegion": "Jawa Barat", "addressCountry": "ID"},
+        "sameAs": [CFG["instagram"], CFG["facebook"], "https://www.youtube.com/watch?v=" + CFG["youtube_id"]],
+    }
+
+
+def post_schema(p, src):
+    return {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p.get("excerpt", ""),
+            "datePublished": p.get("date", ""), "inLanguage": p["lang"], "url": SITE + "/" + src,
+            "image": SITE + "/assets/img/" + (p.get("image") or "rv-full-team.jpg"),
+            "author": {"@type": "Organization", "name": p.get("author") or "Rumah Visioner"},
+            "publisher": {"@type": "Organization", "name": "Rumah Visioner", "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo.png"}}}
+
+
+# Old WordPress addresses -> new pages (so existing links keep working after the domain moves)
+REDIRECTS = {"who-we-are": "who-we-are.html", "our-programs": "our-programs.html", "our-social-impact": "our-social-impact.html",
+             "collaborations": "collaborations.html", "get-involved": "get-involved.html", "contact-us": "contact-us.html", "blog": "blog.html"}
+
+
+def write_redirects():
+    for old, new in REDIRECTS.items():
+        d = os.path.join(OUT, old)
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
+            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Rumah Visioner</title><meta name="robots" content="noindex">'
+            f'<link rel="canonical" href="{E(SITE)}/{new}"><meta http-equiv="refresh" content="0;url=../{new}">'
+            f'<script>location.replace("../{new}"+location.hash)</script></head><body><p><a href="../{new}">Rumah Visioner</a></p></body></html>')
+
+
+def write_404():
+    body = f'''<section class="sec center" style="min-height:52vh;display:grid;align-items:center"><div class="wrap">
+<p style="font-size:72px;font-weight:700;color:var(--teal);line-height:1;margin:0">404</p>
+<h1 style="font-size:32px;margin:14px 0 8px">Page not found</h1>
+<p class="lead" style="margin:0 auto 4px">The page you are looking for may have moved.</p>
+<p class="muted" style="margin:0 auto 26px">Halaman yang Anda cari tidak ditemukan atau sudah dipindahkan.</p>
+<div class="row" style="justify-content:center"><a class="btn btn-pink" href="index.html">Home</a><a class="btn btn-line" href="id/index.html">Beranda (ID)</a><a class="btn btn-line" href="blog.html">Blog</a></div>
+</div></section>'''
+    page("en", "notfound", "404.html", "id/index.html", "Page not found · Rumah Visioner", "Page not found.", body)
+    SITEMAP.pop()
+    p = os.path.join(OUT, "404.html")
+    doc = open(p, encoding="utf-8").read()
+    # GitHub Pages serves this file for any missing path, so resolve every relative link from the site root
+    doc = doc.replace("<head>\n", f'<head>\n<base href="{E(SITE)}/">\n<meta name="robots" content="noindex">\n', 1)
+    open(p, "w", encoding="utf-8").write(doc)
+
+
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -861,18 +932,19 @@ def main():
         for key, (f, *_names) in PAGES.items():
             src, alt = out_path(lang, f), out_path(other, f)
             d = BUILDERS[key](lang, src, alt)
-            page(lang, key, src, alt, d["title"], d["desc"], d["body"], d.get("og", "rv-full-team.jpg"))
+            page(lang, key, src, alt, d["title"], d["desc"], d["body"], d.get("og", "rv-full-team.jpg"), schema=org_schema() if key == "home" else None)
         other_slugs = {p["slug"] for p in POSTS[other]}
         for p in POSTS[lang]:
             src = post_out(lang, p["slug"])
             alt = post_out(other, p["slug"]) if p["slug"] in other_slugs else out_path(other, "blog.html")
             d = p_post(lang, src, alt, p)
-            page(lang, "post", src, alt, d["title"], d["desc"], d["body"], d["og"])
+            page(lang, "post", src, alt, d["title"], d["desc"], d["body"], d["og"], schema=post_schema(p, src))
     today = date.today().isoformat()
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                                     "".join(f"<url><loc>{E(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in SITEMAP) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-    open(os.path.join(OUT, "404.html"), "w").write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · Rumah Visioner</title><meta http-equiv="refresh" content="4;url=/"><link rel="stylesheet" href="/assets/css/style.css"></head><body><main class="sec center"><div class="wrap"><h1>404</h1><p class="lead" style="margin:0 auto 20px">Page not found · Halaman tidak ditemukan</p><a class="btn btn-pink" href="/">Home</a></div></main></body></html>')
+    write_404()
+    write_redirects()
     if CFG["site_url"].startswith("https://") and "github.io" not in CFG["site_url"]:
         open(os.path.join(OUT, "CNAME"), "w").write(CFG["site_url"].split("://", 1)[1].strip("/") + "\n")
     print(f"Built {len(SITEMAP)} pages into dist/")
