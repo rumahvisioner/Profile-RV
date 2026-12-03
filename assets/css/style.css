@@ -81,7 +81,7 @@ p{margin:0 0 1em}
 .banner h1,.banner h2{color:#fff;max-width:18ch}
 .banner p{color:#effafa;font-size:18px;max-width:60ch}
 .banner.c .in{text-align:center}.banner.c h1,.banner.c h2,.banner.c p{margin-left:auto;margin-right:auto}
-.ptitle{padding:34px 0 18px}
+.ptitle{padding-top:34px;padding-bottom:18px}
 .ptitle h1{font-size:22px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);margin:0}
 
 /* cards */
