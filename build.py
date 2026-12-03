@@ -807,10 +807,18 @@ def p_campaign(lang, src, alt):
     platforms = sorted({c["platform"] for c in camps})
     ext = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>'
     borders = ["lb", "lb lb-sun", "lb lb-pink", "lb lb-red"]
-    cards = "".join(
-        f'''<article class="card {borders[i % 4]} camp"><div class="camp-top"><span class="kat">{E(c["platform"])}</span><span class="muted camp-org">{E(c["organizer"])}</span></div>
-<h3>{E(c[lang][0])}</h3><p class="muted">{E(c[lang][1])}</p>
-<a class="camp-link" href="{E(c["url"])}" target="_blank" rel="noopener">{L("View campaign", "Lihat campaign")} {ext}</a></article>''' for i, c in enumerate(camps))
+    check = '<svg class="vf" viewBox="0 0 24 24" aria-label="verified"><circle cx="12" cy="12" r="10" fill="#1d9bf0"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#fff" stroke-width="2.4"/></svg>'
+
+    def ccard(c):
+        raised = (f'<div><span class="muted">{L("Raised", "Terkumpul")}</span><b>{E(c["raised"])}</b></div>' if c.get("raised")
+                  else f'<div><span class="muted">{L("Raised", "Terkumpul")}</span><b class="na">{L("See on", "Lihat di")} {E(c["platform"])}</b></div>')
+        return (f'''<a class="kcard" href="{E(c["url"])}" target="_blank" rel="noopener">
+<div class="kimg"><img src="{rel(src, "assets/img/" + c["image"])}" alt="{E(c["title"])}" loading="lazy"><span class="kplat">{E(c["platform"])}</span></div>
+<div class="kbody"><h3>{E(c["title"])}</h3>
+<p class="korg">{E(c["organizer"])} {check}</p>
+<div class="kbar"><i></i></div>
+<div class="kstat">{raised}<div class="r"><span class="muted">Status</span><b>{L("Completed", "Selesai")}</b></div></div></div></a>''')
+    cards = "".join(ccard(c) for c in camps)
     return dict(
         title=L("Our Campaign · Rumah Visioner", "Kampanye · Rumah Visioner"),
         desc=L("Fundraising campaigns Rumah Visioner has run to help out-of-school children back to education.", "Kampanye penggalangan dana yang pernah dijalankan Rumah Visioner untuk membantu anak putus sekolah kembali belajar."),
@@ -821,8 +829,8 @@ def p_campaign(lang, src, alt):
 <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:24px">
 <div><h2 style="margin:0">{L("Campaigns we have run", "Kampanye yang pernah kami jalankan")}</h2>
 <p class="muted" style="margin:6px 0 0">{len(camps)} {L("campaigns", "kampanye")} · {", ".join(platforms)}</p></div></div>
-<div class="grid g2 camps">{cards}</div>
-<p class="note" style="margin-top:20px">{L("Children are named by initial on this page to protect their privacy. Campaign pages are managed by each platform; some may have closed.", "Nama anak di halaman ini ditulis dengan inisial untuk melindungi privasi mereka. Halaman kampanye dikelola oleh masing-masing platform; sebagian mungkin sudah ditutup.")}</p>
+<div class="kgrid">{cards}</div>
+<p class="note" style="margin-top:20px">{L("Campaign pages are managed by each platform. Click a card to read the full story.", "Halaman kampanye dikelola oleh masing-masing platform. Klik kartu untuk membaca kisah lengkapnya.")}</p>
 </div></section>
 <section class="cta band" style="background:var(--sun-l)"><div class="wrap center">
 <h2>{L("Prefer steady, long-term support?", "Ingin mendukung secara rutin dan jangka panjang?")}</h2>
