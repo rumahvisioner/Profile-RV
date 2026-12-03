@@ -1,0 +1,55 @@
+{
+  "site_url": "https://rumahvisioner.github.io/Profile-RV",
+  "whatsapp": "62881024826230",
+  "whatsapp_display": "+62 881-0248-26230",
+  "email": "contact@rumahvisioner.org",
+  "instagram": "https://www.instagram.com/rumahvisioner/",
+  "facebook": "https://www.facebook.com/rumahvisioner/photos/",
+  "youtube_id": "GcEhh9KAqOA",
+  "safeguarding_officer": "Mohamad Arif Pramarta",
+  "safeguarding_role_en": "Chair of the Foundation",
+  "safeguarding_role_id": "Ketua Yayasan",
+  "safeguarding_whatsapp": "6282251111426",
+  "safeguarding_whatsapp_display": "0822-5111-1426",
+  "donation_bank": "",
+  "donation_account_number": "",
+  "donation_account_name": "",
+  "donation_qris_image": "",
+  "google_sheets_webapp_url": "",
+  "cloudflare_analytics_token": "",
+  "impact": [
+    {
+      "n": "80+",
+      "en": "out-of-school children supported to continue their education",
+      "id": "anak putus sekolah didampingi untuk melanjutkan pendidikan"
+    },
+    {
+      "n": "10",
+      "en": "students successfully graduated from high school",
+      "id": "anak berhasil lulus SMA/sederajat"
+    },
+    {
+      "n": "20",
+      "en": "students enrolled in the equivalency education program",
+      "id": "anak mengikuti program pendidikan kesetaraan (Paket A/B/C)"
+    },
+    {
+      "n": "IDR 100+",
+      "n_id": "Rp100 jt+",
+      "en": "million mobilized and distributed for education and welfare support",
+      "id": "dana pendidikan dan kesejahteraan yang dihimpun dan disalurkan"
+    },
+    {
+      "n": "2.8",
+      "n_id": "2,8 tahun",
+      "en": "years average duration of support per beneficiary",
+      "id": "rata-rata lama pendampingan per anak"
+    },
+    {
+      "n": "477,980",
+      "n_id": "477.980",
+      "en": "digital impressions raising awareness on educational inequality (2025)",
+      "id": "tayangan digital yang menyuarakan ketimpangan pendidikan (2025)"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+/* Rumah Visioner — menu, slider, galleries, blog filter, forms (WhatsApp + Google Sheets log), copy buttons */
+{
+const CFG = window.RV_CFG || { lang: "en", wa: "", sheets: "" };
+const ID = CFG.lang === "id";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wa = msg => "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(msg);
+
+/* toast */
+const toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status"); document.body.appendChild(toast);
+const say = m => { toast.textContent = m; toast.classList.add("on"); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("on"), 2600); };
+
+/* mobile menu */
+const mb = $("#menu-btn"), nv = $("#nav");
+if (mb && nv) mb.addEventListener("click", () => mb.setAttribute("aria-expanded", nv.classList.toggle("open")));
+
+
+/* language menu + remembered choice + suggestion bar */
+const lb = $("#lang-btn"), ll = $("#lang-list");
+if (lb && ll) {
+  const close = () => { ll.hidden = true; lb.setAttribute("aria-expanded", "false"); };
+  lb.addEventListener("click", e => { e.stopPropagation(); const open = ll.hidden; ll.hidden = !open; lb.setAttribute("aria-expanded", String(open)); if (open) $("a", ll).focus(); });
+  document.addEventListener("click", e => { if (!ll.contains(e.target)) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !ll.hidden) { close(); lb.focus(); } });
+}
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+$$("[data-lang]").forEach(a => a.addEventListener("click", () => store.set("rv-lang", a.dataset.lang)));
+const hint = $("#lang-hint");
+if (hint) {
+  const pref = store.get("rv-lang"), browserId = (navigator.languages || [navigator.language || ""]).some(l => /^id|^ms/i.test(l));
+  const want = pref || (browserId ? "id" : "en");
+  if (want !== CFG.lang && !store.get("rv-hint-closed")) hint.hidden = false;
+  $("#lang-hint-x").addEventListener("click", () => { hint.hidden = true; store.set("rv-hint-closed", "1"); });
+}
+
+/* hero slider */
+const sl = $(".slider");
+if (sl) {
+  const track = $(".slides", sl), slides = $$(".slide", sl), dots = $(".dots", sl);
+  let i = 0, timer;
+  dots.innerHTML = slides.map((_, k) => `<button type="button" aria-label="Slide ${k + 1}"></button>`).join("");
+  const mark = () => $$("button", dots).forEach((b, k) => b.setAttribute("aria-current", k === i));
+  const go = k => { i = (k + slides.length) % slides.length; track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" }); mark(); };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(i + 1), 6000); };
+  $(".prev", sl).addEventListener("click", () => { go(i - 1); restart(); });
+  $(".next", sl).addEventListener("click", () => { go(i + 1); restart(); });
+  dots.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { go($$("button", dots).indexOf(b)); restart(); } });
+  track.addEventListener("scroll", () => { const k = Math.round(track.scrollLeft / track.clientWidth); if (k !== i) { i = k; mark(); } }, { passive: true });
+  sl.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(i + 1); if (e.key === "ArrowLeft") go(i - 1); });
+  sl.addEventListener("mouseenter", () => clearInterval(timer)); sl.addEventListener("mouseleave", restart);
+  mark(); restart();
+}
+
+/* photo galleries */
+$$("[data-gal]").forEach(g => {
+  const box = $(".gal", g);
+  $$("[data-dir]", g).forEach(b => b.addEventListener("click", () => box.scrollBy({ left: +b.dataset.dir * box.clientWidth * 0.8, behavior: "smooth" })));
+});
+
+/* YouTube: cover first, player on click (in a framed preview, open YouTube instead) */
+$$("[data-yt]").forEach(v => {
+  const a = $(".yt-cover", v); if (!a) return;
+  a.addEventListener("click", e => {
+    if (window.self !== window.top) return;
+    e.preventDefault();
+    v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.dataset.yt)}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  });
+});
+
+/* blog filter + search (cards are already in the HTML) */
+const list = $("#post-list");
+if (list) {
+  const chips = $("#chips"), search = $("#search"), count = $("#count"), empty = $(".empty", list);
+  let cat = "all", q = "";
+  const slug = s => s.toLowerCase();
+  if (location.hash) { const h = location.hash.slice(1); if ($(`.chip[data-c="${CSS.escape(h)}"]`, chips)) cat = h; }
+  const render = () => {
+    let n = 0;
+    $$(".post", list).forEach(p => { const ok = (cat === "all" || p.dataset.cat === cat) && p.dataset.text.includes(q); p.hidden = !ok; if (ok) n++; });
+    empty.hidden = n > 0;
+    count.textContent = n + " " + (n === 1 ? count.dataset.one : count.dataset.many);
+    $$(".chip", chips).forEach(c => c.setAttribute("aria-pressed", c.dataset.c === cat));
+  };
+  chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; cat = b.dataset.c; render(); });
+  search.addEventListener("input", () => { q = slug(search.value.trim()); render(); });
+  render();
+}
+
+/* copy buttons */
+$$("[data-copy-btn]").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copyBtn); say(ID ? "Disalin" : "Copied"); }
+  catch (e) { say((ID ? "Gagal menyalin: " : "Copy failed: ") + b.dataset.copyBtn); }
+}));
+
+/* forms: log to Google Sheets (if configured), then open WhatsApp */
+const T = ID ? {
+  fill: "Mohon isi kolom yang wajib",
+  kakak: d => `Halo Rumah Visioner, saya ingin menjadi Kakak Visioner.\n\nNama: ${d.name}\nWhatsApp: ${d.phone}\nKota: ${d.city || "-"}\nMinat: ${d.type}\nRencana donasi per bulan: ${d.amount || "akan didiskusikan"}\n\nMohon info langkah selanjutnya. Terima kasih.`,
+  contact: d => `Halo Rumah Visioner, saya ${d.name}.${d.phone ? "\nKontak: " + d.phone : ""}\nTopik: ${d.topic}\n\n${d.message}`
+} : {
+  fill: "Please fill in the required fields",
+  kakak: d => `Hello Rumah Visioner, I would like to become a Kakak Visioner.\n\nName: ${d.name}\nWhatsApp: ${d.phone}\nCity: ${d.city || "-"}\nInterested in: ${d.type}\nMonthly contribution: ${d.amount || "to be discussed"}\n\nPlease share the next steps. Thank you.`,
+  contact: d => `Hello Rumah Visioner, my name is ${d.name}.${d.phone ? "\nContact: " + d.phone : ""}\nTopic: ${d.topic}\n\n${d.message}`
+};
+const logToSheet = (form, data) => {
+  if (!CFG.sheets) return;
+  const body = new URLSearchParams({ form, lang: CFG.lang, page: location.pathname, ...data });
+  try { if (!(navigator.sendBeacon && navigator.sendBeacon(CFG.sheets, body))) fetch(CFG.sheets, { method: "POST", mode: "no-cors", body, keepalive: true }); }
+  catch (e) { /* logging must never block the WhatsApp step */ }
+};
+$$("form[data-form]").forEach(form => form.addEventListener("submit", e => {
+  e.preventDefault();
+  const missing = $$("[required]", form).find(el => !el.value.trim());
+  if (missing) { say(T.fill); missing.focus(); return; }
+  const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()]));
+  logToSheet(form.dataset.form, data);
+  const link = wa(T[form.dataset.form](data));
+  const done = $(".sent", form); if (done) { done.hidden = false; $("a", done).href = link; }
+  location.href = link;
+}));
+}
