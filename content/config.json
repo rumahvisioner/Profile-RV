@@ -51,5 +51,111 @@
       "en": "digital impressions raising awareness on educational inequality (2025)",
       "id": "tayangan digital yang menyuarakan ketimpangan pendidikan (2025)"
     }
+  ],
+  "campaigns": [
+    {
+      "url": "https://kitabisa.com/campaign/salambantubeasiswa",
+      "platform": "Kitabisa",
+      "organizer": "Salam Setara",
+      "en": [
+        "Help B. keep pursuing her dreams",
+        "A scholarship drive so B. could continue her education."
+      ],
+      "id": [
+        "Bantu B. lanjutkan meraih cita-cita",
+        "Penggalangan beasiswa agar B. bisa melanjutkan pendidikannya."
+      ]
+    },
+    {
+      "url": "https://www.kitabisa.com/putussekolah2021",
+      "platform": "Kitabisa",
+      "organizer": "Yayasan Lentera Visioner Indonesia",
+      "en": [
+        "Strengthen R. and other out-of-school children",
+        "Scholarships to bring out-of-school children, including R., back to formal school."
+      ],
+      "id": [
+        "Kuatkan R. dan anak putus sekolah lainnya",
+        "Beasiswa agar anak putus sekolah, termasuk R., bisa kembali ke sekolah formal."
+      ]
+    },
+    {
+      "url": "https://kitabisa.com/campaign/putussekolahbogor",
+      "platform": "Kitabisa",
+      "organizer": "Yayasan Lentera Visioner Indonesia",
+      "en": [
+        "Help R., a young beggar, and other out-of-school children",
+        "Support for R. to return to school despite heavy family circumstances, and for other children who beg or scavenge."
+      ],
+      "id": [
+        "Bantu R., pengemis cilik, dan anak putus sekolah lainnya",
+        "Dukungan agar R. bisa kembali bersekolah di tengah kondisi keluarga yang berat, juga untuk anak lain yang mengemis atau memulung."
+      ]
+    },
+    {
+      "url": "https://kitabisa.com/campaign/putussekolahipb",
+      "platform": "Kitabisa",
+      "organizer": "Yayasan Lentera Visioner Indonesia",
+      "en": [
+        "At risk of dropping out again: street children around IPB",
+        "Dozens of out-of-school children around the IPB Dramaga campus, helped to stay in education."
+      ],
+      "id": [
+        "Terancam kembali putus sekolah: anak jalanan di sekitar IPB",
+        "Puluhan anak putus sekolah di sekitar kampus IPB Dramaga dibantu agar tetap bersekolah."
+      ]
+    },
+    {
+      "url": "https://kitabisa.com/campaign/pemulungcilkipb",
+      "platform": "Kitabisa",
+      "organizer": "Yayasan Lentera Visioner Indonesia",
+      "en": [
+        "D. saves from scrap at IPB",
+        "For about six years D. collected recyclables around IPB Dramaga, while his family home was close to collapse."
+      ],
+      "id": [
+        "D. menabung dari sampah di IPB",
+        "Sekitar enam tahun D. mengumpulkan barang bekas di sekitar IPB Dramaga, sementara rumah keluarganya terancam roboh."
+      ]
+    },
+    {
+      "url": "https://kitabisa.com/campaign/unterbaikputussekolah",
+      "platform": "Kitabisa",
+      "organizer": "Yayasan Lentera Visioner Indonesia",
+      "en": [
+        "Top national exam score, schooling stopped: help A.",
+        "A. earned the highest national exam score but left school to support younger siblings."
+      ],
+      "id": [
+        "Nilai UN tertinggi, sekolah terhenti: bantu A.",
+        "A. meraih nilai UN tertinggi, tetapi berhenti sekolah untuk membantu adik-adiknya."
+      ]
+    },
+    {
+      "url": "https://kitabisa.com/campaign/bantuayahpengamen",
+      "platform": "Kitabisa",
+      "organizer": "Yayasan Lentera Visioner Indonesia",
+      "en": [
+        "Help the father of A., a young busker",
+        "Hospital costs for a beneficiary's father after a head injury and an electrical injury."
+      ],
+      "id": [
+        "Bantu ayah A., pengamen cilik",
+        "Biaya rumah sakit ayah salah satu anak dampingan setelah mengalami cedera kepala dan cedera listrik."
+      ]
+    },
+    {
+      "url": "https://aksisosial.id/campaign/detail/66/beasiswa-untuk-anak-putus-sekolah-bogor",
+      "platform": "Aksi Sosial",
+      "organizer": "Bakrie Amanah",
+      "en": [
+        "Scholarships for out-of-school children in Bogor",
+        "Completed: Rp6,240,543 raised from 13 donors."
+      ],
+      "id": [
+        "Beasiswa untuk anak putus sekolah Bogor",
+        "Selesai: Rp6.240.543 terkumpul dari 13 donatur."
+      ]
+    }
   ]
 }

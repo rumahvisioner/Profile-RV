@@ -29,8 +29,9 @@ PAGES = {  # key: (file, EN nav label, ID nav label)
     "contact": ("contact-us.html", "Contact Us", "Kontak"),
     "kakak": ("kakak-visioner.html", "Kakak Visioner", "Kakak Visioner"),
     "protect": ("child-protection.html", "Child Protection", "Perlindungan Anak"),
+    "campaign": ("our-campaign.html", "Our Campaign", "Kampanye"),
 }
-NAV = ["home", "who", "programs", "impact", "collab", "involved", "blog", "contact"]
+NAV = ["home", "who", "programs", "impact", "campaign", "collab", "involved", "blog", "contact"]
 
 
 def out_path(lang, rel):
@@ -799,7 +800,38 @@ def p_protect(lang, src, alt):
 </div></section>''')
 
 
-BUILDERS = {"protect": lambda lang, src, alt: p_protect(lang, src, alt), "home": p_home, "who": p_who, "programs": p_programs, "impact": p_impact, "collab": p_collab, "involved": p_involved, "kakak": p_kakak, "blog": p_blog, "contact": p_contact}
+def p_campaign(lang, src, alt):
+    L = lambda en, idn: en if lang == "en" else idn
+    A = lambda k: rel(src, out_path(lang, PAGES[k][0]))
+    camps = CFG.get("campaigns", [])
+    platforms = sorted({c["platform"] for c in camps})
+    ext = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>'
+    borders = ["lb", "lb lb-sun", "lb lb-pink", "lb lb-red"]
+    cards = "".join(
+        f'''<article class="card {borders[i % 4]} camp"><div class="camp-top"><span class="kat">{E(c["platform"])}</span><span class="muted camp-org">{E(c["organizer"])}</span></div>
+<h3>{E(c[lang][0])}</h3><p class="muted">{E(c[lang][1])}</p>
+<a class="camp-link" href="{E(c["url"])}" target="_blank" rel="noopener">{L("View campaign", "Lihat campaign")} {ext}</a></article>''' for i, c in enumerate(camps))
+    return dict(
+        title=L("Our Campaign · Rumah Visioner", "Kampanye · Rumah Visioner"),
+        desc=L("Fundraising campaigns Rumah Visioner has run to help out-of-school children back to education.", "Kampanye penggalangan dana yang pernah dijalankan Rumah Visioner untuk membantu anak putus sekolah kembali belajar."),
+        og="kelas-mentoring.jpg",
+        body=f'''{ptitle(L("Our Campaign", "Kampanye"))}
+{banner(src, "kelas-mentoring.jpg", L("A Rumah Visioner mentoring class", "Kelas mentoring Rumah Visioner"), L("Every campaign is a child’s story", "Setiap kampanye adalah kisah seorang anak"), L("Since 2017 we have told the stories of children we support to raise funds for their education and their families.", "Sejak 2017 kami mengangkat kisah anak-anak dampingan untuk menggalang dana bagi pendidikan dan keluarga mereka."))}
+<section class="sec"><div class="wrap">
+<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:24px">
+<div><h2 style="margin:0">{L("Campaigns we have run", "Kampanye yang pernah kami jalankan")}</h2>
+<p class="muted" style="margin:6px 0 0">{len(camps)} {L("campaigns", "kampanye")} · {", ".join(platforms)}</p></div></div>
+<div class="grid g2 camps">{cards}</div>
+<p class="note" style="margin-top:20px">{L("Children are named by initial on this page to protect their privacy. Campaign pages are managed by each platform; some may have closed.", "Nama anak di halaman ini ditulis dengan inisial untuk melindungi privasi mereka. Halaman kampanye dikelola oleh masing-masing platform; sebagian mungkin sudah ditutup.")}</p>
+</div></section>
+<section class="cta band" style="background:var(--sun-l)"><div class="wrap center">
+<h2>{L("Prefer steady, long-term support?", "Ingin mendukung secara rutin dan jangka panjang?")}</h2>
+<p class="lead" style="margin:0 auto 22px">{L("Campaigns help in urgent moments. Monthly Kakak Visioner support lets us stay with a child until they finish.", "Kampanye membantu di saat mendesak. Dukungan bulanan Kakak Visioner membuat kami bisa menemani anak sampai tuntas.")}</p>
+<div class="row" style="justify-content:center"><a class="btn btn-pink" href="{A("kakak")}">{L("Be a Kakak Visioner", "Jadi Kakak Visioner")}</a><a class="btn btn-line" href="{A("blog")}">{L("Read their stories", "Baca kisah mereka")}</a></div>
+</div></section>''')
+
+
+BUILDERS = {"campaign": lambda lang, src, alt: p_campaign(lang, src, alt), "protect": lambda lang, src, alt: p_protect(lang, src, alt), "home": p_home, "who": p_who, "programs": p_programs, "impact": p_impact, "collab": p_collab, "involved": p_involved, "kakak": p_kakak, "blog": p_blog, "contact": p_contact}
 
 
 def main():
