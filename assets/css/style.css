@@ -310,3 +310,7 @@ textarea{min-height:120px;resize:vertical}
 .ft{background:#edf1f4;height:10px;border-radius:5px;overflow:hidden}.ft div{height:100%;background:var(--teal-d);border-radius:0 4px 4px 0}
 .fv{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}.fv span{color:var(--muted);font-weight:400;margin-left:4px}
 @media(max-width:600px){.fbar{grid-template-columns:1fr auto}.ft{grid-column:1/-1;order:3}}
+.ftable{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.ftable th{color:var(--muted);font-weight:600;text-align:right;padding:6px 0 6px 12px;white-space:nowrap}.ftable th:first-child{text-align:left;padding-left:0}
+.ftable td{border-top:1px solid var(--line);padding:9px 0 9px 12px;text-align:right;white-space:nowrap}.ftable td:first-child{text-align:left;padding-left:0;white-space:normal}
+@media(max-width:480px){.ftable{font-size:14px}.ftable th,.ftable td{padding-left:8px}}
