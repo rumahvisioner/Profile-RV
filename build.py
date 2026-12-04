@@ -34,6 +34,7 @@ PAGES = {  # key: (file, EN nav label, ID nav label)
     "kakak": ("kakak-visioner.html", "Kakak Visioner", "Kakak Visioner"),
     "protect": ("child-protection.html", "Child Protection", "Perlindungan Anak"),
     "campaign": ("our-campaign.html", "Our Campaign", "Campaign"),
+    "transparency": ("transparency.html", "Transparency", "Transparansi"),
 }
 NAV = ["home", "who", "programs", "impact", "campaign", "collab", "involved", "blog", "contact"]
 
@@ -158,7 +159,7 @@ def footer(lang, src):
     L = lambda en, idn: en if lang == "en" else idn
     ig = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>'
     fb = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg>'
-    links = "".join(f'<li><a href="{rel(src, out_path(lang, PAGES[k][0]))}">{PAGES[k][1 if lang == "en" else 2]}</a></li>' for k in NAV[1:] + ["kakak", "protect"])
+    links = "".join(f'<li><a href="{rel(src, out_path(lang, PAGES[k][0]))}">{PAGES[k][1 if lang == "en" else 2]}</a></li>' for k in NAV[1:] + ["kakak", "transparency", "protect"])
     hello = L("Hello Rumah Visioner, I would like to ask about your programs.", "Halo Rumah Visioner, saya ingin bertanya tentang program Rumah Visioner.")
     return f'''<footer class="foot"><div class="wrap">
 <div><h3>Rumah Visioner</h3><p>{"<br>".join(E(a) for a in ADDRESS)}</p></div>
@@ -550,7 +551,7 @@ def p_impact(lang, src, alt):
 <p style="margin-top:16px"><a href="{rel(src, story)}">{L("Read the full story on our blog →", "Baca kisah lengkapnya di blog →")}</a></p>
 </div></div></div></section>
 <section class="sec" id="accountability"><div class="wrap">
-<div class="acct"><h2>{L("Accountability &amp; Reporting", "Akuntabilitas &amp; Pelaporan")}</h2><p>{L("Rumah Visioner is committed to transparency and accountability in delivering measurable social impact and managing donor funds responsibly.", "Rumah Visioner berkomitmen pada transparansi dan akuntabilitas dalam menghadirkan dampak sosial yang terukur serta mengelola dana donatur secara bertanggung jawab.")}</p><p style="margin:0">{L("We regularly document our programs, beneficiary progress, and fund utilization to ensure our accountability and continuous reporting.", "Kami rutin mendokumentasikan program, perkembangan anak dampingan, dan penggunaan dana sebagai wujud akuntabilitas dan pelaporan berkelanjutan.")}</p></div>
+<div class="acct"><h2>{L("Accountability &amp; Reporting", "Akuntabilitas &amp; Pelaporan")}</h2><p>{L("Rumah Visioner is committed to transparency and accountability in delivering measurable social impact and managing donor funds responsibly.", "Rumah Visioner berkomitmen pada transparansi dan akuntabilitas dalam menghadirkan dampak sosial yang terukur serta mengelola dana donatur secara bertanggung jawab.")}</p><p>{L("We regularly document our programs, beneficiary progress, and fund utilization to ensure our accountability and continuous reporting.", "Kami rutin mendokumentasikan program, perkembangan anak dampingan, dan penggunaan dana sebagai wujud akuntabilitas dan pelaporan berkelanjutan.")}</p><p style="margin:0"><a href="{rel(src, out_path(lang, PAGES["transparency"][0]))}">{L("Read our 2025–2026 financial report →", "Baca laporan keuangan 2025–2026 →")}</a></p></div>
 <h3 style="margin-top:36px">{L("Documented scholarship disbursements", "Bukti penyaluran beasiswa")}</h3>
 {proofgal(src, lang)}
 {proof_table(lang)}
@@ -870,7 +871,70 @@ def p_campaign(lang, src, alt):
 </div></section>''')
 
 
-BUILDERS = {"campaign": lambda lang, src, alt: p_campaign(lang, src, alt), "protect": lambda lang, src, alt: p_protect(lang, src, alt), "home": p_home, "who": p_who, "programs": p_programs, "impact": p_impact, "collab": p_collab, "involved": p_involved, "kakak": p_kakak, "blog": p_blog, "contact": p_contact}
+FIN_PDF = "assets/docs/laporan-keuangan-2025-2026.pdf"
+
+
+def fin_bars(rows, lang):
+    top = max(v for _, _, v in rows)
+    total = sum(v for _, _, v in rows)
+    out = []
+    for en, idn, v in rows:
+        jt = f"Rp{v / 1e6:.1f} jt".replace(".", ",") if lang == "id" else f"IDR {v / 1e6:.1f} mn"
+        out.append(f'<div class="fbar"><div>{en if lang == "en" else idn}</div><div class="ft"><div style="width:{v / top * 100:.1f}%"></div></div>'
+                   f'<div class="fv">{jt} <span>{round(v / total * 100)}%</span></div></div>')
+    return "".join(out)
+
+
+def p_transparency(lang, src, alt):
+    L = lambda en, idn: en if lang == "en" else idn
+    use = [("School fees (tuition, re-enrolment, exams)", "Biaya sekolah (SPP, daftar ulang, ujian)", 19809999),
+           ("Student transport & scholarship mentoring", "Transportasi siswa & mentoring beasiswa", 6533500),
+           ("School supplies & university applications", "Keperluan sekolah & pendaftaran kuliah", 3898000),
+           ("Website, design & promotion", "Website, desain & promosi", 3758920),
+           ("Children’s activities, Kakak Asuh & MicroFilm", "Kegiatan anak, kakak asuh & MicroFilm", 3721027),
+           ("Foundation legal costs (notary & meetings)", "Legalitas yayasan (notaris & rapat)", 3521700),
+           ("Bank & document fees", "Admin bank & dokumen", 427100)]
+    srcs = [("Project MicroFilm competition prize", "Hadiah kompetisi Project MicroFilm", 33000000),
+            ("Individual donations", "Donasi perorangan", 11316500),
+            ("Board member donations", "Donasi pengurus", 4101000),
+            ("Kitabisa crowdfunding", "Crowdfunding Kitabisa", 3175000),
+            ("Permata Foundation (scholarship)", "Permata Foundation (beasiswa)", 2400000),
+            ("Content promotion services", "Jasa promosi konten", 300000)]
+    kpis = [(L("IDR 54.3 mn", "Rp54,3 jt"), L("Funds received, 2025–Sep 2026", "Dana diterima 2025–Sep 2026")),
+            (L("IDR 41.7 mn", "Rp41,7 jt"), L("Funds spent, 2025–Sep 2026", "Dana disalurkan 2025–Sep 2026")),
+            ("82%", L("Spent directly on children’s programs", "Pengeluaran langsung untuk program anak")),
+            (L("IDR 19.7 mn", "Rp19,7 jt"), L("Cash & bank balance, 30 Sep 2026", "Saldo kas & bank 30 Sep 2026"))]
+    kp = "".join(f'<div class="fkpi"><b>{a}</b><span>{b}</span></div>' for a, b in kpis)
+    return dict(
+        title=L("Transparency · Rumah Visioner", "Transparansi · Rumah Visioner"),
+        desc=L("Legal status and financial report of Lentera Visioner Indonesia Foundation (Rumah Visioner): where donations come from and where they go.",
+               "Legalitas dan laporan keuangan Yayasan Lentera Visioner Indonesia (Rumah Visioner): dari mana donasi berasal dan ke mana disalurkan."),
+        body=f'''{ptitle(L("Transparency", "Transparansi"))}
+<section class="sec" style="padding-top:12px"><div class="wrap split" style="align-items:start">
+<div><h2>{L("Where your donation goes", "Ke mana donasi Anda pergi")}</h2>
+<p class="lead">{L("Summary of the financial report of Lentera Visioner Indonesia Foundation (Rumah Visioner) for 2025 and January–September 2026, prepared by the board with reference to ISAK 35, the Indonesian standard for non-profit financial statements.", "Ringkasan laporan keuangan Yayasan Lentera Visioner Indonesia (Rumah Visioner) untuk tahun 2025 dan Januari–September 2026, disusun pengurus dengan acuan ISAK 35.")}</p>
+<p><a class="btn btn-pink" href="{rel(src, FIN_PDF)}" download>{L("Download the full report (PDF, Indonesian)", "Unduh laporan lengkap (PDF)")}</a></p></div>
+<div class="card lb"><h3>{L("Legal status", "Legalitas")}</h3>
+<p class="muted" style="margin:0">{L("Rumah Visioner operates under Lentera Visioner Indonesia Foundation, registered under a decree of the Ministry of Law and Human Rights of the Republic of Indonesia in 2022.", "Rumah Visioner bernaung di bawah Yayasan Lentera Visioner Indonesia, terdaftar dengan SK Kementerian Hukum dan HAM RI tahun 2022.")}</p>
+<p class="note" style="margin:12px 0 0">{L("Decree number, tax ID (NPWP) and impact report: coming soon.", "Nomor SK, NPWP, dan impact report: segera tersedia.")}</p></div>
+</div></section>
+<section class="sec soft"><div class="wrap">
+<div class="fkpis">{kp}</div>
+<div class="grid g2" style="margin-top:24px;align-items:start">
+<div class="card"><h3>{L("How funds were used, 2025–Sep 2026", "Penggunaan dana 2025–Sep 2026")}</h3>
+<div class="fsplit" role="img" aria-label="{L("Programs 82%, management and general 9%, publicity and fundraising 9%", "Program 82%, manajemen dan umum 9%, publikasi dan penggalangan dana 9%")}"><div style="flex:33962526;background:var(--teal-d)"></div><div style="flex:3948800;background:var(--muted)"></div><div style="flex:3758920;background:var(--pink)"></div></div>
+<p class="flegend"><span><i style="background:var(--teal-d)"></i>{L("Children’s programs", "Program anak")} 82%</span><span><i style="background:var(--muted)"></i>{L("Management &amp; general", "Manajemen &amp; umum")} 9%</span><span><i style="background:var(--pink)"></i>{L("Publicity &amp; fundraising", "Publikasi &amp; penggalangan dana")} 9%</span></p>
+{fin_bars(use, lang)}</div>
+<div class="card"><h3>{L("Where funds came from, 2025–Sep 2026", "Sumber dana 2025–Sep 2026")}</h3>
+{fin_bars(srcs, lang)}
+<p class="note" style="margin:16px 0 0">{L("In 2025 we received IDR 52.2 mn, mostly a one-off competition prize, and kept IDR 24.2 mn as a reserve. In January–September 2026 we ran no new campaign because our board are volunteers with full-time jobs, so 85% of 2026 spending came from that reserve. At an average of IDR 1.5 mn a month, the current balance lasts about 13 months. Regular donations decide whether the children’s support can continue.", "Pada 2025 kami menerima Rp52,2 jt, sebagian besar dari hadiah kompetisi yang tidak berulang, dan menyimpan Rp24,2 jt sebagai cadangan. Selama Januari–September 2026 belum ada campaign baru karena pengurus adalah relawan dengan pekerjaan masing-masing, sehingga 85% pengeluaran 2026 dibiayai dari cadangan itu. Dengan pengeluaran rata-rata Rp1,5 jt per bulan, saldo saat ini cukup untuk sekitar 13 bulan. Donasi rutin Anda menentukan apakah pendampingan anak bisa terus berjalan.")}</p></div>
+</div>
+<p class="muted" style="margin-top:20px;font-size:14px">{L("The report does not name any child or individual donor. Transaction-level records are kept by the foundation and can be examined by the board, supervisors or an independent reviewer.", "Laporan ini tidak memuat nama anak dan nama donatur perorangan. Rincian per transaksi tersimpan di pembukuan yayasan dan dapat diperiksa oleh pengurus, pembina, pengawas, atau pemeriksa independen.")}</p>
+<p style="margin-top:24px"><a class="btn btn-pink" href="{rel(src, out_path(lang, PAGES["kakak"][0]))}">{L("Become a Kakak Visioner", "Jadi Kakak Visioner")}</a></p>
+</div></section>''')
+
+
+BUILDERS = {"transparency": p_transparency, "campaign": lambda lang, src, alt: p_campaign(lang, src, alt), "protect": lambda lang, src, alt: p_protect(lang, src, alt), "home": p_home, "who": p_who, "programs": p_programs, "impact": p_impact, "collab": p_collab, "involved": p_involved, "kakak": p_kakak, "blog": p_blog, "contact": p_contact}
 
 
 def org_schema():

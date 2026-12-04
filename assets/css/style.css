@@ -299,3 +299,14 @@ textarea{min-height:120px;resize:vertical}
 .partners a{background:#fff;border-radius:14px;box-shadow:var(--shadow);aspect-ratio:4/3;display:grid;place-items:center;padding:14px;transition:transform .15s,box-shadow .15s}
 .partners a:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,23,42,.12)}
 @media(min-width:1100px){.kgrid3{grid-template-columns:repeat(3,minmax(0,1fr))}.kgrid3 .kcard{grid-template-columns:minmax(0,1fr)}}
+/* Transparency page */
+.fkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fkpi{background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow)}
+.fkpi b{display:block;font-size:28px;line-height:1.2;color:var(--teal-d)}.fkpi span{font-size:14px;color:var(--muted)}
+.fsplit{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;margin:6px 0 8px}
+.flegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:0 0 14px}
+.flegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.fbar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 8.5rem;gap:12px;align-items:center;margin:10px 0;font-size:14px;line-height:1.4}
+.ft{background:#edf1f4;height:10px;border-radius:5px;overflow:hidden}.ft div{height:100%;background:var(--teal-d);border-radius:0 4px 4px 0}
+.fv{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}.fv span{color:var(--muted);font-weight:400;margin-left:4px}
+@media(max-width:600px){.fbar{grid-template-columns:1fr auto}.ft{grid-column:1/-1;order:3}}
