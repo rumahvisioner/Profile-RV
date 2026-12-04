@@ -887,9 +887,9 @@ def fin_bars(rows, lang):
 
 def p_transparency(lang, src, alt):
     L = lambda en, idn: en if lang == "en" else idn
-    use = [("School fees (tuition, re-enrolment, exams)", "Biaya sekolah (SPP, daftar ulang, ujian)", 24359999),
+    use = [("Paid to schools (tuition, re-enrolment, exams)", "Dibayar ke sekolah (SPP, daftar ulang, ujian)", 24359999),
            ("Student transport & scholarship mentoring", "Transportasi siswa & mentoring beasiswa", 8769000),
-           ("School supplies & university applications", "Keperluan sekolah & pendaftaran kuliah", 4468000),
+           ("Uniforms, stationery, data & university applications", "Seragam, ATK, kuota & daftar kuliah", 4468000),
            ("Children’s activities, Kakak Asuh & MicroFilm", "Kegiatan anak, kakak asuh & MicroFilm", 3921027),
            ("Website, design & promotion", "Website, desain & promosi", 3758920),
            ("Foundation legal costs (notary & meetings)", "Legalitas yayasan (notaris & rapat)", 3521700),
