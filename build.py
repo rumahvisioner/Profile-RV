@@ -13,7 +13,11 @@ from datetime import date
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 CFG = json.load(open(os.path.join(ROOT, "content", "config.json"), encoding="utf-8"))
-SITE = CFG["site_url"].rstrip("/")
+# Until launch, every copy of the new site (GitHub Pages, AI Studio) carries noindex so it does not compete
+# with the official WordPress site on rumahvisioner.org. At launch set "launched": true in config.json.
+LAUNCHED = bool(CFG.get("launched", False))
+SITE = (CFG.get("launch_url") if LAUNCHED and CFG.get("launch_url") else CFG["site_url"]).rstrip("/")
+NOINDEX = "" if LAUNCHED else '<meta name="robots" content="noindex, nofollow">\n'
 LANGS = ["en", "id"]
 E = lambda s: html.escape(str(s), quote=True)
 
@@ -183,7 +187,7 @@ def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg", sche
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{E(clean(SITE + "/" + src))}">
+{NOINDEX}<link rel="canonical" href="{E(clean(SITE + "/" + src))}">
 <link rel="alternate" hreflang="en" href="{E(clean(en_url))}">
 <link rel="alternate" hreflang="id" href="{E(clean(id_url))}">
 <link rel="alternate" hreflang="x-default" href="{E(clean(en_url))}">
@@ -918,7 +922,7 @@ def write_404():
     p = os.path.join(OUT, "404.html")
     doc = open(p, encoding="utf-8").read()
     # GitHub Pages serves this file for any missing path, so resolve every relative link from the site root
-    doc = doc.replace("<head>\n", f'<head>\n<base href="{E(SITE)}/">\n<meta name="robots" content="noindex">\n', 1)
+    doc = doc.replace("<head>\n", f'<head>\n<base href="{E(SITE)}/">\n' + ('<meta name="robots" content="noindex">\n' if LAUNCHED else ""), 1)
     open(p, "w", encoding="utf-8").write(doc)
 
 
@@ -942,7 +946,8 @@ def main():
     today = date.today().isoformat()
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                                     "".join(f"<url><loc>{E(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in SITEMAP) + "</urlset>\n")
-    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    # Crawling stays allowed so search engines can see the noindex tag and drop any page they already indexed
+    open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n" + (f"Sitemap: {SITE}/sitemap.xml\n" if LAUNCHED else ""))
     write_404()
     write_redirects()
     if CFG["site_url"].startswith("https://") and "github.io" not in CFG["site_url"]:
