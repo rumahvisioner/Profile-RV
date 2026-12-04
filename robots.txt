@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rumahvisioner.github.io/Profile-RV/sitemap.xml
