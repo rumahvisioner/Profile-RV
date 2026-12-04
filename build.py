@@ -898,7 +898,7 @@ def p_transparency(lang, src, alt):
             ("Individual donations", "Donasi perorangan", 11316500),
             ("Board member donations", "Donasi pengurus", 4101000),
             ("Kitabisa crowdfunding", "Crowdfunding Kitabisa", 3175000),
-            ("Permata Foundation (scholarship)", "Permata Foundation (beasiswa)", 2400000),
+            ("Partner institutions (scholarship)", "Lembaga mitra (beasiswa)", 2400000),
             ("Content promotion services", "Jasa promosi konten", 300000)]
     kpis = [(L("IDR 54.3 mn", "Rp54,3 jt"), L("Funds received, 2025–2026", "Dana diterima 2025–2026")),
             (L("IDR 49.2 mn", "Rp49,2 jt"), L("Funds spent, 2025–2026", "Dana disalurkan 2025–2026")),
