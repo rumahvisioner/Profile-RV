@@ -932,7 +932,6 @@ def p_transparency(lang, src, alt):
 <p class="note" style="margin:16px 0 0">{L("Your regular donations help Rumah Visioner children stay in school until they graduate.", "Donasi rutin Anda membantu anak-anak Rumah Visioner tetap bersekolah sampai lulus.")}</p></div>
 </div>
 <div class="card" style="margin-top:24px"><h3>{L("Who we support", "Siapa yang dibantu")}</h3>
-<p class="muted" style="font-size:14px;margin-top:-4px">{L("Rumah Visioner beneficiary records, 2023 (15 children, incl. equivalency programme)", "Pendataan penerima manfaat Rumah Visioner, 2023 (15 anak, termasuk Kejar Paket)")}</p>
 {"".join(f'<div class="fbar"><div>{t}</div><div class="ft"><div style="width:{v}%"></div></div><div class="fv">{v}%</div></div>' for t, v in [(L("Parents earn under IDR 1 mn a month (2023)", "Penghasilan orang tua &lt; Rp1 juta/bulan (2023)"), 60), (L("Father deceased or not providing support", "Ayah meninggal atau tidak menafkahi"), 60), (L("Feel better prepared for life’s challenges", "Merasa lebih siap menghadapi tantangan hidup"), 100), (L("Alumni already employed (2023, of 5 alumni)", "Alumni yang sudah bekerja (2023, dari 5 alumni)"), 80)])}</div>
 <div class="card" style="margin-top:24px"><h3>{L("Compared with 2023–2024", "Dibanding periode 2023–2024")}</h3>
 <div style="overflow-x:auto"><table class="ftable"><tr><th>{L("Summary", "Ringkasan")}</th><th>2025–2026</th><th>2023–2024</th></tr>
