@@ -890,10 +890,9 @@ def p_transparency(lang, src, alt):
     use = [("Paid to schools (tuition, re-enrolment, exams)", "Dibayar ke sekolah (SPP, daftar ulang, ujian)", 24359999),
            ("Student transport (school, study sessions, internships)", "Transportasi siswa (sekolah, KBM, PKL)", 8769000),
            ("Uniforms, stationery, data & university applications", "Seragam, ATK, kuota & daftar kuliah", 4468000),
+           ("Activities & campaigns (MicroFilm, FERBI, Hardiknas, Kakak Asuh)", "Kegiatan & kampanye (MicroFilm, FERBI, Hardiknas, kakak asuh)", 3921027),
            ("Website, design & promotion", "Website, desain & promosi", 3758920),
            ("Foundation legal costs (notary & meetings)", "Legalitas yayasan (notaris & rapat)", 3521700),
-           ("MicroFilm & awareness campaigns (FERBI, webinars)", "MicroFilm & kampanye kesadaran (FERBI, webinar)", 3396027),
-           ("Kakak Asuh & children’s activities (National Education Day)", "Kakak asuh & kegiatan anak (Hardiknas)", 525000),
            ("Bank & document fees", "Admin bank & dokumen", 427100)]
     srcs = [("Project MicroFilm competition prize", "Hadiah kompetisi Project MicroFilm", 33000000),
             ("Individual donations", "Donasi perorangan", 11316500),
