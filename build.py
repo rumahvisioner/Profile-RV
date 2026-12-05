@@ -875,12 +875,16 @@ FIN_PDF = "assets/docs/laporan-keuangan-2025-2026.pdf"
 
 
 def fin_bars(rows, lang):
-    top = max(v for _, _, v in rows)
-    total = sum(v for _, _, v in rows)
+    """rows: (en, id, value) or (en, id, value, [(css colour, part), ...]) for a bar split by cost group."""
+    top = max(r[2] for r in rows)
+    total = sum(r[2] for r in rows)
     out = []
-    for en, idn, v in rows:
+    for r in rows:
+        en, idn, v = r[:3]
+        segs = r[3] if len(r) > 3 else [("var(--teal-d)", v)]
+        fill = "".join(f'<div style="width:{part / top * 100:.1f}%;background:{c}"></div>' for c, part in segs)
         jt = f"Rp{v / 1e6:.1f} jt".replace(".", ",") if lang == "id" else f"IDR {v / 1e6:.1f} mn"
-        out.append(f'<div class="fbar"><div>{en if lang == "en" else idn}</div><div class="ft"><div style="width:{v / top * 100:.1f}%"></div></div>'
+        out.append(f'<div class="fbar"><div>{en if lang == "en" else idn}</div><div class="ft">{fill}</div>'
                    f'<div class="fv">{jt} <span>{round(v / total * 100)}%</span></div></div>')
     return "".join(out)
 
@@ -890,10 +894,10 @@ def p_transparency(lang, src, alt):
     use = [("Paid to schools (tuition, re-enrolment, exams)", "Dibayar ke sekolah (SPP, daftar ulang, ujian)", 24359999),
            ("Student transport (school, study sessions, internships)", "Transportasi siswa (sekolah, KBM, PKL)", 8769000),
            ("Uniforms, stationery, data & university applications", "Seragam, ATK, kuota & daftar kuliah", 4468000),
-           ("Activities & campaigns (MicroFilm, FERBI, Hardiknas, Kakak Asuh)", "Kegiatan & kampanye (MicroFilm, FERBI, Hardiknas, kakak asuh)", 3921027),
-           ("Website, design & promotion", "Website, desain & promosi", 3758920),
-           ("Foundation legal costs (notary & meetings)", "Legalitas yayasan (notaris & rapat)", 3521700),
-           ("Bank & document fees", "Admin bank & dokumen", 427100)]
+           ("Activities & campaigns (MicroFilm, FERBI, Hardiknas, Kakak Asuh)", "Kegiatan & kampanye (MicroFilm, FERBI, Hardiknas, kakak asuh)", 3921027, [("var(--teal-d)", 525000), ("var(--pink)", 3396027)]),
+           ("Website, design & promotion", "Website, desain & promosi", 3758920, [("var(--pink)", 3758920)]),
+           ("Foundation legal costs (notary & meetings)", "Legalitas yayasan (notaris & rapat)", 3521700, [("var(--muted)", 3521700)]),
+           ("Bank & document fees", "Admin bank & dokumen", 427100, [("var(--muted)", 427100)])]
     srcs = [("Project MicroFilm competition prize", "Hadiah kompetisi Project MicroFilm", 33000000),
             ("Individual donations", "Donasi perorangan", 11316500),
             ("Board member donations", "Donasi pengurus", 4101000),
