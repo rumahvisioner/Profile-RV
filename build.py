@@ -123,7 +123,6 @@ def card(p, lang, src):
 
 # ------------------------------------------------------------------ shared bits
 WA_SVG = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>'
-ADDRESS = ["Jl. Nurkim Gang Acing No. 87", "RT 02 RW 04, Desa Cibogel", "Kecamatan Ciomas", "Kabupaten Bogor", "Provinsi Jawa Barat, Indonesia"]
 
 
 def wa(msg):
@@ -162,7 +161,7 @@ def footer(lang, src):
     links = "".join(f'<li><a href="{rel(src, out_path(lang, PAGES[k][0]))}">{PAGES[k][1 if lang == "en" else 2]}</a></li>' for k in NAV[1:] + ["kakak", "transparency", "protect"])
     hello = L("Hello Rumah Visioner, I would like to ask about your programs.", "Halo Rumah Visioner, saya ingin bertanya tentang program Rumah Visioner.")
     return f'''<footer class="foot"><div class="wrap">
-<div><h3>Rumah Visioner</h3><p>{"<br>".join(E(a) for a in ADDRESS)}</p></div>
+<div><h3>Rumah Visioner</h3><p>{L("Bogor, West Java, Indonesia", "Bogor, Jawa Barat, Indonesia")}</p></div>
 <div><ul style="margin-top:44px">{links}</ul></div>
 <div class="ct"><h3>{L("Contact", "Kontak")}</h3>
 <p>Email: <a href="mailto:{E(CFG["email"])}">{E(CFG["email"])}</a></p>
@@ -745,7 +744,7 @@ def p_contact(lang, src, alt):
 <section class="sec soft"><div class="wrap grid g3">
 <div><h3>{L("About Rumah Visioner", "Tentang Rumah Visioner")}</h3><p class="muted">{L("Rumah Visioner is a non-profit organization committed to supporting dropout school children in Indonesia through holistic education assistance, mentorship, and family-based support systems.", "Rumah Visioner adalah organisasi nirlaba yang mendampingi anak putus sekolah di Indonesia lewat bantuan pendidikan menyeluruh, mentoring, dan dukungan berbasis keluarga.")}</p></div>
 <div><h3>{L("Contact Us", "Kontak")}</h3><p class="muted">Email: <a href="mailto:{E(CFG["email"])}">{E(CFG["email"])}</a><br>WhatsApp: <a href="{E(wa("Hello Rumah Visioner" if lang == "en" else "Halo Rumah Visioner"))}">{E(CFG["whatsapp_display"])}</a><br>Instagram: <a href="{E(CFG["instagram"])}">@rumahvisioner</a><br>Website: rumahvisioner.org</p></div>
-<div><h3>{L("Address", "Alamat")}</h3><p class="muted">{L("Jl. Nurkim Gang Acing Number 87 RT 02 RW 04<br>Cibogel Village, Ciomas District<br>Bogor Regency, West Java Province", "Jl. Nurkim Gang Acing No. 87 RT 02 RW 04<br>Desa Cibogel, Kecamatan Ciomas<br>Kabupaten Bogor, Jawa Barat")}</p><a href="https://www.google.com/maps/search/?api=1&query=Desa+Cibogel+Ciomas+Bogor">{L("Open in Google Maps →", "Buka di Google Maps →")}</a></div>
+<div><h3>{L("Address", "Alamat")}</h3><p class="muted">{L("Bogor, West Java, Indonesia", "Bogor, Jawa Barat, Indonesia")}</p></div>
 </div></section>
 <section class="sec"><div class="wrap split" style="align-items:start">
 <div><h2>{L("Send us a message", "Kirim pesan")}</h2><p class="lead">{L("For partnerships, volunteering, media, donations or referring a child. The form opens a WhatsApp chat with our team.", "Untuk kemitraan, kerelawanan, media, donasi, atau merekomendasikan anak. Formulir akan membuka chat WhatsApp dengan tim kami.")}</p></div>
@@ -959,7 +958,7 @@ def org_schema():
         "url": SITE + "/", "logo": SITE + "/assets/img/logo.png", "image": SITE + "/assets/img/rv-full-team.jpg",
         "description": "Social-educational organization in Bogor supporting out-of-school children through education financing, mentoring, equivalency education and family support.",
         "foundingDate": "2017", "email": CFG["email"], "telephone": "+" + CFG["whatsapp"],
-        "address": {"@type": "PostalAddress", "streetAddress": "Jl. Nurkim Gang Acing No. 87, RT 02 RW 04, Desa Cibogel", "addressLocality": "Ciomas",
+        "address": {"@type": "PostalAddress", "addressLocality": "Bogor",
                     "addressRegion": "Jawa Barat", "addressCountry": "ID"},
         "sameAs": [CFG["instagram"], CFG["facebook"], "https://www.youtube.com/watch?v=" + CFG["youtube_id"]],
     }
