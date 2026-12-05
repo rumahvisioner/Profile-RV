@@ -430,7 +430,7 @@ TEAM = [
     ("team-maitsaa.jpg", "Maitsaa Rifdah, S.Si., M.Si", ("Secretary", "Sekretaris"), None,
      [("Holds Bachelor’s and Master’s degrees in Family Science and Child Development.", "Sarjana dan Magister Ilmu Keluarga dan Perkembangan Anak."),
       ("Former Chief Executive of HIMAIKO IPB (Family Science Student Association), with leadership experience in family and education initiatives.", "Mantan Ketua HIMAIKO IPB (Himpunan Mahasiswa Ilmu Keluarga dan Konsumen), berpengalaman memimpin inisiatif keluarga dan pendidikan.")]),
-    ("team-stefani.jpg", "Stefani Herlita Sarah", ("General Treasurer", "Bendahara Umum"), None,
+    ("team-stefani.jpg", "Stefani Herlita Sarah, S.Tr.Ak.", ("General Treasurer", "Bendahara Umum"), None,
      [("Undergraduate background in Applied Accounting with experience in financial reporting, taxation, budgeting, and foundation financial management.", "Berlatar pendidikan Akuntansi Terapan, berpengalaman dalam pelaporan keuangan, perpajakan, penganggaran, dan pengelolaan keuangan yayasan.")]),
     ("team-abdullah.jpg", "Abdullah, S.Si", ("Head of Educational Equality Division", "Kepala Divisi Pemerataan Pendidikan"), None,
      [("Delegate of the International Youth Excursion Network (IYEN) #4 in Kuala Lumpur, Malaysia 2024, focusing on youth-led digital solutions in the Education sector for the Sustainable Development Goals, and was awarded as Best Division Leader.", "Delegasi International Youth Excursion Network (IYEN) #4 di Kuala Lumpur, Malaysia 2024, dengan fokus solusi digital berbasis pemuda di sektor pendidikan untuk SDGs, dan meraih penghargaan Best Division Leader.")]),
@@ -890,9 +890,10 @@ def p_transparency(lang, src, alt):
     use = [("Paid to schools (tuition, re-enrolment, exams)", "Dibayar ke sekolah (SPP, daftar ulang, ujian)", 24359999),
            ("Student transport (school, study sessions, internships)", "Transportasi siswa (sekolah, KBM, PKL)", 8769000),
            ("Uniforms, stationery, data & university applications", "Seragam, ATK, kuota & daftar kuliah", 4468000),
-           ("Beneficiary activities (MicroFilm, FERBI, Kakak Asuh)", "Kegiatan penerima manfaat (MicroFilm, FERBI, kakak asuh)", 3921027),
            ("Website, design & promotion", "Website, desain & promosi", 3758920),
            ("Foundation legal costs (notary & meetings)", "Legalitas yayasan (notaris & rapat)", 3521700),
+           ("MicroFilm & awareness campaigns (FERBI, webinars)", "MicroFilm & kampanye kesadaran (FERBI, webinar)", 3396027),
+           ("Kakak Asuh & children’s activities (National Education Day)", "Kakak asuh & kegiatan anak (Hardiknas)", 525000),
            ("Bank & document fees", "Admin bank & dokumen", 427100)]
     srcs = [("Project MicroFilm competition prize", "Hadiah kompetisi Project MicroFilm", 33000000),
             ("Individual donations", "Donasi perorangan", 11316500),
@@ -902,7 +903,7 @@ def p_transparency(lang, src, alt):
             ("Content promotion services", "Jasa promosi konten", 300000)]
     kpis = [(L("IDR 54.3 mn", "Rp54,3 jt"), L("Funds received, 2025–2026", "Dana diterima 2025–2026")),
             (L("IDR 49.2 mn", "Rp49,2 jt"), L("Funds spent, 2025–2026", "Dana disalurkan 2025–2026")),
-            ("84%", L("Spent directly on children’s programs", "Pengeluaran langsung untuk program anak")),
+            ("77%", L("Spent directly on children’s programs", "Pengeluaran langsung untuk program anak")),
             (L("IDR 12.1 mn", "Rp12,1 jt"), L("Cash & bank balance, 30 Nov 2026", "Saldo kas & bank 30 Nov 2026"))]
     kp = "".join(f'<div class="fkpi"><b>{a}</b><span>{b}</span></div>' for a, b in kpis)
     return dict(
@@ -924,8 +925,8 @@ def p_transparency(lang, src, alt):
 <div class="fkpis">{kp}</div>
 <div class="grid g2" style="margin-top:24px;align-items:start">
 <div class="card"><h3>{L("How funds were used, 2025–2026", "Penggunaan dana 2025–2026")}</h3>
-<div class="fsplit" role="img" aria-label="{L("Programs 84%, management and general 8%, publicity and fundraising 8%", "Program 84%, manajemen dan umum 8%, publikasi dan penggalangan dana 8%")}"><div style="flex:41518026;background:var(--teal-d)"></div><div style="flex:3948800;background:var(--muted)"></div><div style="flex:3758920;background:var(--pink)"></div></div>
-<p class="flegend"><span><i style="background:var(--teal-d)"></i>{L("Children’s programs", "Program anak")} 84%</span><span><i style="background:var(--muted)"></i>{L("Management &amp; general", "Manajemen &amp; umum")} 8%</span><span><i style="background:var(--pink)"></i>{L("Publicity &amp; fundraising", "Publikasi &amp; penggalangan dana")} 8%</span></p>
+<div class="fsplit" role="img" aria-label="{L("Programs 77%, management and general 8%, publicity and fundraising 15%", "Program 77%, manajemen dan umum 8%, publikasi dan penggalangan dana 15%")}"><div style="flex:38121999;background:var(--teal-d)"></div><div style="flex:3948800;background:var(--muted)"></div><div style="flex:7154947;background:var(--pink)"></div></div>
+<p class="flegend"><span><i style="background:var(--teal-d)"></i>{L("Children’s programs", "Program anak")} 77%</span><span><i style="background:var(--muted)"></i>{L("Management &amp; general", "Manajemen &amp; umum")} 8%</span><span><i style="background:var(--pink)"></i>{L("Publicity &amp; fundraising", "Publikasi &amp; penggalangan dana")} 15%</span></p>
 {fin_bars(use, lang)}</div>
 <div class="card"><h3>{L("Where funds came from, 2025–2026", "Sumber dana 2025–2026")}</h3>
 {fin_bars(srcs, lang)}
@@ -936,7 +937,7 @@ def p_transparency(lang, src, alt):
 {"".join(f'<div class="fbar"><div>{t}</div><div class="ft"><div style="width:{n / d * 100:.1f}%"></div></div><div class="fv">{n} {L("of", "dari")} {d}</div></div>' for t, n, d in [(L("Parents earn under IDR 1 mn a month (2023)", "Penghasilan orang tua &lt; Rp1 juta/bulan (2023)"), 9, 15), (L("Father deceased or not providing support", "Ayah meninggal atau tidak menafkahi"), 9, 15), (L("Feel better prepared for life’s challenges", "Merasa lebih siap menghadapi tantangan hidup"), 15, 15), (L("Alumni already employed (2023)", "Alumni yang sudah bekerja (2023)"), 4, 5)])}</div>
 <div class="card" style="margin-top:24px"><h3>{L("Compared with 2023–2024", "Dibanding periode 2023–2024")}</h3>
 <div style="overflow-x:auto"><table class="ftable"><tr><th>{L("Summary", "Ringkasan")}</th><th>2025–2026</th><th>2023–2024</th></tr>
-{"".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in [(L("Funds received", "Dana diterima"), L("IDR 54.3 mn", "Rp54,3 jt"), L("IDR 98.6 mn", "Rp98,6 jt")), (L("Funds spent", "Dana disalurkan"), L("IDR 49.2 mn", "Rp49,2 jt"), L("IDR 98.5 mn", "Rp98,5 jt")), (L("Share spent on children’s programs", "Porsi untuk program anak"), "84%", "99%"), (L("From crowdfunding", "Dari crowdfunding"), L("IDR 3.2 mn", "Rp3,2 jt"), L("IDR 45.7 mn", "Rp45,7 jt"))])}</table></div>
+{"".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in [(L("Funds received", "Dana diterima"), L("IDR 54.3 mn", "Rp54,3 jt"), L("IDR 98.6 mn", "Rp98,6 jt")), (L("Funds spent", "Dana disalurkan"), L("IDR 49.2 mn", "Rp49,2 jt"), L("IDR 98.5 mn", "Rp98,5 jt")), (L("Share spent on children’s programs", "Porsi untuk program anak"), "77%", "99%"), (L("From crowdfunding", "Dari crowdfunding"), L("IDR 3.2 mn", "Rp3,2 jt"), L("IDR 45.7 mn", "Rp45,7 jt"))])}</table></div>
 <p class="note" style="margin:14px 0 0">{L("Income fell because in this period the foundation went through a major institutional strengthening: the first change of board since it was founded, a reorganisation of its systems, the drafting of SOPs and the setting up of an incentive system. This left less time and fewer resources for fundraising. The foundation also invested in its legal registration and website so that future fundraising is stronger.", "Penerimaan turun karena pada periode ini yayasan menjalani penguatan kelembagaan besar: pergantian pengurus pertama sejak yayasan berdiri, penataan sistem, penyusunan SOP, dan pembentukan sistem insentif. Waktu dan sumber daya untuk penggalangan dana jadi berkurang. Yayasan juga berinvestasi pada legalitas dan website agar penggalangan dana ke depan lebih kuat.")}</p></div>
 <div class="card" style="margin-top:24px"><h3>{L("Scholarship program results (BVAI)", "Hasil program beasiswa (BVAI)")}</h3>
 <div class="fkpis">{"".join(f'<div class="fkpi"><b>{a}</b><span>{b}</span></div>' for a, b in [(L("12 children", "12 anak"), L("completed scholarship support, 2.9 years on average", "lulus pendampingan beasiswa, rata-rata 2,9 tahun")), (L("3 children", "3 anak"), L("currently supported", "masih didampingi")), (L("1 child", "1 anak"), L("admitted to university through KIP Kuliah (2026)", "diterima kuliah lewat KIP Kuliah (2026)")), (L("IDR 3.0 mn", "Rp3,0 jt"), L("average program cost per child per year", "rata-rata biaya program per anak per tahun"))])}</div></div>
