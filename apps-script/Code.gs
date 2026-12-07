@@ -9,12 +9,12 @@
  *    - Jalankan sebagai: Saya (akun Anda)
  *    - Yang memiliki akses: Siapa saja
  *    Klik Terapkan, izinkan akses, lalu salin "URL aplikasi web" (berakhiran /exec).
- * 4. Tempel URL itu ke content/config.json pada "google_sheets_webapp_url".
+ * 4. Kirim URL itu ke tim website (atau tempel ke content/config.json pada "google_sheets_webapp_url").
  * Selesai. Tab "Kakak Visioner" dan "Kontak" akan terbentuk otomatis saat ada kiriman pertama.
  */
 const SHEETS = { kakak: "Kakak Visioner", contact: "Kontak" };
 const COLUMNS = {
-  kakak: ["Waktu", "Nama", "WhatsApp", "Kota", "Minat", "Rencana donasi/bulan", "Bahasa", "Halaman", "Status tindak lanjut"],
+  kakak: ["Waktu", "Nama", "WhatsApp", "Kota", "Minat", "Adik dipilih", "Rencana donasi/bulan", "Bahasa", "Halaman", "Status tindak lanjut"],
   contact: ["Waktu", "Nama/Lembaga", "Kontak", "Topik", "Pesan", "Bahasa", "Halaman", "Status tindak lanjut"]
 };
 
@@ -31,7 +31,7 @@ function doPost(e) {
   }
   const clip = v => String(v || "").slice(0, 2000);
   const row = form === "kakak"
-    ? [new Date(), clip(p.name), "'" + clip(p.phone), clip(p.city), clip(p.type), clip(p.amount), clip(p.lang), clip(p.page), "Baru"]
+    ? [new Date(), clip(p.name), "'" + clip(p.phone), clip(p.city), clip(p.type), clip(p.child), clip(p.amount), clip(p.lang), clip(p.page), "Baru"]
     : [new Date(), clip(p.name), "'" + clip(p.phone), clip(p.topic), clip(p.message), clip(p.lang), clip(p.page), "Baru"];
   sh.appendRow(row);
   return ContentService.createTextOutput("ok");
