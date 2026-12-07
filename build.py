@@ -313,10 +313,10 @@ def proofgal(src, lang):
     return gallery(src, imgs, "Bukti penyaluran beasiswa", lang)
 
 
-# Education disbursement per school year (July–June), from the foundation journal + monthly recaps.
-# Source: /mnt/project-files/keuangan/penyaluran-per-anak.json (financial report thread, 7 Dec 2026).
+# Education disbursement per calendar year, from the foundation journal + monthly recaps.
+# Source: /mnt/project-files/keuangan/penyaluran-per-tahun.json (financial report thread, 7 Dec 2026).
 # Education only: school fees, registration, exams, equivalency, supplies, uniforms, books, data, transport.
-DISB = [('2018/2019', 6, 1373500), ('2019/2020', 11, 14536900), ('2020/2021', 12, 10059200), ('2021/2022', 17, 31350301), ('2022/2023', 19, 44429878), ('2023/2024', 14, 45631122), ('2024/2025', 11, 35452700), ('2025/2026', 6, 14476500), ('2026/2027', 5, 6918999)]
+DISB = [('2019', 11, 12041400), ('2020', 12, 9108200), ('2021', 12, 15172800), ('2022', 16, 40593801), ('2023', 19, 48359578), ('2024', 13, 44031822), ('2025', 8, 22553000), ('2026', 5, 12368499)]
 
 
 def jt(v, lang):
@@ -330,11 +330,11 @@ def proof_table(lang):
     tr = lambda td_: td_[:-1] + ';text-align:right;white-space:nowrap"'
     rows = "".join(f'<tr><td {td}>{y}{"*" if y == DISB[-1][0] else ""}</td><td {tr(td)}>{n}</td><td {tr(td)}>{jt(a, lang)}</td></tr>' for y, n, a in DISB)
     total = sum(a for y, n, a in DISB)
-    return f'''<h3 style="margin-top:32px">{L("Education support per school year", "Penyaluran biaya pendidikan per tahun ajaran")}</h3>
+    return f'''<h3 style="margin-top:32px">{L("Education support per year", "Penyaluran biaya pendidikan per tahun")}</h3>
 <div style="overflow-x:auto;margin-top:8px"><table style="border-collapse:collapse;width:100%;font-size:15px">
-<thead><tr style="text-align:left;color:var(--muted)"><th {td}>{L("School year", "Tahun ajaran")}</th><th {tr(td)}>{L("Children", "Anak")}</th><th {tr(td)}>{L("Total", "Total")}</th></tr></thead>
-<tbody>{rows}<tr><td style="padding:10px;font-weight:600" colspan="2">{L("Total 2018–2026", "Total 2018–2026")}</td><td style="padding:10px;text-align:right;font-weight:600;white-space:nowrap">{jt(total, lang)}</td></tr></tbody></table></div>
-<p class="muted" style="font-size:14px;margin-top:8px">{L("School fees, registration, exams, equivalency programmes, school supplies, uniforms, books, internet data and transport, from the foundation’s cash records. School year runs July–June; *2026/2027 to 30 November 2026. Living, health and other personal support are not included, so the amounts on the signs in the photos above, which include them, can be higher.", "SPP, daftar ulang, ujian, Kejar Paket, perlengkapan sekolah, seragam, buku, kuota, dan transportasi, dari catatan kas yayasan. Tahun ajaran Juli–Juni; *2026/2027 sampai 30 November 2026. Bantuan biaya hidup, kesehatan, dan kebutuhan pribadi lain tidak dihitung, sehingga nominal di papan foto di atas (yang mencakupnya) bisa lebih besar.")} {L("Children’s names are not shown to protect their privacy.", "Nama anak tidak ditampilkan untuk melindungi privasi mereka.")}</p>'''
+<thead><tr style="text-align:left;color:var(--muted)"><th {td}>{L("Year", "Tahun")}</th><th {tr(td)}>{L("Children", "Anak")}</th><th {tr(td)}>{L("Total", "Total")}</th></tr></thead>
+<tbody>{rows}<tr><td style="padding:10px;font-weight:600" colspan="2">{L("Total 2019–2026", "Total 2019–2026")}</td><td style="padding:10px;text-align:right;font-weight:600;white-space:nowrap">{jt(total, lang)}</td></tr></tbody></table></div>
+<p class="muted" style="font-size:14px;margin-top:8px">{L("School fees, registration, exams, equivalency programmes, school supplies, uniforms, books, internet data and transport, from the foundation’s cash records. *2026 to 30 November. Living, health and other personal support are not included, so the amounts on the signs in the photos above, which include them, can be higher.", "SPP, daftar ulang, ujian, Kejar Paket, perlengkapan sekolah, seragam, buku, kuota, dan transportasi, dari catatan kas yayasan. *2026 sampai 30 November. Bantuan biaya hidup, kesehatan, dan kebutuhan pribadi lain tidak dihitung, sehingga nominal di papan foto di atas (yang mencakupnya) bisa lebih besar.")} {L("Children’s names are not shown to protect their privacy.", "Nama anak tidak ditampilkan untuk melindungi privasi mereka.")}</p>'''
 
 
 def impact_cards(lang):
