@@ -138,12 +138,14 @@ document.querySelectorAll("[data-child]").forEach(a => a.addEventListener("click
   const r = f.querySelector("input[name=type]"); if (r) r.checked = true;
   const n = f.querySelector(".picked"); n.hidden = false;
   n.textContent = (id ? "Anda memilih mendampingi " : "You chose to support ") + a.dataset.child;
+  if (a.dataset.amt) { const amt = f.querySelector("input[name=amount]"); amt.value = a.dataset.amt + (id ? "/bulan" : "/month");
+    f.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.amt === a.dataset.amt ? "true" : "false")); }
 }));
 
 // Mobile sticky "Become a Kakak Visioner" button: hide at top of page and while the form or payment box is visible
 (() => {
   const st = document.querySelector(".kv-sticky"); if (!st) return;
-  const targets = ["#join", "#donate"].map(s => document.querySelector(s)).filter(Boolean);
+  const targets = ["#waiting", "#join", "#donate"].map(s => document.querySelector(s)).filter(Boolean);
   const vis = new Set();
   const upd = () => st.classList.toggle("off", scrollY < 500 || vis.size > 0);
   if ("IntersectionObserver" in window) {

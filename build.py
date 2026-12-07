@@ -622,6 +622,47 @@ def donation_block(lang, src):
     return f'<div class="card lb donate" id="donate"><h3>{L("Payment details", "Rekening donasi")}</h3><div class="donate-in">{acc}{qr}</div><p class="note" style="margin:14px 0 0">{L("Please send your transfer receipt via WhatsApp so we can confirm and record your support.", "Kirim bukti transfer lewat WhatsApp agar donasi Anda kami konfirmasi dan catat.")}</p></div>'
 
 
+KIDS = [
+    # key, name, age, grade (en, id), dream, quote, story, achievement, needs [(en, id, amount)], full, partial
+    ("n", "Neisya", 16, ("Grade 10, vocational school", "Kelas 10 SMK"), ("Entrepreneur", "Pengusaha"),
+     ("I want to make my parents happy and reach my dreams.", "Neisya ingin membahagiakan orang tua dan agar cita-cita tercapai."),
+     ("Dropped out because her family could not afford school. Talented, polite and a critical thinker.", "Sempat putus sekolah karena keluarga tidak mampu membiayai. Berbakat, sopan, dan kritis dalam berpikir."),
+     ("2nd place, Bogor City Pencak Silat Championship (2023)", "Juara 2 Kejuaraan Pencak Silat Tingkat Kota Bogor (2023)"),
+     [("School fees (SPP)", "SPP", 220000), ("Enrolment fee instalment", "Cicilan uang pangkal", 355000), ("Routine mentoring", "Pembinaan rutin", 25000)], 600000, 200000),
+    ("r", "Riani", 20, ("Grade 12, senior high school", "Kelas 12 SMA"), ("Prosecutor or lawyer", "Jaksa/pengacara"),
+     ("Not everyone gets the chance to learn and chase their dreams, so I will make the most of it.", "Tak semua orang punya kesempatan belajar dan mengejar cita-cita, maka akan kujalani sebaik mungkin."),
+     ("Left school to work and support her family during the pandemic, then joined the free equivalency programme (Kejar Paket) on her own initiative and is now back in formal school.", "Sempat berhenti sekolah untuk bekerja membantu keluarga saat pandemi. Atas inisiatif sendiri ia ikut Kejar Paket gratis, dan kini kembali ke sekolah formal."),
+     ("Bogor City Youth Ambassador (2019)", "Duta Remaja Putri Kota Bogor (2019)"),
+     [("School fees (SPP)", "SPP", 320000), ("Other school costs (e.g. exams)", "Biaya sekolah lainnya (mis. ujian)", 305000), ("Routine mentoring", "Pembinaan rutin", 25000)], 650000, 200000),
+    ("a", "Arieal", 17, ("Grade 11, vocational school", "Kelas 11 SMK"), ("Soldier (TNI) and badminton athlete", "TNI & atlet badminton"),
+     ("Determined to change my life and succeed.", "Tekad untuk merubah menjadi sukses."),
+     ("Dropped out because his family could not afford the next level of school. Cheerful and easy to talk to; his father is his role model.", "Sempat putus sekolah karena keterbatasan biaya untuk lanjut ke jenjang berikutnya. Ceria dan mudah bergaul; ayahnya adalah idolanya."),
+     ("2nd place, neighbourhood badminton tournament (2025)", "Juara 2 lomba badminton antar-RT (2025)"),
+     [("School fees (SPP)", "SPP", 220000), ("Enrolment fee instalment", "Cicilan uang pangkal", 130000), ("Routine mentoring", "Pembinaan rutin", 50000)], 400000, 100000),
+]
+
+
+def rp(v, lang):
+    s = f"{v:,}".replace(",", "." if lang == "id" else ",")
+    return ("Rp" if lang == "id" else "IDR ") + s
+
+
+def kid_cards(lang, src):
+    L = lambda en, idn: en if lang == "en" else idn
+    j = 0 if lang == "en" else 1
+    out = []
+    for k, name, age, grade, dream, q, story, ach, needs, full, part in KIDS:
+        rows = "".join(f'<li><span>{n[j]}</span><b>{rp(n[2], lang)}</b></li>' for n in needs)
+        out.append(
+            f'<article class="card kid"><div class="kid-top"><img src="{rel(src, "assets/img/kv-" + k + ".jpg")}" alt="{L("Photo of", "Foto")} {name}" loading="lazy" width="480" height="480">'
+            f'<div><h3>{name}</h3><p class="muted">{age} {L("years old", "tahun")} · {grade[j]}<br>{L("Dream", "Cita-cita")}: {dream[j]}</p></div></div>'
+            f'<blockquote>“{q[j]}”</blockquote><p class="kid-story">{story[j]}</p><p class="kid-ach">🏅 {ach[j]}</p>'
+            f'<div class="kid-need"><p>{L("Monthly need", "Kebutuhan per bulan")} <b>{rp(full, lang)}</b></p><ul>{rows}</ul></div>'
+            f'<div class="kid-btns"><a class="btn btn-pink" href="#join" data-child="{name}" data-amt="{rp(full, "id")}">{L("Full support", "Dukung penuh")} · {rp(full, lang)}{L("/mo", "/bln")}</a>'
+            f'<a class="btn btn-line" href="#join" data-child="{name}" data-amt="{rp(part, "id")}">{L("Partial support", "Dukung sebagian")} · {rp(part, lang)}{L("/mo", "/bln")}</a></div></article>')
+    return "".join(out)
+
+
 def p_kakak(lang, src, alt):
     L = lambda en, idn: en if lang == "en" else idn
     A = lambda k: rel(src, out_path(lang, PAGES[k][0]))
@@ -636,9 +677,9 @@ def p_kakak(lang, src, alt):
         body=f'''{banner(src, "slide-deri.jpg", L("Beneficiary D. holding his certificate", "Penerima D. memegang ijazah"), L("Help an out-of-school child go back to school", "Bantu anak putus sekolah kembali bersekolah"), L("Become a Kakak Visioner. 100% of your donation goes to the education of the child you support, with no deductions, and their mentor updates you every month.", "Jadi Kakak Visioner. 100% donasi Anda untuk pendidikan anak yang Anda dampingi, tanpa potongan, dan mentornya mengabari perkembangannya setiap bulan."), tag="h1", extra=f'<div class="row" style="margin-top:22px"><a class="btn btn-pink" href="#join">{L("Join now", "Daftar sekarang")}</a><a class="btn btn-white" href="#how">{L("How it works", "Cara kerjanya")}</a></div>')}
 <section class="sec" id="waiting"><div class="wrap">
 <h2>{L("Children waiting for a Kakak Visioner", "Adik yang sedang menunggu Kakak Visioner")}</h2>
-<p class="lead">{L("Arieal, Neisya and Riani currently need a regular donor to stay in school. Their photos are shared with the consent of the children and their parents or guardians.", "Arieal, Neisya, dan Riani sedang membutuhkan donatur rutin agar tetap bersekolah. Foto ditampilkan atas persetujuan adik dan orang tua/walinya.")}</p>
-<div class="kids">{"".join(f'<div class="card kid"><img src="{rel(src, "assets/img/kv-" + k + ".jpg")}" alt="{L("Photo of", "Foto")} {i}" loading="lazy" width="480" height="480"><h3>{i}</h3><p class="muted">{L("Waiting for a Kakak Visioner", "Menunggu Kakak Visioner")}</p><a class="btn btn-pink" href="#join" data-child="{i}">{L("Support", "Dampingi")} {i}</a></div>' for k, i in [("a", "Arieal"), ("n", "Neisya"), ("r", "Riani")])}</div>
-<p class="note" style="margin-top:14px">{L("Not ready to give monthly?", "Belum siap berdonasi rutin?")} <a href="#donate">{L("Give once via QRIS or bank transfer", "Donasi sekali lewat QRIS atau transfer")}</a>. {L("Our team will share each child’s story and needs with you directly after you register.", "Kisah dan kebutuhan setiap adik akan dijelaskan langsung oleh tim kami setelah Anda mendaftar.")}</p>
+<p class="lead">{L("Neisya, Riani and Arieal currently need a regular donor to stay in school. Their photos are shared with the consent of the children and their parents or guardians.", "Neisya, Riani, dan Arieal sedang membutuhkan donatur rutin agar tetap bersekolah. Foto ditampilkan atas persetujuan adik dan orang tua/walinya.")}</p>
+<div class="kids">{kid_cards(lang, src)}</div>
+<p class="note" style="margin-top:14px">{L("Not ready to give monthly?", "Belum siap berdonasi rutin?")} <a href="#donate">{L("Give once via QRIS or bank transfer", "Donasi sekali lewat QRIS atau transfer")}</a>. {L("“Routine mentoring” covers the child’s regular mentoring activities.", "“Pembinaan rutin” adalah biaya kegiatan pendampingan rutin si adik.")}</p>
 </div></section>
 <section class="sec"><div class="wrap split" style="align-items:start">
 <div><h2>{L("What is Kakak Visioner?", "Apa itu Kakak Visioner?")}</h2>
@@ -674,7 +715,7 @@ def p_kakak(lang, src, alt):
 <div class="field"><label for="kv-name">{L("Full name", "Nama lengkap")}</label><input id="kv-name" name="name" autocomplete="name" required></div>
 <div class="field"><label for="kv-phone">{L("WhatsApp number", "Nomor WhatsApp")}</label><input id="kv-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" required></div>
 <div class="field"><label for="kv-city">{L("City (optional)", "Kota (opsional)")}</label><input id="kv-city" name="city" autocomplete="address-level2"></div>
-<div class="field"><label for="kv-amount">{L("Planned monthly contribution (optional)", "Rencana donasi per bulan (opsional)")}</label><div class="chips" role="group" aria-label="{L("Suggested amounts", "Pilihan nominal")}">{"".join(f'<button type="button" class="chip" data-amt="{a}">{a}</button>' for a in ["Rp250.000", "Rp500.000", "Rp1.000.000"])}<button type="button" class="chip" data-amt="">{L("Other", "Lainnya")}</button></div><input id="kv-amount" name="amount" inputmode="numeric" placeholder="{L("e.g. Rp250,000", "mis. Rp250.000")}"><p class="note" style="margin:6px 0 0">{L("IDR 250,000 a month ≈ the average education cost of one child (2025).", "Rp250.000/bulan ≈ rata-rata biaya pendidikan satu anak per bulan (2025).")}</p></div>
+<div class="field"><label for="kv-amount">{L("Planned monthly contribution (optional)", "Rencana donasi per bulan (opsional)")}</label><div class="chips" role="group" aria-label="{L("Suggested amounts", "Pilihan nominal")}">{"".join(f'<button type="button" class="chip" data-amt="{a}">{a}</button>' for a in ["Rp100.000", "Rp200.000", "Rp400.000", "Rp600.000"])}<button type="button" class="chip" data-amt="">{L("Other", "Lainnya")}</button></div><input id="kv-amount" name="amount" inputmode="numeric" placeholder="{L("e.g. Rp250,000", "mis. Rp250.000")}"><p class="note" style="margin:6px 0 0">{L("Each child’s full monthly need is listed on their card above. Partial support starts from IDR 100,000 a month.", "Kebutuhan penuh tiap adik tertera di kartunya di atas. Dukungan sebagian mulai Rp100.000 per bulan.")}</p></div>
 <button class="btn btn-pink" type="submit" style="width:100%">{L("Send via WhatsApp", "Kirim lewat WhatsApp")}</button>
 <p class="note" style="margin:12px 0 0">{L("Your details are sent to our team and recorded so we can follow up. They are never shared.", "Data Anda dikirim ke tim kami dan dicatat agar bisa kami tindak lanjuti. Data tidak akan dibagikan.")}</p>
 <p class="note sent" hidden style="margin-top:8px">{L("WhatsApp did not open?", "WhatsApp tidak terbuka?")} <a href="#">{L("Click here to send the message", "Klik di sini untuk mengirim pesan")}</a>.</p>
