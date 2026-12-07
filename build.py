@@ -691,12 +691,11 @@ def p_kakak(lang, src, alt):
 <div class="card lb lb-pink"><h3>{L("Package A, B, C", "Paket A, B, C")}</h3><p class="muted">{L("A path to a certificate for children past school age.", "Jalan menuju ijazah bagi anak yang melewati usia sekolah.")}</p></div>
 <div class="card lb lb-red"><h3>{L("Monthly updates", "Update bulanan")}</h3><p class="muted">{L("Progress shared with you by the child’s mentor.", "Perkembangan anak dikabarkan langsung oleh mentornya.")}</p></div>
 </div></div></section>
-<section class="sec soft"><div class="wrap">
-<h2>{L("What it costs to keep one child in school", "Berapa biaya menjaga satu anak tetap bersekolah")}</h2>
-<p class="lead">{L("Needs differ for every child. In 2025 our education programme cost on average <b>IDR 2.8 million per child per year</b>, or roughly <b>IDR 235,000 a month</b>.", "Kebutuhan tiap anak berbeda. Pada 2025, rata-rata biaya program pendidikan kami sekitar <b>Rp2,8 juta per anak per tahun</b>, atau kira-kira <b>Rp235 ribu per bulan</b>.")} <a href="{A("transparency")}">{L("See our financial report", "Lihat laporan keuangan kami")}</a>.</p>
-<p class="muted">{L("Below: documented scholarship disbursements per child, 2019–2021.", "Di bawah ini: bukti penyaluran beasiswa per anak, 2019–2021.")}</p>
-{proofgal(src, lang)}
-<p><a href="{A("impact")}#accountability">{L("See all accountability records →", "Lihat semua bukti akuntabilitas →")}</a></p>
+<section class="sec soft"><div class="wrap split proof-mini">
+<div><h2>{L("Your donation reaches the child", "Donasi Anda sampai ke anak")}</h2>
+<p class="lead">{L("Every scholarship payment is documented per child. Each child holds a sign showing the amount they received.", "Setiap penyaluran beasiswa kami dokumentasikan per anak, lengkap dengan papan nominal yang diterima.")}</p>
+<p class="row" style="gap:10px 20px"><a href="{A("impact")}#accountability">{L("See all records →", "Lihat semua bukti →")}</a><a href="{A("transparency")}">{L("Financial report →", "Laporan keuangan →")}</a></p></div>
+<div class="pm-grid">{"".join(f'<img src="{rel(src, "assets/img/proof/" + f + ".jpg")}" alt="{L("Scholarship disbursement record", "Bukti penyaluran beasiswa")} {n}, {a}" loading="lazy">' for f, n, y, a in PROOF[:4])}</div>
 </div></section>
 <section class="sec" id="how"><div class="wrap split" style="align-items:start">
 <div><h2>{L("How it works", "Cara kerjanya")}</h2>

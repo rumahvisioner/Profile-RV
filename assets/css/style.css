@@ -340,3 +340,5 @@ textarea{min-height:120px;resize:vertical}
 .kid-btns{display:grid;gap:8px}.kid-btns .btn{width:100%;min-height:46px;font-size:15px;padding:0 12px}
 @media(max-width:1100px){.kids{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.kids{grid-template-columns:1fr}}
+.proof-mini{align-items:center}.pm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pm-grid img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+@media(max-width:760px){.pm-grid{grid-template-columns:repeat(4,1fr);gap:6px}.pm-grid img{border-radius:8px}}
