@@ -560,7 +560,7 @@ def p_impact(lang, src, alt):
     story = post_out(lang, "raka-from-street-busker-to-student")
     return dict(
         title=L("Our Social Impact · Rumah Visioner", "Dampak · Rumah Visioner"),
-        desc=L("80+ out-of-school children supported, 11 graduated from high school, IDR 100+ million distributed. Stories, accountability records and reports.", "80+ anak putus sekolah didampingi, 11 lulus SMA, Rp100 juta+ tersalurkan. Cerita, bukti akuntabilitas, dan laporan."),
+        desc=L("80+ out-of-school children supported, 11 graduated from high school, IDR 200+ million distributed. Stories, accountability records and reports.", "80+ anak putus sekolah didampingi, 11 lulus SMA, Rp200 juta+ tersalurkan. Cerita, bukti akuntabilitas, dan laporan."),
         og="raka.jpg",
         body=f'''{ptitle(L("Our Social Impact", "Dampak"))}
 {banner(src, "salman-itb.jpg", L("Rumah Visioner team and beneficiaries at Rumah Amal Salman ITB", "Tim dan anak dampingan Rumah Visioner di Rumah Amal Salman ITB"), L("Our Social Impact", "Dampak Kami"), L("Impact at a Glance (2017–2025)", "Dampak dalam Angka (2017–2025)"))}
