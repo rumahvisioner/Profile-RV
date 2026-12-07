@@ -342,3 +342,16 @@ textarea{min-height:120px;resize:vertical}
 @media(max-width:700px){.kids{grid-template-columns:1fr}}
 .proof-mini{align-items:center}.pm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pm-grid img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
 @media(max-width:760px){.pm-grid{grid-template-columns:repeat(4,1fr);gap:6px}.pm-grid img{border-radius:8px}}
+.acct-s{display:flex;gap:20px 32px;align-items:center;justify-content:space-between;flex-wrap:wrap}.acct-s>div{max-width:640px}.acct-s h2{margin-top:0}
+.dc-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:20px;margin-top:28px;align-items:stretch}
+.dc-kpis{display:grid;gap:12px}.dc-kpi{background:var(--teal-l);border-radius:16px;padding:16px 18px;display:grid;gap:2px}.dc-kpi b{font-size:28px;line-height:1.15;color:var(--teal-d)}.dc-kpi span{font-size:14px;color:var(--text);line-height:1.4}
+.dc{margin:0;padding:20px 20px 14px}.dc figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dc-cols{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;height:280px;align-items:end}
+.dc-col{display:flex;flex-direction:column;height:100%;text-align:center;min-width:0}
+.dc-track{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+.dc-bar{background:linear-gradient(180deg,var(--teal),var(--teal-d));border-radius:8px 8px 3px 3px;width:100%}
+.dc-part{background:repeating-linear-gradient(45deg,var(--teal),var(--teal) 6px,#5cc3c6 6px,#5cc3c6 12px)}
+.dc-v{font-size:13px;font-weight:600;color:var(--ink);padding-bottom:4px}
+.dc-y{font-size:13px;font-weight:600;color:var(--ink);margin-top:6px}.dc-n{font-size:11px;color:var(--muted);line-height:1.2}
+@media(max-width:900px){.dc-wrap{grid-template-columns:1fr}.dc-kpis{grid-template-columns:repeat(3,1fr)}.dc-kpi b{font-size:22px}}
+@media(max-width:560px){.dc-kpis{grid-template-columns:1fr}.dc-kpi{grid-template-columns:auto 1fr;align-items:center;gap:12px}.dc-cols{gap:4px;height:220px}.dc-v{font-size:10.5px}.dc-y{font-size:11px}.dc-n{font-size:9.5px}.dc{padding:16px 12px 12px}}

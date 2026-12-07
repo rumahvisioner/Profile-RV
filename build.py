@@ -324,6 +324,26 @@ def jt(v, lang):
     return f"Rp{s.replace('.', ',')} jt" if lang == "id" else f"IDR {s} million"
 
 
+def disb_chart(lang):
+    L = lambda en, idn: en if lang == "en" else idn
+    total = sum(a for y, n, a in DISB)
+    peak_y, peak_n, _ = max(DISB, key=lambda r: r[1])
+    mx = max(a for y, n, a in DISB)
+    num = lambda v: f"{v / 1e6:.1f}".replace(".", "," if lang == "id" else ".")
+    cols = "".join(
+        f'<div class="dc-col"><div class="dc-track"><span class="dc-v">{num(a)}</span><div class="dc-bar{" dc-part" if y == DISB[-1][0] else ""}" style="height:{max(4, round(a / mx * 88))}%"></div></div>'
+        f'<span class="dc-y">{y}{"*" if y == DISB[-1][0] else ""}</span><span class="dc-n">{n} {L("children", "anak")}</span></div>' for y, n, a in DISB)
+    kpis = [(jt(total, lang), L("for children’s education, 2019–2026", "untuk pendidikan anak, 2019–2026")),
+            (str(peak_n), L(f"children supported in {peak_y}, our busiest year", f"anak dibiayai pada {peak_y}, tahun terbanyak")),
+            (str(len(DISB)), L("years of continuous support", "tahun penyaluran tanpa jeda"))]
+    return f'''<div class="dc-wrap">
+<div class="dc-kpis">{"".join(f'<div class="dc-kpi"><b>{v}</b><span>{t}</span></div>' for v, t in kpis)}</div>
+<figure class="card dc"><figcaption><b>{L("Education support per year", "Penyaluran biaya pendidikan per tahun")}</b><span class="muted">{L("IDR million", "juta rupiah")}</span></figcaption>
+<div class="dc-cols" role="img" aria-label="{L("Bar chart of education support per year", "Grafik batang penyaluran biaya pendidikan per tahun")}: {"; ".join(f"{y}: {jt(a, lang)}, {n} {L('children', 'anak')}" for y, n, a in DISB)}">{cols}</div></figure>
+</div>
+<p class="note" style="margin-top:12px">{L("School fees, exams, school supplies, uniforms, books, internet data and transport, from the foundation’s cash records. *2026 to 30 November. Living and health support are not included. Children’s names are not shown to protect their privacy.", "SPP, ujian, perlengkapan sekolah, seragam, buku, kuota, dan transportasi, dari catatan kas yayasan. *2026 sampai 30 November. Bantuan biaya hidup dan kesehatan tidak dihitung. Nama anak tidak ditampilkan untuk melindungi privasi.")}</p>'''
+
+
 def proof_table(lang):
     L = lambda en, idn: en if lang == "en" else idn
     td = 'style="padding:10px;border-bottom:1px solid var(--line)"'
@@ -565,10 +585,10 @@ def p_impact(lang, src, alt):
 <p style="margin-top:16px"><a href="{rel(src, story)}">{L("Read the full story on our blog →", "Baca kisah lengkapnya di blog →")}</a></p>
 </div></div></div></section>
 <section class="sec" id="accountability"><div class="wrap">
-<div class="acct"><h2>{L("Accountability &amp; Reporting", "Akuntabilitas &amp; Pelaporan")}</h2><p>{L("Rumah Visioner is committed to transparency and accountability in delivering measurable social impact and managing donor funds responsibly.", "Rumah Visioner berkomitmen pada transparansi dan akuntabilitas dalam menghadirkan dampak sosial yang terukur serta mengelola dana donatur secara bertanggung jawab.")}</p><p>{L("We regularly document our programs, beneficiary progress, and fund utilization to ensure our accountability and continuous reporting.", "Kami rutin mendokumentasikan program, perkembangan anak dampingan, dan penggunaan dana sebagai wujud akuntabilitas dan pelaporan berkelanjutan.")}</p><p style="margin:0"><a href="{rel(src, out_path(lang, PAGES["transparency"][0]))}">{L("Read our 2025–2026 financial report →", "Baca laporan keuangan 2025–2026 →")}</a></p></div>
-<h3 style="margin-top:36px">{L("Scholarship disbursement records, 2019–2021", "Contoh bukti penyaluran beasiswa, 2019–2021")}</h3>
-{proofgal(src, lang)}
-{proof_table(lang)}
+<div class="acct acct-s"><div><h2>{L("Accountability &amp; Reporting", "Akuntabilitas &amp; Pelaporan")}</h2><p style="margin:0">{L("Every rupiah for the children is recorded and reported. Here is where the education funds went, year by year.", "Setiap rupiah untuk anak kami catat dan laporkan. Berikut ke mana dana pendidikan tersalurkan, dari tahun ke tahun.")}</p></div><a class="btn btn-white" href="{rel(src, out_path(lang, PAGES["transparency"][0]))}">{L("Financial report", "Laporan keuangan")}</a></div>
+{disb_chart(lang)}
+<div class="proof-mini split" style="margin-top:40px"><div><h3 style="margin:0 0 8px">{L("Proof on the ground", "Bukti di lapangan")}</h3><p class="muted" style="margin:0">{L("Examples from 2019–2021: each child holds a sign showing the total support they received that school year, including living and health support.", "Contoh 2019–2021: setiap anak memegang papan berisi total bantuan yang diterima pada tahun ajaran itu, termasuk biaya hidup dan kesehatan.")}</p></div>
+<div class="pm-grid">{"".join(f'<img src="{rel(src, "assets/img/proof/" + f + ".jpg")}" alt="{L("Scholarship disbursement record", "Bukti penyaluran beasiswa")} {n}, {a}" loading="lazy">' for f, n, y, a in PROOF[:4])}</div></div>
 <p style="margin-top:8px"><a href="{rel(src, out_path(lang, "child-protection.html"))}">{L("How we protect children’s identity and safety →", "Cara kami melindungi identitas dan keamanan anak →")}</a></p>
 </div></section>
 <section class="sec soft"><div class="wrap split">
