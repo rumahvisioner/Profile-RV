@@ -881,6 +881,7 @@ def p_campaign(lang, src, alt):
 
 
 FIN_PDF = "assets/docs/laporan-keuangan-2025.pdf"
+FIN_PDF26 = "assets/docs/laporan-keuangan-2026-sementara.pdf"
 
 
 def fin_bars(rows, lang):
@@ -926,8 +927,8 @@ def p_transparency(lang, src, alt):
 <section class="sec" style="padding-top:12px"><div class="wrap split" style="align-items:start">
 <div><h2>{L("Where your donation goes", "Ke mana donasi Anda pergi")}</h2>
 <p class="lead">{L("Summary of the financial report of Lentera Visioner Indonesia Foundation (Rumah Visioner) for the two-year period 2025–2026 (to November 2026), prepared by the board with reference to ISAK 35, the Indonesian standard for non-profit financial statements.", "Ringkasan laporan keuangan Yayasan Lentera Visioner Indonesia (Rumah Visioner) untuk periode dua tahunan 2025–2026 (sampai November 2026), disusun pengurus dengan acuan ISAK 35.")}</p>
-<p class="muted" style="font-size:14px">{L("This summary covers 2025–2026 (to November 2026), compared with 2023–2024. Full financial reports are prepared per year; the 2026 report follows after the books close in December.", "Ringkasan ini mencakup 2025–2026 (sampai November 2026), dengan pembanding 2023–2024. Laporan keuangan lengkap disusun per tahun; laporan 2026 menyusul setelah tutup buku Desember.")}</p>
-<p><a class="btn btn-pink" href="{rel(src, FIN_PDF)}" download>{L("Download 2025 Financial Report (PDF)", "Unduh Laporan Keuangan 2025 (PDF)")}</a></p></div>
+<p class="muted" style="font-size:14px">{L("This summary covers 2025–2026 (to November 2026), compared with 2023–2024. Full financial reports are prepared per year. The 2026 report is an interim version (to November); the final version follows after the books close in December.", "Ringkasan ini mencakup 2025–2026 (sampai November 2026), dengan pembanding 2023–2024. Laporan keuangan lengkap disusun per tahun. Laporan 2026 masih versi sementara (sampai November); versi final menyusul setelah tutup buku Desember.")}</p>
+<p class="row" style="gap:12px"><a class="btn btn-pink" href="{rel(src, FIN_PDF)}" download>{L("Download 2025 Financial Report (PDF)", "Unduh Laporan Keuangan 2025 (PDF)")}</a><a class="btn btn-line" href="{rel(src, FIN_PDF26)}" download>{L("Download 2026 Financial Report – interim (PDF)", "Unduh Laporan Keuangan 2026 – sementara (PDF)")}</a></p></div>
 <div class="card lb"><h3>{L("Legal status", "Legalitas")}</h3>
 <p class="muted" style="margin:0">{L("Rumah Visioner operates under Lentera Visioner Indonesia Foundation, registered under a decree of the Ministry of Law and Human Rights of the Republic of Indonesia in 2022.", "Rumah Visioner bernaung di bawah Yayasan Lentera Visioner Indonesia, terdaftar dengan SK Kementerian Hukum dan HAM RI tahun 2022.")}</p>
 <p class="muted" style="margin:12px 0 0;font-size:14px">{L("Decree", "SK Menkumham")}: AHU-0020305.AH.01.04.{L("Year", "Tahun")} 2022<br>NPWP: 61.183.651.1-404.000</p>
