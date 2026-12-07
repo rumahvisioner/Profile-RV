@@ -386,3 +386,12 @@ textarea{min-height:120px;resize:vertical}
 @media(max-width:1000px){.menu{display:inline-flex;align-items:center}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:8px 16px 16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.nav.open{display:flex}.top .wrap{position:relative}
 .dd{border-bottom:1px solid var(--line)}.ddb{width:100%;justify-content:space-between;font-size:15px;padding:14px 12px;text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink)}
 .ddm{position:static;box-shadow:none;border:0;padding:0 0 8px 8px;min-width:0}.nav>a{font-size:15px;padding:14px 12px;text-transform:none;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line)}.nav .btn{margin:12px 0 0}.langmenu{margin-left:auto}.top .menu{margin-left:8px}}
+
+/* kid cards: align rows across cards */
+.kids{grid-auto-flow:row;row-gap:20px}
+.kid{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:12px;align-content:start}
+.kid-top{align-items:center}.kid-top img{width:88px;height:88px}.kid h3{font-size:22px}.kid-top p{font-size:14px}
+.kid-dream{margin:0;font-size:14px;color:var(--text)}.kid-dream b{color:var(--ink);font-weight:600}
+.kid blockquote{font-size:15px;align-self:start}.kid-story,.kid-ach{align-self:start}
+.kid-need{margin-top:0;align-self:stretch;display:flex;flex-direction:column}.kid-need ul{font-size:13.5px}.kid-need li span{white-space:nowrap}
+.kid-btns .btn{font-size:14.5px;white-space:nowrap;padding:0 10px}

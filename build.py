@@ -681,7 +681,7 @@ KIDS = [
      ("Not everyone gets the chance to learn and chase their dreams, so I will make the most of it.", "Tak semua orang punya kesempatan belajar dan mengejar cita-cita, maka akan kujalani sebaik mungkin."),
      ("Left school to work and support her family during the pandemic, then joined the free equivalency programme (Kejar Paket) on her own initiative and is now back in formal school.", "Sempat berhenti sekolah untuk bekerja membantu keluarga saat pandemi. Atas inisiatif sendiri ia ikut Kejar Paket gratis, dan kini kembali ke sekolah formal."),
      ("Bogor City Youth Ambassador (2019)", "Duta Remaja Putri Kota Bogor (2019)"),
-     [("School fees (SPP)", "SPP", 320000), ("Other school costs (e.g. exams)", "Biaya sekolah lainnya (mis. ujian)", 305000), ("Routine mentoring", "Pembinaan rutin", 25000)], 650000, 200000),
+     [("School fees (SPP)", "SPP", 320000), ("Exams & other costs", "Ujian & biaya lain", 305000), ("Routine mentoring", "Pembinaan rutin", 25000)], 650000, 200000),
     ("a", "Arieal", 17, ("Grade 11, vocational school", "Kelas 11 SMK"), ("Soldier (TNI) and badminton athlete", "TNI & atlet badminton"),
      ("Determined to change my life and succeed.", "Tekad untuk merubah menjadi sukses."),
      ("Dropped out because his family could not afford the next level of school. Cheerful and easy to talk to; his father is his role model.", "Sempat putus sekolah karena keterbatasan biaya untuk lanjut ke jenjang berikutnya. Ceria dan mudah bergaul; ayahnya adalah idolanya."),
@@ -695,6 +695,10 @@ def rp(v, lang):
     return ("Rp" if lang == "id" else "IDR ") + s
 
 
+def rpk(v, lang):
+    return (f"Rp{v // 1000}rb" if lang == "id" else f"IDR {v // 1000}k")
+
+
 def kid_cards(lang, src):
     L = lambda en, idn: en if lang == "en" else idn
     j = 0 if lang == "en" else 1
@@ -703,11 +707,11 @@ def kid_cards(lang, src):
         rows = "".join(f'<li><span>{n[j]}</span><b>{rp(n[2], lang)}</b></li>' for n in needs)
         out.append(
             f'<article class="card kid"><div class="kid-top"><img src="{rel(src, "assets/img/kv-" + k + ".jpg")}" alt="{L("Photo of", "Foto")} {name}" loading="lazy" width="480" height="480">'
-            f'<div><h3>{name}</h3><p class="muted">{age} {L("years old", "tahun")} · {grade[j]}<br>{L("Dream", "Cita-cita")}: {dream[j]}</p></div></div>'
-            f'<blockquote>“{q[j]}”</blockquote><p class="kid-story">{story[j]}</p><p class="kid-ach">🏅 {ach[j]}</p>'
+            f'<div><h3>{name}</h3><p class="muted">{age} {L("years old", "tahun")} · {grade[j]}</p></div></div>'
+            f'<p class="kid-dream">{L("Dream", "Cita-cita")}: <b>{dream[j]}</b></p><blockquote>“{q[j]}”</blockquote><p class="kid-story">{story[j]}</p><p class="kid-ach">🏅 {ach[j]}</p>'
             f'<div class="kid-need"><p>{L("Monthly need", "Kebutuhan per bulan")} <b>{rp(full, lang)}</b></p><ul>{rows}</ul></div>'
-            f'<div class="kid-btns"><a class="btn btn-pink" href="#join" data-child="{name}" data-amt="{rp(full, "id")}">{L("Full support", "Dukung penuh")} · {rp(full, lang)}{L("/mo", "/bln")}</a>'
-            f'<a class="btn btn-line" href="#join" data-child="{name}" data-amt="{rp(part, "id")}">{L("Partial support", "Dukung sebagian")} · {rp(part, lang)}{L("/mo", "/bln")}</a></div></article>')
+            f'<div class="kid-btns"><a class="btn btn-pink" href="#join" data-child="{name}" data-amt="{rp(full, "id")}">{L("Full support", "Dukung penuh")} · {rpk(full, lang)}{L("/mo", "/bln")}</a>'
+            f'<a class="btn btn-line" href="#join" data-child="{name}" data-amt="{rp(part, "id")}">{L("Partial support", "Dukung sebagian")} · {rpk(part, lang)}{L("/mo", "/bln")}</a></div></article>')
     return "".join(out)
 
 
