@@ -395,3 +395,4 @@ textarea{min-height:120px;resize:vertical}
 .kid blockquote{font-size:15px;align-self:start}.kid-story,.kid-ach{align-self:start}
 .kid-need{margin-top:0;align-self:stretch;display:flex;flex-direction:column}.kid-need ul{font-size:13.5px}.kid-need li span{white-space:nowrap}
 .kid-btns .btn{font-size:14.5px;white-space:nowrap;padding:0 10px}
+@media(max-width:440px){.g4{grid-template-columns:1fr!important}}.card h3{overflow-wrap:break-word;hyphens:auto}
