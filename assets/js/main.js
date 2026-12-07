@@ -13,6 +13,12 @@ const say = m => { toast.textContent = m; toast.classList.add("on"); clearTimeou
 /* mobile menu */
 const mb = $("#menu-btn"), nv = $("#nav");
 if (mb && nv) mb.addEventListener("click", () => mb.setAttribute("aria-expanded", nv.classList.toggle("open")));
+/* grouped dropdowns in the main menu */
+const dds = $$(".dd");
+const ddClose = except => dds.forEach(d => { if (d !== except) { d.classList.remove("open"); $(".ddb", d).setAttribute("aria-expanded", "false"); } });
+dds.forEach(d => { const bt = $(".ddb", d); bt.addEventListener("click", e => { e.stopPropagation(); ddClose(d); bt.setAttribute("aria-expanded", String(d.classList.toggle("open"))); }); });
+document.addEventListener("click", e => { if (!e.target.closest(".dd")) ddClose(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") ddClose(); });
 
 
 /* language menu + remembered choice + suggestion bar */

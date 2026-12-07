@@ -36,7 +36,8 @@ PAGES = {  # key: (file, EN nav label, ID nav label)
     "campaign": ("our-campaign.html", "Our Campaign", "Campaign"),
     "transparency": ("transparency.html", "Transparency", "Transparansi"),
 }
-NAV = ["home", "who", "programs", "impact", "campaign", "collab", "involved", "blog", "contact"]
+NAV = ["home", "who", "programs", "impact", "campaign", "collab", "involved", "blog", "contact"]  # footer order
+NAV_GROUPS = [["who", "programs", "impact", "transparency"], ["campaign", "collab", "involved"]]
 
 
 def out_path(lang, rel):
@@ -132,9 +133,15 @@ def wa(msg):
 
 def header(lang, key, src, alt_src):
     L = lambda en, idn: en if lang == "en" else idn
-    links = "".join(
-        f'<a href="{rel(src, out_path(lang, PAGES[k][0]))}"{" aria-current=page" if k == key or (key == "post" and k == "blog") or (key == "kakak" and k == "involved") else ""}>{PAGES[k][1 if lang == "en" else 2]}</a>'
-        for k in NAV)
+    cur_k = "blog" if key == "post" else ("involved" if key == "kakak" else key)
+    lk = lambda k: f'<a href="{rel(src, out_path(lang, PAGES[k][0]))}"{" aria-current=page" if k == cur_k else ""}>{PAGES[k][1 if lang == "en" else 2]}</a>'
+    car = '<svg class="car" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+    def grp(i, label, keys):
+        on = " on" if cur_k in keys else ""
+        return (f'<div class="dd{on}"><button type="button" class="ddb" aria-expanded="false" aria-controls="dd{i}">{label}{car}</button>'
+                f'<div class="ddm" id="dd{i}">{"".join(lk(k) for k in keys)}</div></div>')
+    links = (grp(1, L("About", "Tentang"), NAV_GROUPS[0]) + grp(2, L("Get Involved", "Terlibat"), NAV_GROUPS[1])
+             + lk("blog") + lk("contact"))
     other = "id" if lang == "en" else "en"
     # current language shown as plain text, the other one as a link
     cur = "EN" if lang == "en" else "ID"
@@ -198,7 +205,7 @@ def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg", sche
 <meta property="og:url" content="{E(clean(SITE + "/" + src))}">
 <meta property="og:locale" content="{"en_US" if lang == "en" else "id_ID"}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{rel(src, "assets/img/simbol.png")}">
+<link rel="icon" type="image/png" sizes="32x32" href="{rel(src, "assets/img/favicon-32.png")}"><link rel="icon" type="image/png" sizes="48x48" href="{rel(src, "assets/img/favicon-48.png")}"><link rel="apple-touch-icon" href="{rel(src, "assets/img/apple-touch-icon.png")}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel(src, "assets/css/style.css")}">
@@ -1101,6 +1108,7 @@ def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
+    shutil.copy(os.path.join(ROOT, "assets", "img", "favicon.ico"), os.path.join(OUT, "favicon.ico"))
     make_webp()
     for lang in LANGS:
         other = "id" if lang == "en" else "en"
