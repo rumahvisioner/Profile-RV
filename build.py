@@ -301,8 +301,8 @@ def partners(src):
 
 # Child identity outside the blog: initials only
 PROOF = [("aidah-2020", "A.", "2020/2021", "Rp2.002.000"), ("anggi-2020", "A.", "2020/2021", "Rp3.509.000"), ("ari-2019", "A.", "2019/2020", "Rp8.181.500"),
-         ("ari-2020", "A.", "2020/2021", "Rp1.833.500"), ("rafli-2020", "R.", "2020/2021", "Rp2.795.000"), ("raka-2019", "R.", "2019/2020", "Rp4.120.500"),
-         ("raka-2020", "R.", "2020/2021", "Rp3.241.500")]
+         ("ari-2020", "A.", "2020/2021", "Rp1.833.500"), ("rafli-2020", "R.", "2020/2021", "Rp2.795.000"), ("raka-2019", "Raka", "2019/2020", "Rp4.120.500"),
+         ("raka-2020", "Raka", "2020/2021", "Rp3.241.500")]
 
 
 def proofgal(src, lang):
@@ -572,16 +572,16 @@ def p_impact(lang, src, alt):
 <section class="sec soft"><div class="wrap">
 <h2 style="color:var(--ink)">{L("Beneficiary Success Stories", "Kisah Anak Dampingan")}</h2>
 <article class="card story-x" style="margin-top:28px">
-<div class="sx-ph"><img src="{rel(src, "assets/img/raka.jpg")}" alt="{L("Beneficiary R. holding a sign showing Rp4.120.500 scholarship disbursed in 2019/2020", "Penerima R. memegang papan penyaluran beasiswa Rp4.120.500 tahun ajaran 2019/2020")}" loading="lazy"></div>
+<div class="sx-ph"><img src="{rel(src, "assets/img/raka.jpg")}" alt="{L("Beneficiary Raka holding a sign showing Rp4.120.500 scholarship disbursed in 2019/2020", "Penerima Raka memegang papan penyaluran beasiswa Rp4.120.500 tahun ajaran 2019/2020")}" loading="lazy"></div>
 <div class="sx-body">
-<p class="eyebrow" style="margin:0 0 6px">R. · {L("Beneficiary since 2017", "Anak dampingan sejak 2017")}</p>
+<p class="eyebrow" style="margin:0 0 6px"><b>Raka</b> · {L("Beneficiary since 2017", "Anak dampingan sejak 2017")}</p>
 <h3 class="sx-title">{L("From Street Busker to Student with a Future", "Dari Pengamen Jalanan menjadi Pelajar yang Punya Masa Depan")}</h3>
 <ol class="sx-steps">
 <li><b>2017</b><span>{L("Could not yet read, and lived as a street busker in Dramaga, Bogor, with no access to formal education.", "Belum bisa membaca dan hidup sebagai pengamen di jalanan Dramaga, Bogor, tanpa akses ke pendidikan formal.")}</span></li>
 <li><b>{L("Joined Rumah Visioner", "Bergabung")}</b><span>{L("A personal mentor, education costs and ongoing psychological support helped him return to school step by step.", "Mentor pribadi, biaya pendidikan, dan dukungan psikologis berkelanjutan membuatnya perlahan bisa kembali bersekolah.")}</span></li>
 <li><b>{L("Today", "Kini")}</b><span>{L("After more than eight years with us, he pursues his goals with new confidence and discipline.", "Lebih dari delapan tahun bersama kami, ia mengejar cita-citanya dengan rasa percaya diri dan disiplin yang baru.")}</span></li>
 </ol>
-{quote(L("Rumah Visioner didn’t just give me knowledge, they helped me build confidence and hope for my future.", "Rumah Visioner tidak hanya memberi saya ilmu, tapi membantu saya membangun rasa percaya diri dan harapan untuk masa depan."), "R.", L("Beneficiary (2017–2025)", "Anak dampingan (2017–2025)"), "border-left-color:var(--sun);box-shadow:none;background:var(--bg-soft);margin:20px 0 0")}
+{quote(L("Rumah Visioner didn’t just give me knowledge, they helped me build confidence and hope for my future.", "Rumah Visioner tidak hanya memberi saya ilmu, tapi membantu saya membangun rasa percaya diri dan harapan untuk masa depan."), "Raka", L("Beneficiary (2017–2025)", "Anak dampingan (2017–2025)"), "border-left-color:var(--sun);box-shadow:none;background:var(--bg-soft);margin:20px 0 0")}
 <p style="margin:16px 0 0"><a href="{rel(src, story)}">{L("Read the full story on our blog →", "Baca kisah lengkapnya di blog →")}</a></p>
 </div></article></div></section>
 <section class="sec" id="accountability"><div class="wrap">
