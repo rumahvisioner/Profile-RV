@@ -333,7 +333,7 @@ def disb_chart(lang):
         f'<div class="dc-col"><div class="dc-track"><span class="dc-v">{num(a)}</span><div class="dc-bar{" dc-part" if y == DISB[-1][0] else ""}" style="height:{max(4, round(a / mx * 88))}%"></div></div>'
         f'<span class="dc-y">{y}{"*" if y == DISB[-1][0] else ""}</span></div>' for y, n, a in DISB)
     kpis = [(jt(total, lang), L("for children’s education, 2019–2026", "untuk pendidikan anak, 2019–2026")),
-            ("11", L("children have graduated from senior high school or equivalent", "anak sudah lulus SMA/sederajat")),
+            (L("IDR 2.8 m", "Rp2,8 jt"), L("average education cost per child per year (2025)", "rata-rata biaya pendidikan per anak per tahun (2025)")),
             (str(len(DISB)), L("years of continuous support", "tahun penyaluran tanpa jeda"))]
     return f'''<div class="dc-wrap">
 <div class="dc-kpis">{"".join(f'<div class="dc-kpi"><b>{v}</b><span>{t}</span></div>' for v, t in kpis)}</div>
@@ -563,11 +563,11 @@ def p_impact(lang, src, alt):
         desc=L("80+ out-of-school children supported, 11 graduated from high school, IDR 200+ million distributed. Stories, accountability records and reports.", "80+ anak putus sekolah didampingi, 11 lulus SMA, Rp200 juta+ tersalurkan. Cerita, bukti akuntabilitas, dan laporan."),
         og="raka.jpg",
         body=f'''{ptitle(L("Our Social Impact", "Dampak"))}
-{banner(src, "kegiatan-board-games.jpg", L("Children playing board games with Pondok Inspirasi", "Anak dampingan bermain board games bersama Pondok Inspirasi"), L("Our Social Impact", "Dampak Kami"), L("Impact at a Glance (2017–2025)", "Dampak dalam Angka (2017–2025)"))}
+{banner(src, "kegiatan-board-games.jpg", L("Children playing board games with Pondok Inspirasi", "Anak dampingan bermain board games bersama Pondok Inspirasi"), L("Our Social Impact", "Dampak Kami"), L("Since 2017, helping out-of-school children in Bogor return to learning.", "Sejak 2017, mendampingi anak putus sekolah di Bogor kembali belajar."))}
 <section class="sec"><div class="wrap">
-<h2 style="color:var(--ink)">{L("Our Social Impact", "Dampak Kami")}</h2><p class="eyebrow">{L("Impact at a Glance (2017–2025)", "Dampak dalam Angka (2017–2025)")}</p>
+<h2 style="color:var(--ink)">{L("Impact at a glance", "Dampak dalam angka")}</h2><p class="muted" style="margin:-4px 0 0">2017–2025</p>
 <div class="grid g3">{impact_cards(lang)}</div>
-<p class="muted" style="margin-top:24px">{L("Beyond education, we provide complementary family support, including food aid, medical assistance, and home renovation support, ensuring children can focus on learning without being burdened by urgent household challenges.", "Di luar pendidikan, kami juga memberi dukungan bagi keluarga, seperti bantuan pangan, kesehatan, dan renovasi rumah, agar anak bisa fokus belajar tanpa terbebani masalah rumah tangga yang mendesak.")}</p>
+<div class="card fam"><img src="{rel(src, "assets/img/slide-renovasi.jpg")}" alt="{L("A beneficiary family receiving home repair aid of Rp4.860.000", "Keluarga penerima menerima bantuan perbaikan rumah Rp4.860.000")}" loading="lazy"><div><h3>{L("Support for families too", "Dukungan untuk keluarga juga")}</h3><p class="muted" style="margin:0">{L("Beyond education, we provide complementary family support, including food aid, medical assistance, and home renovation support, ensuring children can focus on learning without being burdened by urgent household challenges.", "Di luar pendidikan, kami juga memberi dukungan bagi keluarga, seperti bantuan pangan, kesehatan, dan renovasi rumah, agar anak bisa fokus belajar tanpa terbebani masalah rumah tangga yang mendesak.")}</p></div></div>
 </div></section>
 <section class="sec soft"><div class="wrap">
 <h2 style="color:var(--ink)">{L("Beneficiary Success Stories", "Kisah Anak Dampingan")}</h2>
@@ -591,10 +591,17 @@ def p_impact(lang, src, alt):
 <div class="pm-grid">{"".join(f'<img src="{rel(src, "assets/img/proof/" + f + ".jpg")}" alt="{L("Scholarship disbursement record", "Bukti penyaluran beasiswa")} {n}, {a}" loading="lazy">' for f, n, y, a in PROOF[:4])}</div></div>
 <p style="margin-top:8px"><a href="{rel(src, out_path(lang, "child-protection.html"))}">{L("How we protect children’s identity and safety →", "Cara kami melindungi identitas dan keamanan anak →")}</a></p>
 </div></section>
-<section class="sec soft"><div class="wrap split">
-<div class="ph"><img src="{rel(src, "assets/img/impact-report.jpg")}" alt="{L("Cover of the Rumah Visioner impact report", "Sampul impact report Rumah Visioner")}" loading="lazy"></div>
-<div><h2 style="color:var(--ink)">{L("Available Reports", "Laporan")}</h2><p class="lead">{L("Impact Report 2023 (latest published, Indonesian version).", "Impact Report 2023 (terbitan terbaru, berbahasa Indonesia).")}</p><a class="btn btn-pink" href="https://www.canva.com/design/DAF3nuHUElw/vzxeE_MS-rJBrw8uiyXrCg/view">{L("Download Impact Report 2023", "Unduh Impact Report 2023")}</a></div>
-</div></section>''')
+<section class="sec soft"><div class="wrap">
+<h2 style="color:var(--ink)">{L("Reports", "Laporan")}</h2>
+<div class="grid g3 reps" style="margin-top:20px">
+<a class="card rep" href="https://www.canva.com/design/DAF3nuHUElw/vzxeE_MS-rJBrw8uiyXrCg/view" target="_blank" rel="noopener"><img src="{rel(src, "assets/img/impact-report.jpg")}" alt="" loading="lazy"><b>Impact Report 2023</b><span class="muted">{L("Programme results and stories (Indonesian)", "Hasil program dan kisah anak")}</span></a>
+<a class="card rep" href="{rel(src, FIN_PDF)}" download><span class="rep-ic">PDF</span><b>{L("2025 Financial Report", "Laporan Keuangan 2025")}</b><span class="muted">{L("Full annual report", "Laporan tahunan lengkap")}</span></a>
+<a class="card rep" href="{rel(src, FIN_PDF26)}" download><span class="rep-ic">PDF</span><b>{L("2026 Financial Report – interim", "Laporan Keuangan 2026 – sementara")}</b><span class="muted">{L("January–November 2026", "Januari–November 2026")}</span></a>
+</div></div></section>
+<section class="sec"><div class="wrap"><div class="cta-band">
+<div><h2>{L("Help more children go back to school", "Bantu lebih banyak anak kembali bersekolah")}</h2><p>{L("Three children are waiting for a Kakak Visioner right now.", "Saat ini ada tiga adik yang sedang menunggu Kakak Visioner.")}</p></div>
+<div class="row" style="gap:12px"><a class="btn btn-pink" href="{rel(src, out_path(lang, PAGES["kakak"][0]))}#waiting">{L("Meet the children", "Kenali adik-adik")}</a><a class="btn btn-white" href="{rel(src, out_path(lang, PAGES["transparency"][0]))}">{L("Transparency", "Transparansi")}</a></div>
+</div></div></section>''')
 
 
 def p_collab(lang, src, alt):
