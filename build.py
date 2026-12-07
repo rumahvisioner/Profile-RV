@@ -263,7 +263,7 @@ def webp_srcs(doc, page_src):
     return re.sub(r'src="([^"]+[.](?:jpe?g|png))"', sub, doc)
 
 # ------------------------------------------------------------------ building blocks
-FOC = {"slide-kejar-paket.jpg": "center 18%", "salman-itb.jpg": "center 68%", "lets-collaborate.jpg": "center 35%", "slide-tarisa.jpg": "center 30%", "aidah.jpg": "center 30%",
+FOC = {"kegiatan-board-games.jpg": "center 45%", "salman-itb.jpg": "center 68%", "lets-collaborate.jpg": "center 35%", "slide-tarisa.jpg": "center 30%", "aidah.jpg": "center 30%",
        "slide-deri.jpg": "center 25%", "rv-full-team.jpg": "center 72%", "slide-renovasi.jpg": "center 12%", "slide-kejar-paket.jpg": "center 22%"}
 SIDE = {"slide-tarisa.jpg", "aidah.jpg", "slide-deri.jpg"}
 
@@ -547,7 +547,7 @@ def p_programs(lang, src, alt):
 <div class="card lb lb-red"><h3>{L("4. Personalized Development Approach", "4. Pengembangan Diri Personal")}</h3><p class="muted">{L("Interest and talent mapping using the RIASEC psychological assessment.", "Pemetaan minat dan bakat dengan asesmen psikologi RIASEC.")}</p></div>
 </div></div></section>
 <section class="sec soft"><div class="wrap"><h2>{L("Our Programs in Action", "Kegiatan Kami")}</h2>
-{gallery(src, [("kelas-mentoring.jpg", L("A mentoring class session", "Sesi kelas mentoring")), ("salman-itb.jpg", L("Comparative study visit to Rumah Amal Salman ITB", "Studi banding ke Rumah Amal Salman ITB")), ("kegiatan-riasec.jpg", L("Group activity with colored cards", "Kegiatan kelompok dengan kartu warna")), ("kejar-paket-abc.jpg", L("Students showing their Kejar Paket certificates", "Pelajar menunjukkan ijazah Kejar Paket")), ("lets-collaborate.jpg", L("Beneficiaries and volunteers gathering", "Anak dampingan dan relawan berkumpul")), ("prog-kegiatan-1.jpg", L("Learning activity", "Kegiatan belajar")), ("prog-kegiatan-2.jpg", L("Learning activity", "Kegiatan belajar")), ("prog-kejar-paket-gratis.jpg", "Kejar Paket Gratis")], L("Program photos", "Foto kegiatan"), lang)}
+{gallery(src, [("kelas-mentoring.jpg", L("A mentoring class session", "Sesi kelas mentoring")), ("salman-itb.jpg", L("Comparative study visit to Rumah Amal Salman ITB", "Studi banding ke Rumah Amal Salman ITB")), ("kegiatan-board-games.jpg", L("Board games session with Pondok Inspirasi", "Kegiatan board games bersama Pondok Inspirasi")), ("kejar-paket-abc.jpg", L("Students showing their Kejar Paket certificates", "Pelajar menunjukkan ijazah Kejar Paket")), ("lets-collaborate.jpg", L("Beneficiaries and volunteers gathering", "Anak dampingan dan relawan berkumpul")), ("prog-kegiatan-1.jpg", L("Learning activity", "Kegiatan belajar")), ("prog-kegiatan-2.jpg", L("Learning activity", "Kegiatan belajar")), ("prog-kejar-paket-gratis.jpg", "Kejar Paket Gratis")], L("Program photos", "Foto kegiatan"), lang)}
 </div></section>
 <section class="sec"><div class="wrap split">
 <div><h2>{L("Know a child who needs support?", "Mengenal anak yang butuh pendampingan?")}</h2><p class="lead">{L("We support out-of-school children and youth, including those past the age limit for formal schooling, and their families.", "Kami mendampingi anak dan remaja putus sekolah, termasuk yang sudah melewati usia sekolah formal, beserta keluarganya.")}</p>{wa_btn(L("Hello Rumah Visioner, I would like to refer an out-of-school child for support.", "Halo Rumah Visioner, saya ingin merekomendasikan anak putus sekolah untuk didampingi."), L("Refer a child via WhatsApp", "Rekomendasikan lewat WhatsApp"))}</div>
@@ -563,7 +563,7 @@ def p_impact(lang, src, alt):
         desc=L("80+ out-of-school children supported, 11 graduated from high school, IDR 200+ million distributed. Stories, accountability records and reports.", "80+ anak putus sekolah didampingi, 11 lulus SMA, Rp200 juta+ tersalurkan. Cerita, bukti akuntabilitas, dan laporan."),
         og="raka.jpg",
         body=f'''{ptitle(L("Our Social Impact", "Dampak"))}
-{banner(src, "slide-kejar-paket.jpg", L("Beneficiaries holding their equivalency (Kejar Paket) certificates", "Anak dampingan memegang ijazah Kejar Paket"), L("Our Social Impact", "Dampak Kami"), L("Impact at a Glance (2017–2025)", "Dampak dalam Angka (2017–2025)"))}
+{banner(src, "kegiatan-board-games.jpg", L("Children playing board games with Pondok Inspirasi", "Anak dampingan bermain board games bersama Pondok Inspirasi"), L("Our Social Impact", "Dampak Kami"), L("Impact at a Glance (2017–2025)", "Dampak dalam Angka (2017–2025)"))}
 <section class="sec"><div class="wrap">
 <h2 style="color:var(--ink)">{L("Our Social Impact", "Dampak Kami")}</h2><p class="eyebrow">{L("Impact at a Glance (2017–2025)", "Dampak dalam Angka (2017–2025)")}</p>
 <div class="grid g3">{impact_cards(lang)}</div>
