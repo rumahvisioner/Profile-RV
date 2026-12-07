@@ -314,3 +314,14 @@ textarea{min-height:120px;resize:vertical}
 .ftable th{color:var(--muted);font-weight:600;text-align:right;padding:6px 0 6px 12px;white-space:nowrap}.ftable th:first-child{text-align:left;padding-left:0}
 .ftable td{border-top:1px solid var(--line);padding:9px 0 9px 12px;text-align:right;white-space:nowrap}.ftable td:first-child{text-align:left;padding-left:0;white-space:normal}
 @media(max-width:480px){.ftable{font-size:14px}.ftable th,.ftable td{padding-left:8px}}
+#join .chips{margin:2px 0 10px}#join .chip{font-size:14px;padding:0 14px}
+/* Home: shorter on phones (desktop unchanged) */
+@media(max-width:760px){
+.m-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.m-two .stat{padding:16px}.m-two .stat b{font-size:26px}.m-two .stat span{font-size:13px;line-height:1.45}
+.m-one>*:nth-child(n+2){display:none}
+.m-scroll{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px;margin-inline:calc(-1 * max(4vw,16px));padding-inline:max(4vw,16px)}
+.m-scroll>*{flex:0 0 78%;scroll-snap-align:start}
+.partners{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.partners a,.partners div{padding:8px}
+}
+/* Larger tap targets on phones */
+@media(max-width:760px){.foot ul{gap:0}.foot ul a{display:inline-flex;align-items:center;min-height:44px}.foot .ct a{display:inline-block;padding:10px 0}.dots button{width:44px;height:44px}}
