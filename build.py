@@ -618,7 +618,7 @@ def donation_block(lang, src):
         return f'<div class="card lb" id="donate"><h3>{L("Payment details", "Rekening donasi")}</h3><p class="muted" style="margin:0">{L("After you register, our team will send the foundation’s official account details via WhatsApp.", "Setelah Anda mendaftar, tim kami akan mengirimkan rekening resmi yayasan lewat WhatsApp.")}</p></div>'
     acc = (f'<div class="acc"><span class="muted">{E(bank)}</span><b data-copy="{E(num)}">{E(num)}</b><span>a.n. {E(name)}</span>'
            f'<button class="btn btn-line btn-sm" type="button" data-copy-btn="{E(num)}">{L("Copy account number", "Salin nomor rekening")}</button></div>') if num else ""
-    qr = f'<div class="qris"><img src="{rel(src, "assets/img/" + qris)}" alt="QRIS Rumah Visioner"><span class="muted">QRIS</span></div>' if qris else ""
+    qr = f'<div class="qris"><a href="{rel(src, "assets/img/" + qris)}" target="_blank" rel="noopener"><img src="{rel(src, "assets/img/" + qris)}" alt="QRIS Rumah Visioner"></a><span class="muted">{L("Scan QRIS, or tap to enlarge", "Pindai QRIS, atau ketuk untuk memperbesar")}</span></div>' if qris else ""
     return f'<div class="card lb donate" id="donate"><h3>{L("Payment details", "Rekening donasi")}</h3><div class="donate-in">{acc}{qr}</div><p class="note" style="margin:14px 0 0">{L("Please send your transfer receipt via WhatsApp so we can confirm and record your support.", "Kirim bukti transfer lewat WhatsApp agar donasi Anda kami konfirmasi dan catat.")}</p></div>'
 
 
@@ -651,6 +651,12 @@ def p_kakak(lang, src, alt):
 {proofgal(src, lang)}
 <p><a href="{A("impact")}#accountability">{L("See all accountability records →", "Lihat semua bukti akuntabilitas →")}</a></p>
 </div></section>
+<section class="sec" id="waiting"><div class="wrap">
+<h2>{L("Children waiting for a Kakak Visioner", "Adik yang sedang menunggu Kakak Visioner")}</h2>
+<p class="lead">{L("These three children currently need a regular donor to stay in school. To protect them, we only show their initials.", "Tiga adik ini sedang membutuhkan donatur rutin agar tetap bersekolah. Demi perlindungan anak, kami hanya menampilkan inisial namanya.")}</p>
+<div class="kids">{"".join(f'<div class="card kid"><img src="{rel(src, "assets/img/kv-" + k + ".jpg")}" alt="{L("Photo of", "Foto")} {i}" loading="lazy" width="480" height="480"><h3>{i}</h3><p class="muted">{L("Waiting for a Kakak Visioner", "Menunggu Kakak Visioner")}</p><a class="btn btn-pink" href="#join" data-child="{i}">{L("Support", "Dampingi")} {i}</a></div>' for k, i in [("a", "A."), ("n", "N."), ("r", "R.")])}</div>
+<p class="note" style="margin-top:14px">{L("Our team will share each child’s story and needs with you directly after you register.", "Kisah dan kebutuhan setiap adik akan dijelaskan langsung oleh tim kami setelah Anda mendaftar.")}</p>
+</div></section>
 <section class="sec" id="how"><div class="wrap split" style="align-items:start">
 <div><h2>{L("How it works", "Cara kerjanya")}</h2>
 <ol class="steps">
@@ -664,7 +670,7 @@ def p_kakak(lang, src, alt):
 <div>
 <form class="card" id="join" data-form="kakak" novalidate style="scroll-margin-top:100px">
 <h2 id="kv-title" style="font-size:26px">{L("Join as Kakak Visioner", "Daftar jadi Kakak Visioner")}</h2>
-<div class="opts" role="radiogroup" aria-labelledby="kv-title">{radios}</div>
+<input type="hidden" name="child" value=""><p class="note picked" hidden style="margin:0 0 12px"></p><div class="opts" role="radiogroup" aria-labelledby="kv-title">{radios}</div>
 <div class="field"><label for="kv-name">{L("Full name", "Nama lengkap")}</label><input id="kv-name" name="name" autocomplete="name" required></div>
 <div class="field"><label for="kv-phone">{L("WhatsApp number", "Nomor WhatsApp")}</label><input id="kv-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" required></div>
 <div class="field"><label for="kv-city">{L("City (optional)", "Kota (opsional)")}</label><input id="kv-city" name="city" autocomplete="address-level2"></div>

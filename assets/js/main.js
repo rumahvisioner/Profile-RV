@@ -96,11 +96,11 @@ $$("[data-copy-btn]").forEach(b => b.addEventListener("click", async () => {
 /* forms: log to Google Sheets (if configured), then open WhatsApp */
 const T = ID ? {
   fill: "Mohon isi kolom yang wajib",
-  kakak: d => `Halo Rumah Visioner, saya ingin menjadi Kakak Visioner.\n\nNama: ${d.name}\nWhatsApp: ${d.phone}\nKota: ${d.city || "-"}\nMinat: ${d.type}\nRencana donasi per bulan: ${d.amount || "akan didiskusikan"}\n\nMohon info langkah selanjutnya. Terima kasih.`,
+  kakak: d => `Halo Rumah Visioner, saya ingin menjadi Kakak Visioner.\n\nNama: ${d.name}\nWhatsApp: ${d.phone}\nKota: ${d.city || "-"}\nMinat: ${d.type}${d.child ? "\nIngin mendampingi: " + d.child : ""}\nRencana donasi per bulan: ${d.amount || "akan didiskusikan"}\n\nMohon info langkah selanjutnya. Terima kasih.`,
   contact: d => `Halo Rumah Visioner, saya ${d.name}.${d.phone ? "\nKontak: " + d.phone : ""}\nTopik: ${d.topic}\n\n${d.message}`
 } : {
   fill: "Please fill in the required fields",
-  kakak: d => `Hello Rumah Visioner, I would like to become a Kakak Visioner.\n\nName: ${d.name}\nWhatsApp: ${d.phone}\nCity: ${d.city || "-"}\nInterested in: ${d.type}\nMonthly contribution: ${d.amount || "to be discussed"}\n\nPlease share the next steps. Thank you.`,
+  kakak: d => `Hello Rumah Visioner, I would like to become a Kakak Visioner.\n\nName: ${d.name}\nWhatsApp: ${d.phone}\nCity: ${d.city || "-"}\nInterested in: ${d.type}${d.child ? "\nWould like to support: " + d.child : ""}\nMonthly contribution: ${d.amount || "to be discussed"}\n\nPlease share the next steps. Thank you.`,
   contact: d => `Hello Rumah Visioner, my name is ${d.name}.${d.phone ? "\nContact: " + d.phone : ""}\nTopic: ${d.topic}\n\n${d.message}`
 };
 const logToSheet = (form, data) => {
@@ -128,4 +128,14 @@ document.querySelectorAll(".chips").forEach(g => g.addEventListener("click", e =
   g.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false"));
   input.value = b.dataset.amt;
   if (!b.dataset.amt) input.focus();
+}));
+
+// "Support A." buttons on the Kakak Visioner page pre-fill the form
+document.querySelectorAll("[data-child]").forEach(a => a.addEventListener("click", () => {
+  const f = document.getElementById("join"); if (!f) return;
+  const id = document.documentElement.lang.startsWith("id");
+  f.querySelector("input[name=child]").value = a.dataset.child;
+  const r = f.querySelector("input[name=type]"); if (r) r.checked = true;
+  const n = f.querySelector(".picked"); n.hidden = false;
+  n.textContent = (id ? "Anda memilih mendampingi " : "You chose to support ") + a.dataset.child;
 }));
