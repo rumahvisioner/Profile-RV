@@ -327,19 +327,18 @@ def jt(v, lang):
 def disb_chart(lang):
     L = lambda en, idn: en if lang == "en" else idn
     total = sum(a for y, n, a in DISB)
-    peak_y, peak_n, _ = max(DISB, key=lambda r: r[1])
     mx = max(a for y, n, a in DISB)
     num = lambda v: f"{v / 1e6:.1f}".replace(".", "," if lang == "id" else ".")
     cols = "".join(
         f'<div class="dc-col"><div class="dc-track"><span class="dc-v">{num(a)}</span><div class="dc-bar{" dc-part" if y == DISB[-1][0] else ""}" style="height:{max(4, round(a / mx * 88))}%"></div></div>'
-        f'<span class="dc-y">{y}{"*" if y == DISB[-1][0] else ""}</span><span class="dc-n">{n} {L("children", "anak")}</span></div>' for y, n, a in DISB)
+        f'<span class="dc-y">{y}{"*" if y == DISB[-1][0] else ""}</span></div>' for y, n, a in DISB)
     kpis = [(jt(total, lang), L("for children’s education, 2019–2026", "untuk pendidikan anak, 2019–2026")),
-            (str(peak_n), L(f"children supported in {peak_y}, our busiest year", f"anak dibiayai pada {peak_y}, tahun terbanyak")),
+            ("11", L("children have graduated from senior high school or equivalent", "anak sudah lulus SMA/sederajat")),
             (str(len(DISB)), L("years of continuous support", "tahun penyaluran tanpa jeda"))]
     return f'''<div class="dc-wrap">
 <div class="dc-kpis">{"".join(f'<div class="dc-kpi"><b>{v}</b><span>{t}</span></div>' for v, t in kpis)}</div>
 <figure class="card dc"><figcaption><b>{L("Education support per year", "Penyaluran biaya pendidikan per tahun")}</b><span class="muted">{L("IDR million", "juta rupiah")}</span></figcaption>
-<div class="dc-cols" role="img" aria-label="{L("Bar chart of education support per year", "Grafik batang penyaluran biaya pendidikan per tahun")}: {"; ".join(f"{y}: {jt(a, lang)}, {n} {L('children', 'anak')}" for y, n, a in DISB)}">{cols}</div></figure>
+<div class="dc-cols" role="img" aria-label="{L("Bar chart of education support per year", "Grafik batang penyaluran biaya pendidikan per tahun")}: {"; ".join(f"{y}: {jt(a, lang)}" for y, n, a in DISB)}">{cols}</div></figure>
 </div>
 <p class="note" style="margin-top:12px">{L("School fees, exams, school supplies, uniforms, books, internet data and transport, from the foundation’s cash records. *2026 to 30 November. Living and health support are not included. Children’s names are not shown to protect their privacy.", "SPP, ujian, perlengkapan sekolah, seragam, buku, kuota, dan transportasi, dari catatan kas yayasan. *2026 sampai 30 November. Bantuan biaya hidup dan kesehatan tidak dihitung. Nama anak tidak ditampilkan untuk melindungi privasi.")}</p>'''
 
