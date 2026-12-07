@@ -17,7 +17,7 @@
   "donation_account_number": "7231864274",
   "donation_account_name": "Yysn Lentera Visioner Ind",
   "donation_qris_image": "qris.jpg",
-  "google_sheets_webapp_url": "",
+  "google_sheets_webapp_url": "https://script.google.com/macros/s/AKfycbx98fLB91ZZGpJQdVUq-xGWIyI_qeo8IeQ0R7oiyhZSVugOX7kiTfwvoumRDNx7ZuXyGA/exec",
   "cloudflare_analytics_token": "",
   "impact": [
     {
@@ -42,8 +42,8 @@
       "id": "dana pendidikan dan kesejahteraan yang dihimpun dan disalurkan"
     },
     {
-      "n": "2.8",
-      "n_id": "2,8 tahun",
+      "n": "2.9",
+      "n_id": "2,9 tahun",
       "en": "years average duration of support per beneficiary",
       "id": "rata-rata lama pendampingan per anak"
     },
