@@ -263,7 +263,7 @@ def webp_srcs(doc, page_src):
     return re.sub(r'src="([^"]+[.](?:jpe?g|png))"', sub, doc)
 
 # ------------------------------------------------------------------ building blocks
-FOC = {"salman-itb.jpg": "center 68%", "lets-collaborate.jpg": "center 35%", "slide-tarisa.jpg": "center 30%", "aidah.jpg": "center 30%",
+FOC = {"slide-kejar-paket.jpg": "center 18%", "salman-itb.jpg": "center 68%", "lets-collaborate.jpg": "center 35%", "slide-tarisa.jpg": "center 30%", "aidah.jpg": "center 30%",
        "slide-deri.jpg": "center 25%", "rv-full-team.jpg": "center 72%", "slide-renovasi.jpg": "center 12%", "slide-kejar-paket.jpg": "center 22%"}
 SIDE = {"slide-tarisa.jpg", "aidah.jpg", "slide-deri.jpg"}
 
@@ -563,7 +563,7 @@ def p_impact(lang, src, alt):
         desc=L("80+ out-of-school children supported, 11 graduated from high school, IDR 200+ million distributed. Stories, accountability records and reports.", "80+ anak putus sekolah didampingi, 11 lulus SMA, Rp200 juta+ tersalurkan. Cerita, bukti akuntabilitas, dan laporan."),
         og="raka.jpg",
         body=f'''{ptitle(L("Our Social Impact", "Dampak"))}
-{banner(src, "salman-itb.jpg", L("Rumah Visioner team and beneficiaries at Rumah Amal Salman ITB", "Tim dan anak dampingan Rumah Visioner di Rumah Amal Salman ITB"), L("Our Social Impact", "Dampak Kami"), L("Impact at a Glance (2017–2025)", "Dampak dalam Angka (2017–2025)"))}
+{banner(src, "slide-kejar-paket.jpg", L("Beneficiaries holding their equivalency (Kejar Paket) certificates", "Anak dampingan memegang ijazah Kejar Paket"), L("Our Social Impact", "Dampak Kami"), L("Impact at a Glance (2017–2025)", "Dampak dalam Angka (2017–2025)"))}
 <section class="sec"><div class="wrap">
 <h2 style="color:var(--ink)">{L("Our Social Impact", "Dampak Kami")}</h2><p class="eyebrow">{L("Impact at a Glance (2017–2025)", "Dampak dalam Angka (2017–2025)")}</p>
 <div class="grid g3">{impact_cards(lang)}</div>
@@ -571,18 +571,19 @@ def p_impact(lang, src, alt):
 </div></section>
 <section class="sec soft"><div class="wrap">
 <h2 style="color:var(--ink)">{L("Beneficiary Success Stories", "Kisah Anak Dampingan")}</h2>
-<div class="split" style="margin-top:28px;align-items:start">
-<div class="ph" style="max-width:440px"><img src="{rel(src, "assets/img/raka.jpg")}" alt="{L("Beneficiary R. holding a sign showing Rp4.120.500 scholarship disbursed in 2019/2020", "Penerima R. memegang papan penyaluran beasiswa Rp4.120.500 tahun ajaran 2019/2020")}"></div>
-<div class="card">
-<h3>R.</h3><p class="eyebrow" style="margin:0 0 12px">{L("From Street Busker to Student with a Future", "Dari Pengamen Jalanan menjadi Pelajar yang Punya Masa Depan")}</p>
-<p>{L("In 2017, R. was illiterate and living on the streets of Dramaga, Bogor. Without access to formal education, he lived as a street busker, facing limited opportunities to learn and grow.", "Tahun 2017, R. belum bisa membaca dan hidup di jalanan Dramaga, Bogor. Tanpa akses ke pendidikan formal, ia bertahan sebagai pengamen dengan kesempatan belajar yang sangat terbatas.")}</p>
-<p>{L("That year, he joined Rumah Visioner and began a long-term journey of transformation. Through intensive one-on-one mentorship, education financing, and continuous psychological support, he was able to return to school gradually.", "Di tahun yang sama ia bergabung dengan Rumah Visioner. Lewat mentor pribadi, pembiayaan pendidikan, dan dukungan psikologis yang berkelanjutan, ia perlahan bisa kembali bersekolah.")}</p>
-<p>{L("Beyond academic assistance, he received guidance that helped rebuild his confidence, discipline, and belief in his own potential.", "Selain bantuan akademik, ia mendapat bimbingan yang menumbuhkan kembali rasa percaya diri, disiplin, dan keyakinan pada kemampuannya.")}</p>
-<p>{L("Over the years, Rumah Visioner supported him not only with education costs and learning materials but also with scholarships, capacity-building activities, and consistent mentoring tailored to his personal development.", "Dari tahun ke tahun, Rumah Visioner tidak hanya menanggung biaya pendidikan dan perlengkapan belajarnya, tetapi juga memberi beasiswa, kegiatan peningkatan kapasitas, dan pendampingan rutin sesuai perkembangannya.")}</p>
-<p>{L("After more than eight years with Rumah Visioner, he continues to pursue his aspirations with renewed confidence and hope for the future, proving that with the right support, every child deserves a second chance to learn and chase their dream.", "Lebih dari delapan tahun bersama Rumah Visioner, ia terus mengejar cita-citanya dengan rasa percaya diri yang baru. Dengan dukungan yang tepat, setiap anak layak mendapat kesempatan kedua untuk belajar dan meraih mimpinya.")}</p>
-{quote(L("Rumah Visioner didn’t just give me knowledge, they helped me build confidence and hope for my future.", "Rumah Visioner tidak hanya memberi saya ilmu, tapi membantu saya membangun rasa percaya diri dan harapan untuk masa depan."), "R.", L("Beneficiary (2017–2025)", "Anak dampingan (2017–2025)"), "border-left-color:var(--sun);box-shadow:none;background:var(--bg-soft)")}
-<p style="margin-top:16px"><a href="{rel(src, story)}">{L("Read the full story on our blog →", "Baca kisah lengkapnya di blog →")}</a></p>
-</div></div></div></section>
+<article class="card story-x" style="margin-top:28px">
+<div class="sx-ph"><img src="{rel(src, "assets/img/raka.jpg")}" alt="{L("Beneficiary R. holding a sign showing Rp4.120.500 scholarship disbursed in 2019/2020", "Penerima R. memegang papan penyaluran beasiswa Rp4.120.500 tahun ajaran 2019/2020")}" loading="lazy"></div>
+<div class="sx-body">
+<p class="eyebrow" style="margin:0 0 6px">R. · {L("Beneficiary since 2017", "Anak dampingan sejak 2017")}</p>
+<h3 class="sx-title">{L("From Street Busker to Student with a Future", "Dari Pengamen Jalanan menjadi Pelajar yang Punya Masa Depan")}</h3>
+<ol class="sx-steps">
+<li><b>2017</b><span>{L("Could not yet read, and lived as a street busker in Dramaga, Bogor, with no access to formal education.", "Belum bisa membaca dan hidup sebagai pengamen di jalanan Dramaga, Bogor, tanpa akses ke pendidikan formal.")}</span></li>
+<li><b>{L("Joined Rumah Visioner", "Bergabung")}</b><span>{L("A personal mentor, education costs and ongoing psychological support helped him return to school step by step.", "Mentor pribadi, biaya pendidikan, dan dukungan psikologis berkelanjutan membuatnya perlahan bisa kembali bersekolah.")}</span></li>
+<li><b>{L("Today", "Kini")}</b><span>{L("After more than eight years with us, he pursues his goals with new confidence and discipline.", "Lebih dari delapan tahun bersama kami, ia mengejar cita-citanya dengan rasa percaya diri dan disiplin yang baru.")}</span></li>
+</ol>
+{quote(L("Rumah Visioner didn’t just give me knowledge, they helped me build confidence and hope for my future.", "Rumah Visioner tidak hanya memberi saya ilmu, tapi membantu saya membangun rasa percaya diri dan harapan untuk masa depan."), "R.", L("Beneficiary (2017–2025)", "Anak dampingan (2017–2025)"), "border-left-color:var(--sun);box-shadow:none;background:var(--bg-soft);margin:20px 0 0")}
+<p style="margin:16px 0 0"><a href="{rel(src, story)}">{L("Read the full story on our blog →", "Baca kisah lengkapnya di blog →")}</a></p>
+</div></article></div></section>
 <section class="sec" id="accountability"><div class="wrap">
 <div class="acct acct-s"><div><h2>{L("Accountability &amp; Reporting", "Akuntabilitas &amp; Pelaporan")}</h2><p style="margin:0">{L("Every rupiah for the children is recorded and reported. Here is where the education funds went, year by year.", "Setiap rupiah untuk anak kami catat dan laporkan. Berikut ke mana dana pendidikan tersalurkan, dari tahun ke tahun.")}</p></div><a class="btn btn-white" href="{rel(src, out_path(lang, PAGES["transparency"][0]))}">{L("Financial report", "Laporan keuangan")}</a></div>
 {disb_chart(lang)}
