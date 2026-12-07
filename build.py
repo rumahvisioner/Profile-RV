@@ -653,8 +653,8 @@ def p_kakak(lang, src, alt):
 </div></section>
 <section class="sec" id="waiting"><div class="wrap">
 <h2>{L("Children waiting for a Kakak Visioner", "Adik yang sedang menunggu Kakak Visioner")}</h2>
-<p class="lead">{L("These three children currently need a regular donor to stay in school. To protect them, we only show their initials.", "Tiga adik ini sedang membutuhkan donatur rutin agar tetap bersekolah. Demi perlindungan anak, kami hanya menampilkan inisial namanya.")}</p>
-<div class="kids">{"".join(f'<div class="card kid"><img src="{rel(src, "assets/img/kv-" + k + ".jpg")}" alt="{L("Photo of", "Foto")} {i}" loading="lazy" width="480" height="480"><h3>{i}</h3><p class="muted">{L("Waiting for a Kakak Visioner", "Menunggu Kakak Visioner")}</p><a class="btn btn-pink" href="#join" data-child="{i}">{L("Support", "Dampingi")} {i}</a></div>' for k, i in [("a", "A."), ("n", "N."), ("r", "R.")])}</div>
+<p class="lead">{L("Arieal, Neisya and Riani currently need a regular donor to stay in school. Their photos are shared with the consent of the children and their parents or guardians.", "Arieal, Neisya, dan Riani sedang membutuhkan donatur rutin agar tetap bersekolah. Foto ditampilkan atas persetujuan adik dan orang tua/walinya.")}</p>
+<div class="kids">{"".join(f'<div class="card kid"><img src="{rel(src, "assets/img/kv-" + k + ".jpg")}" alt="{L("Photo of", "Foto")} {i}" loading="lazy" width="480" height="480"><h3>{i}</h3><p class="muted">{L("Waiting for a Kakak Visioner", "Menunggu Kakak Visioner")}</p><a class="btn btn-pink" href="#join" data-child="{i}">{L("Support", "Dampingi")} {i}</a></div>' for k, i in [("a", "Arieal"), ("n", "Neisya"), ("r", "Riani")])}</div>
 <p class="note" style="margin-top:14px">{L("Our team will share each child’s story and needs with you directly after you register.", "Kisah dan kebutuhan setiap adik akan dijelaskan langsung oleh tim kami setelah Anda mendaftar.")}</p>
 </div></section>
 <section class="sec" id="how"><div class="wrap split" style="align-items:start">
