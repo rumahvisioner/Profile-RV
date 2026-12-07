@@ -634,6 +634,12 @@ def p_kakak(lang, src, alt):
         desc=L("Help an out-of-school child go back to school. 100% of your donation goes to the child you support, with no deductions, plus monthly updates from their mentor.", "Bantu anak putus sekolah kembali bersekolah. 100% donasi Anda untuk anak yang Anda dampingi, tanpa potongan, dengan update bulanan dari mentornya."),
         og="slide-deri.jpg",
         body=f'''{banner(src, "slide-deri.jpg", L("Beneficiary D. holding his certificate", "Penerima D. memegang ijazah"), L("Help an out-of-school child go back to school", "Bantu anak putus sekolah kembali bersekolah"), L("Become a Kakak Visioner. 100% of your donation goes to the education of the child you support, with no deductions, and their mentor updates you every month.", "Jadi Kakak Visioner. 100% donasi Anda untuk pendidikan anak yang Anda dampingi, tanpa potongan, dan mentornya mengabari perkembangannya setiap bulan."), tag="h1", extra=f'<div class="row" style="margin-top:22px"><a class="btn btn-pink" href="#join">{L("Join now", "Daftar sekarang")}</a><a class="btn btn-white" href="#how">{L("How it works", "Cara kerjanya")}</a></div>')}
+<section class="sec" id="waiting"><div class="wrap">
+<h2>{L("Children waiting for a Kakak Visioner", "Adik yang sedang menunggu Kakak Visioner")}</h2>
+<p class="lead">{L("Arieal, Neisya and Riani currently need a regular donor to stay in school. Their photos are shared with the consent of the children and their parents or guardians.", "Arieal, Neisya, dan Riani sedang membutuhkan donatur rutin agar tetap bersekolah. Foto ditampilkan atas persetujuan adik dan orang tua/walinya.")}</p>
+<div class="kids">{"".join(f'<div class="card kid"><img src="{rel(src, "assets/img/kv-" + k + ".jpg")}" alt="{L("Photo of", "Foto")} {i}" loading="lazy" width="480" height="480"><h3>{i}</h3><p class="muted">{L("Waiting for a Kakak Visioner", "Menunggu Kakak Visioner")}</p><a class="btn btn-pink" href="#join" data-child="{i}">{L("Support", "Dampingi")} {i}</a></div>' for k, i in [("a", "Arieal"), ("n", "Neisya"), ("r", "Riani")])}</div>
+<p class="note" style="margin-top:14px">{L("Not ready to give monthly?", "Belum siap berdonasi rutin?")} <a href="#donate">{L("Give once via QRIS or bank transfer", "Donasi sekali lewat QRIS atau transfer")}</a>. {L("Our team will share each child’s story and needs with you directly after you register.", "Kisah dan kebutuhan setiap adik akan dijelaskan langsung oleh tim kami setelah Anda mendaftar.")}</p>
+</div></section>
 <section class="sec"><div class="wrap split" style="align-items:start">
 <div><h2>{L("What is Kakak Visioner?", "Apa itu Kakak Visioner?")}</h2>
 <p>{L("The Kakak Visioner Program is a donor-based initiative by Rumah Visioner that supports dropout school children through comprehensive educational assistance and mentorship.", "Program Kakak Visioner adalah inisiatif berbasis donatur dari Rumah Visioner untuk mendampingi anak putus sekolah lewat bantuan pendidikan dan mentoring yang menyeluruh.")}</p>
@@ -651,12 +657,6 @@ def p_kakak(lang, src, alt):
 {proofgal(src, lang)}
 <p><a href="{A("impact")}#accountability">{L("See all accountability records →", "Lihat semua bukti akuntabilitas →")}</a></p>
 </div></section>
-<section class="sec" id="waiting"><div class="wrap">
-<h2>{L("Children waiting for a Kakak Visioner", "Adik yang sedang menunggu Kakak Visioner")}</h2>
-<p class="lead">{L("Arieal, Neisya and Riani currently need a regular donor to stay in school. Their photos are shared with the consent of the children and their parents or guardians.", "Arieal, Neisya, dan Riani sedang membutuhkan donatur rutin agar tetap bersekolah. Foto ditampilkan atas persetujuan adik dan orang tua/walinya.")}</p>
-<div class="kids">{"".join(f'<div class="card kid"><img src="{rel(src, "assets/img/kv-" + k + ".jpg")}" alt="{L("Photo of", "Foto")} {i}" loading="lazy" width="480" height="480"><h3>{i}</h3><p class="muted">{L("Waiting for a Kakak Visioner", "Menunggu Kakak Visioner")}</p><a class="btn btn-pink" href="#join" data-child="{i}">{L("Support", "Dampingi")} {i}</a></div>' for k, i in [("a", "Arieal"), ("n", "Neisya"), ("r", "Riani")])}</div>
-<p class="note" style="margin-top:14px">{L("Our team will share each child’s story and needs with you directly after you register.", "Kisah dan kebutuhan setiap adik akan dijelaskan langsung oleh tim kami setelah Anda mendaftar.")}</p>
-</div></section>
 <section class="sec" id="how"><div class="wrap split" style="align-items:start">
 <div><h2>{L("How it works", "Cara kerjanya")}</h2>
 <ol class="steps">
@@ -670,11 +670,11 @@ def p_kakak(lang, src, alt):
 <div>
 <form class="card" id="join" data-form="kakak" novalidate style="scroll-margin-top:100px">
 <h2 id="kv-title" style="font-size:26px">{L("Join as Kakak Visioner", "Daftar jadi Kakak Visioner")}</h2>
-<input type="hidden" name="child" value=""><p class="note picked" hidden style="margin:0 0 12px"></p><div class="opts" role="radiogroup" aria-labelledby="kv-title">{radios}</div>
+<p class="note" style="margin:-4px 0 14px">{L("Prefer a one-time gift?", "Ingin donasi sekali saja?")} <a href="#donate">{L("Use QRIS or bank transfer", "Pakai QRIS atau transfer")}</a></p><input type="hidden" name="child" value=""><p class="note picked" hidden style="margin:0 0 12px"></p><div class="opts" role="radiogroup" aria-labelledby="kv-title">{radios}</div>
 <div class="field"><label for="kv-name">{L("Full name", "Nama lengkap")}</label><input id="kv-name" name="name" autocomplete="name" required></div>
 <div class="field"><label for="kv-phone">{L("WhatsApp number", "Nomor WhatsApp")}</label><input id="kv-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" required></div>
 <div class="field"><label for="kv-city">{L("City (optional)", "Kota (opsional)")}</label><input id="kv-city" name="city" autocomplete="address-level2"></div>
-<div class="field"><label for="kv-amount">{L("Planned monthly contribution (optional)", "Rencana donasi per bulan (opsional)")}</label><div class="chips" role="group" aria-label="{L("Suggested amounts", "Pilihan nominal")}">{"".join(f'<button type="button" class="chip" data-amt="{a}">{a}</button>' for a in ["Rp250.000", "Rp500.000", "Rp1.000.000"])}<button type="button" class="chip" data-amt="">{L("Other", "Lainnya")}</button></div><input id="kv-amount" name="amount" inputmode="numeric" placeholder="{L("e.g. Rp250,000", "mis. Rp250.000")}"></div>
+<div class="field"><label for="kv-amount">{L("Planned monthly contribution (optional)", "Rencana donasi per bulan (opsional)")}</label><div class="chips" role="group" aria-label="{L("Suggested amounts", "Pilihan nominal")}">{"".join(f'<button type="button" class="chip" data-amt="{a}">{a}</button>' for a in ["Rp250.000", "Rp500.000", "Rp1.000.000"])}<button type="button" class="chip" data-amt="">{L("Other", "Lainnya")}</button></div><input id="kv-amount" name="amount" inputmode="numeric" placeholder="{L("e.g. Rp250,000", "mis. Rp250.000")}"><p class="note" style="margin:6px 0 0">{L("IDR 250,000 a month ≈ the average education cost of one child (2025).", "Rp250.000/bulan ≈ rata-rata biaya pendidikan satu anak per bulan (2025).")}</p></div>
 <button class="btn btn-pink" type="submit" style="width:100%">{L("Send via WhatsApp", "Kirim lewat WhatsApp")}</button>
 <p class="note" style="margin:12px 0 0">{L("Your details are sent to our team and recorded so we can follow up. They are never shared.", "Data Anda dikirim ke tim kami dan dicatat agar bisa kami tindak lanjuti. Data tidak akan dibagikan.")}</p>
 <p class="note sent" hidden style="margin-top:8px">{L("WhatsApp did not open?", "WhatsApp tidak terbuka?")} <a href="#">{L("Click here to send the message", "Klik di sini untuk mengirim pesan")}</a>.</p>
@@ -682,6 +682,7 @@ def p_kakak(lang, src, alt):
 <div style="margin-top:20px">{donation_block(lang, src)}</div>
 </div>
 </div></section>
+<a class="kv-sticky btn btn-pink" href="#join">{L("Become a Kakak Visioner", "Jadi Kakak Visioner")}</a>
 <section class="sec soft"><div class="wrap faq" style="max-width:820px">
 <h2>{L("Frequently asked questions", "Pertanyaan umum")}</h2>
 <details><summary>{L("Is any of my donation used for operating costs?", "Apakah donasi saya dipotong untuk biaya operasional?")}</summary><p>{L("No. 100% of your Kakak Visioner donation goes to the education of the child you support.", "Tidak. 100% donasi Kakak Visioner dipakai untuk pendidikan anak yang Anda dampingi.")} <a href="{A("transparency")}">{L("See our financial report", "Lihat laporan keuangan kami")}</a>.</p></details>
