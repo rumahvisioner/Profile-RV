@@ -870,7 +870,7 @@ def p_campaign(lang, src, alt):
 </div></section>''')
 
 
-FIN_PDF = "assets/docs/laporan-keuangan-2025-2026.pdf"
+FIN_PDF = "assets/docs/laporan-keuangan-2025.pdf"
 
 
 def fin_bars(rows, lang):
@@ -916,8 +916,8 @@ def p_transparency(lang, src, alt):
 <section class="sec" style="padding-top:12px"><div class="wrap split" style="align-items:start">
 <div><h2>{L("Where your donation goes", "Ke mana donasi Anda pergi")}</h2>
 <p class="lead">{L("Summary of the financial report of Lentera Visioner Indonesia Foundation (Rumah Visioner) for the two-year period 2025–2026 (to November 2026), prepared by the board with reference to ISAK 35, the Indonesian standard for non-profit financial statements.", "Ringkasan laporan keuangan Yayasan Lentera Visioner Indonesia (Rumah Visioner) untuk periode dua tahunan 2025–2026 (sampai November 2026), disusun pengurus dengan acuan ISAK 35.")}</p>
-<p class="muted" style="font-size:14px">{L("Two-year report, 1 January 2025–30 November 2026, with 2023–2024 for comparison.", "Laporan dua tahunan, periode 1 Januari 2025–30 November 2026, dengan pembanding 2023–2024.")}</p>
-<p><a class="btn btn-pink" href="{rel(src, FIN_PDF)}" download>{L("Download the full report (PDF, Indonesian)", "Unduh laporan lengkap (PDF)")}</a></p></div>
+<p class="muted" style="font-size:14px">{L("This summary covers 2025–2026 (to November 2026), compared with 2023–2024. Full financial reports are prepared per year; the 2026 report follows after the books close in December.", "Ringkasan ini mencakup 2025–2026 (sampai November 2026), dengan pembanding 2023–2024. Laporan keuangan lengkap disusun per tahun; laporan 2026 menyusul setelah tutup buku Desember.")}</p>
+<p><a class="btn btn-pink" href="{rel(src, FIN_PDF)}" download>{L("Download 2025 Financial Report (PDF)", "Unduh Laporan Keuangan 2025 (PDF)")}</a></p></div>
 <div class="card lb"><h3>{L("Legal status", "Legalitas")}</h3>
 <p class="muted" style="margin:0">{L("Rumah Visioner operates under Lentera Visioner Indonesia Foundation, registered under a decree of the Ministry of Law and Human Rights of the Republic of Indonesia in 2022.", "Rumah Visioner bernaung di bawah Yayasan Lentera Visioner Indonesia, terdaftar dengan SK Kementerian Hukum dan HAM RI tahun 2022.")}</p>
 <p class="muted" style="margin:12px 0 0;font-size:14px">{L("Decree", "SK Menkumham")}: AHU-0020305.AH.01.04.{L("Year", "Tahun")} 2022<br>NPWP: 61.183.651.1-404.000</p>
@@ -942,7 +942,7 @@ def p_transparency(lang, src, alt):
 <p class="note" style="margin:14px 0 0">{L("Income fell because in this period the foundation went through a major institutional strengthening: the first change of board since it was founded, a reorganisation of its systems, the drafting of SOPs and the setting up of an incentive system. This left less time and fewer resources for fundraising. The foundation also invested in its legal registration and website so that future fundraising is stronger.", "Penerimaan turun karena pada periode ini yayasan menjalani penguatan kelembagaan besar: pergantian pengurus pertama sejak yayasan berdiri, penataan sistem, penyusunan SOP, dan pembentukan sistem insentif. Waktu dan sumber daya untuk penggalangan dana jadi berkurang. Yayasan juga berinvestasi pada legalitas dan website agar penggalangan dana ke depan lebih kuat.")}</p></div>
 <div class="card" style="margin-top:24px"><h3>{L("Scholarship program results (BVAI)", "Hasil program beasiswa (BVAI)")}</h3>
 <p class="muted" style="font-size:14px;margin-top:-4px">{L("BVAI (Visi Anak Indonesia Scholarship) is Rumah Visioner’s scholarship for children who dropped out of school for economic reasons, so they can return to school and stay until they graduate.", "BVAI (Beasiswa Visi Anak Indonesia) adalah beasiswa Rumah Visioner untuk anak yang putus sekolah karena kendala ekonomi, agar bisa kembali dan bertahan di sekolah sampai lulus.")}</p>
-<div class="fkpis">{"".join(f'<div class="fkpi"><b>{a}</b><span>{b}</span></div>' for a, b in [(L("12 children", "12 anak"), L("completed scholarship support, 2.9 years on average", "lulus pendampingan beasiswa, rata-rata 2,9 tahun")), (L("3 children", "3 anak"), L("currently supported", "masih didampingi")), (L("1 child", "1 anak"), L("admitted to university through KIP Kuliah (2026)", "diterima kuliah lewat KIP Kuliah (2026)")), (L("IDR 3.0 mn", "Rp3,0 jt"), L("average program cost per child per year", "rata-rata biaya program per anak per tahun"))])}</div></div>
+<div class="fkpis">{"".join(f'<div class="fkpi"><b>{a}</b><span>{b}</span></div>' for a, b in [(L("12 children", "12 anak"), L("completed scholarship support, 2.9 years on average", "lulus pendampingan beasiswa, rata-rata 2,9 tahun")), (L("3 children", "3 anak"), L("currently supported", "masih didampingi")), (L("1 child", "1 anak"), L("admitted to university through KIP Kuliah (2026)", "diterima kuliah lewat KIP Kuliah (2026)")), (L("IDR 2.8 mn", "Rp2,8 jt"), L("average program cost per child (2025)", "rata-rata biaya program per anak (2025)"))])}</div></div>
 <p class="muted" style="margin-top:20px;font-size:14px">{L("The report does not name any child or individual donor. Transaction-level records are kept by the foundation and can be examined by the board, supervisors or an independent reviewer.", "Laporan ini tidak memuat nama anak dan nama donatur perorangan. Rincian per transaksi tersimpan di pembukuan yayasan dan dapat diperiksa oleh pengurus, pembina, pengawas, atau pemeriksa independen.")}</p>
 <p style="margin-top:24px"><a class="btn btn-pink" href="{rel(src, out_path(lang, PAGES["kakak"][0]))}">{L("Become a Kakak Visioner", "Jadi Kakak Visioner")}</a></p>
 </div></section>''')
