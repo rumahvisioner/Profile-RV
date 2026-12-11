@@ -427,4 +427,8 @@ html{scroll-padding-top:70px}
 .m-tl .yr{font-size:16px;margin-bottom:2px}
 .m-tl>.card p{font-size:15px;line-height:1.6}
 .m-tl>.lb{margin-top:8px;padding:18px 20px}
+/* Seluruh halaman di HP diperkecil 12% secara proporsional (huruf, tombol, jarak, gambar ikut) */
+body{zoom:.88}
+/* kolom isian tetap setara 16px agar iPhone tidak memperbesar layar saat diketik */
+input,select,textarea{font-size:18.2px}
 }
