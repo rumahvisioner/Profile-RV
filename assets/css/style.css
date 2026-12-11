@@ -420,4 +420,11 @@ html{scroll-padding-top:70px}
 .langbtn svg{width:16px;height:16px}
 .langbtn .car{width:10px;height:10px}
 .menu,.top .menu{height:36px;padding:0 12px;font-size:14px;border-radius:9px}
+/* Perjalanan Kami: di HP jadi garis waktu ke bawah, bukan geser ke samping */
+.m-tl{grid-template-columns:minmax(0,1fr);gap:0}
+.m-tl>.card:not(.lb){position:relative;background:none;box-shadow:none;border-radius:0;border-left:2px solid #cfe9ea;padding:0 0 18px 20px;margin-left:6px}
+.m-tl>.card:not(.lb)::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px #fff}
+.m-tl .yr{font-size:16px;margin-bottom:2px}
+.m-tl>.card p{font-size:15px;line-height:1.6}
+.m-tl>.lb{margin-top:8px;padding:18px 20px}
 }

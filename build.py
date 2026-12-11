@@ -455,7 +455,7 @@ def p_home(lang, src, alt):
 
 <section class="sec"><div class="wrap">
 <h2>{L("Our Journey - Milestones", "Perjalanan Kami")}</h2>
-<div class="grid g3 m-scroll" style="margin-top:28px">
+<div class="grid g3 m-tl" style="margin-top:28px">
 <div class="card"><span class="yr">2017</span><p>{L("Rumah Visioner began with activities as a learning initiative for drop out school children, initiated by a student association in Bogor.", "Rumah Visioner berawal dari kegiatan belajar untuk anak putus sekolah yang digagas sebuah organisasi mahasiswa di Bogor.")}</p></div>
 <div class="card"><span class="yr">2018</span><p>{L("The learning program expanded and led to the establishment of the Free Equivalency Program (Kejar Paket Gratis).", "Program belajar berkembang dan melahirkan Program Kesetaraan Gratis (Kejar Paket Gratis).")}</p></div>
 <div class="card"><span class="yr">2019</span><p>{L("The launch of the Visi Anak Indonesia Scholarship (BVAI) for formal education.", "Peluncuran Beasiswa Visi Anak Indonesia (BVAI) untuk pendidikan formal.")}</p></div>
