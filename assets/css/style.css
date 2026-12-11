@@ -413,4 +413,11 @@ h1{font-size:clamp(24px,6.6vw,30px)}
 .slider .cap h2,.slider .cap .h{font-size:clamp(21px,5.8vw,24px)}
 .slider .cap p{font-size:15px;line-height:1.6}
 .slider .cap .row .btn{min-height:46px;padding:0 20px;font-size:15px}
+html{scroll-padding-top:70px}
+.top .wrap{min-height:60px;gap:10px}
+.brand img{height:34px}
+.langbtn{height:36px;padding:0 10px;gap:4px;font-size:13px}
+.langbtn svg{width:16px;height:16px}
+.langbtn .car{width:10px;height:10px}
+.menu,.top .menu{height:36px;padding:0 12px;font-size:14px;border-radius:9px}
 }
