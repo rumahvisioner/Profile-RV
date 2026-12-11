@@ -222,7 +222,7 @@ def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg", sche
 </body>
 </html>
 '''
-    html_doc = img_dims(webp_srcs(html_doc, src), src)
+    html_doc = nobreak_hyphens(img_dims(webp_srcs(html_doc, src), src))
     p = os.path.join(OUT, src)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(html_doc)
@@ -269,6 +269,25 @@ def webp_srcs(doc, page_src):
     return re.sub(r'src="([^"]+[.](?:jpe?g|png))"', sub, doc)
 
 IMG_SIZE = {}  # output-relative image path -> (width, height)
+
+
+HEAD_RE = re.compile(r'(<(h[1-4])\b[^>]*>)(.*?)(</\2>)|(<p class=h>)(.*?)(</p>)', re.S)
+
+
+def nobreak_hyphens(doc):
+    """Keep hyphenated words in headings on one line (long-term, out-of-school):
+    wrap such words in a no-wrap span, in text only, never inside tags."""
+    def fix_text(t):
+        return re.sub(r"\w+(?:-\w+)+", lambda w: '<span class="nw">' + w.group(0) + "</span>", t)
+
+    def fix_inner(inner):
+        return "".join(part if part.startswith("<") else fix_text(part) for part in re.split(r"(<[^>]+>)", inner))
+
+    def rep(m):
+        if m.group(1):
+            return m.group(1) + fix_inner(m.group(3)) + m.group(4)
+        return m.group(5) + fix_inner(m.group(6)) + m.group(7)
+    return HEAD_RE.sub(rep, doc)
 
 
 def img_dims(doc, page_src):

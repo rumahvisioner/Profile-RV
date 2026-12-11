@@ -28,6 +28,7 @@ p{margin:0 0 1em}
 .muted{color:var(--muted)}
 .center{text-align:center}
 .eyebrow{color:var(--red-t);font-weight:600;font-size:15px;margin:-6px 0 22px}
+.nw{white-space:nowrap}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:8px;z-index:99;background:#fff;padding:8px 12px}
 
 /* header */
