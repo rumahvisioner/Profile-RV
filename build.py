@@ -852,7 +852,7 @@ def p_post(lang, src, alt, p):
         body=f'''<section class="sec" style="padding-top:32px"><div class="wrap">
 <article class="article"><p><a href="{rel(src, out_path(lang, "blog.html"))}">← {L("Back to Blog", "Kembali ke Blog")}</a></p>
 <span class="kat {cls}">{E(en if lang == "en" else idn)}</span>
-<h1 style="margin-top:14px;font-size:clamp(28px,4vw,42px)">{E(p["title"])}</h1>
+<h1 style="margin-top:14px;font-size:clamp(24px,4vw,42px)">{E(p["title"])}</h1>
 <p class="muted" style="font-size:15px">{E(p.get("author", ""))} · <time datetime="{E(p.get("date", ""))}">{fmt_date(p.get("date", ""), lang)}</time></p>
 {img}
 {md(p["body"])}

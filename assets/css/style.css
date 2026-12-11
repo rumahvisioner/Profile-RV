@@ -12,7 +12,7 @@
 --pink:#e7264a;--pink2:#ff5a7e;--sun:#f5cf5a;--red:#e5483c;--navy:#0f172a;--wa:#25d366;
 --shadow:0 12px 32px rgba(15,23,42,.08);--r:16px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px;scroll-behavior:smooth}
+html{scroll-padding-top:90px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--text);font:16px/1.7 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--teal-d)}
@@ -401,3 +401,16 @@ textarea{min-height:120px;resize:vertical}
 .kid-need{margin-top:0;align-self:stretch;display:flex;flex-direction:column}.kid-need ul{font-size:13.5px}.kid-need li span{white-space:nowrap}
 .kid-btns .btn{font-size:14.5px;white-space:nowrap;padding:0 10px}
 @media(max-width:440px){.g4{grid-template-columns:1fr!important}}.card h3{overflow-wrap:break-word;hyphens:auto}
+/* Ukuran huruf di HP: judul dan teks banner/slider lebih ringkas supaya tidak memenuhi layar */
+@media(max-width:760px){
+h1{font-size:clamp(24px,6.6vw,30px)}
+.lead{font-size:16px}
+.banner{min-height:0!important}
+.banner .in,.banner.c .in,.banner.side .in{padding:20px 18px 24px}
+.banner h1,.banner h2{font-size:clamp(22px,6.2vw,27px);line-height:1.22}
+.banner p{font-size:15.5px;line-height:1.6}
+.slider .cap,.slide.left .cap{padding:18px 18px 56px}
+.slider .cap h2,.slider .cap .h{font-size:clamp(21px,5.8vw,24px)}
+.slider .cap p{font-size:15px;line-height:1.6}
+.slider .cap .row .btn{min-height:46px;padding:0 20px;font-size:15px}
+}
