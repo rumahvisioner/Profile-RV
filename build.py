@@ -433,10 +433,8 @@ def p_home(lang, src, alt):
 <section class="sec" style="padding-bottom:0"><div class="wrap">
 <div class="banner" style="border-radius:20px;min-height:460px"><img src="{rel(src, "assets/img/rv-full-team.jpg")}" alt="{L("Rumah Visioner team and beneficiaries posing together outdoors", "Tim dan anak dampingan Rumah Visioner berfoto bersama")}" style="object-position:center 72%"><div class="in">
 <h1>{L("Empowering Out-of-School Youth to Reclaim Their Future", "Mendampingi Anak Putus Sekolah Meraih Kembali Masa Depannya")}</h1>
-<p>{L("Rumah Visioner is a social-educational organization committed to addressing educational inequality challenges faced by out-of-school youth in Indonesia. Through long-term, holistic support, we help drop out children return to education, rebuild their confidence, and pursue a dignified future.",
+<p style="margin:0">{L("Rumah Visioner is a social-educational organization committed to addressing educational inequality challenges faced by out-of-school youth in Indonesia. Through long-term, holistic support, we help drop out children return to education, rebuild their confidence, and pursue a dignified future.",
       "Rumah Visioner adalah organisasi sosial-pendidikan yang berkomitmen menjawab ketimpangan pendidikan yang dihadapi anak putus sekolah di Indonesia. Lewat pendampingan jangka panjang dan menyeluruh, kami membantu anak putus sekolah kembali belajar, membangun lagi rasa percaya dirinya, dan meraih masa depan yang bermartabat.")}</p>
-<p style="margin:0">{L("Rumah Visioner provides an integrated support system that enables out-of-school children to return to education, build resilience, and rebuild their future.",
-                         "Rumah Visioner menghadirkan sistem dukungan terpadu agar anak putus sekolah bisa kembali belajar, tumbuh tangguh, dan menata ulang masa depannya.")}</p>
 </div></div></div></section>
 
 <section class="sec"><div class="wrap">
