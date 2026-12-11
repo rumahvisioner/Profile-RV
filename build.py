@@ -206,7 +206,8 @@ def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg", sche
 <meta property="og:locale" content="{"en_US" if lang == "en" else "id_ID"}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="{rel(src, "assets/img/favicon-32.png")}"><link rel="icon" type="image/png" sizes="48x48" href="{rel(src, "assets/img/favicon-48.png")}"><link rel="apple-touch-icon" href="{rel(src, "assets/img/apple-touch-icon.png")}">
-<link rel="preload" href="{rel(src, "assets/fonts/inter-latin.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel(src, "assets/css/style.css")}">
 {analytics}
 {('<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace("</", "<\\/") + '</script>') if schema else ""}
@@ -222,7 +223,7 @@ def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg", sche
 </body>
 </html>
 '''
-    html_doc = img_dims(webp_srcs(html_doc, src), src)
+    html_doc = webp_srcs(html_doc, src)
     p = os.path.join(OUT, src)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(html_doc)
@@ -267,35 +268,6 @@ def webp_srcs(doc, page_src):
         target = os.path.normpath(os.path.join(os.path.dirname(page_src), url)).replace(os.sep, "/")
         return f'src="{re.sub(r"[.](jpe?g|png)$", ".webp", url)}"' if target in WEBP else m.group(0)
     return re.sub(r'src="([^"]+[.](?:jpe?g|png))"', sub, doc)
-
-IMG_SIZE = {}  # output-relative image path -> (width, height)
-
-
-def img_dims(doc, page_src):
-    """Give every <img> its real width/height so the browser reserves space before the photo loads (no layout jump)."""
-    try:
-        from PIL import Image
-    except ImportError:
-        return doc
-    def sub(m):
-        tag = m.group(0)
-        if re.search(r"\swidth=", tag):
-            return tag
-        url = re.search(r'\ssrc="([^"]+)"', tag)
-        if not url or re.match(r"(https?:|data:|//)", url.group(1)):
-            return tag
-        target = os.path.normpath(os.path.join(os.path.dirname(page_src), url.group(1))).replace(os.sep, "/")
-        if target not in IMG_SIZE:
-            try:
-                with Image.open(os.path.join(OUT, target)) as im:
-                    IMG_SIZE[target] = im.size
-            except Exception:
-                IMG_SIZE[target] = None
-        if not IMG_SIZE[target]:
-            return tag
-        w, h = IMG_SIZE[target]
-        return tag[:-1] + f' width="{w}" height="{h}">'
-    return re.sub(r"<img\b[^>]*>", sub, doc)
 
 # ------------------------------------------------------------------ building blocks
 FOC = {"kegiatan-board-games.jpg": "center 45%", "salman-itb.jpg": "center 68%", "lets-collaborate.jpg": "center 35%", "slide-tarisa.jpg": "center 30%", "aidah.jpg": "center 30%",
