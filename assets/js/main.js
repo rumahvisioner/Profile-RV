@@ -131,6 +131,7 @@ $$("form[data-form]").forEach(form => form.addEventListener("submit", e => {
 document.querySelectorAll(".chips").forEach(g => g.addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
   const input = g.parentElement.querySelector("input[name=amount]");
+  if (!input) return; // the blog's category chips share the .chips class; they are handled by the blog filter above
   g.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false"));
   input.value = b.dataset.amt;
   if (!b.dataset.amt) input.focus();
