@@ -179,7 +179,7 @@ def footer(lang, src):
 <a class="wa-float" href="{E(wa(hello))}" aria-label="{L("Chat on WhatsApp", "Chat lewat WhatsApp")}">{WA_SVG}</a>'''
 
 
-def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg", schema=None):
+def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg", schema=None, lastmod=None):
     L = lambda en, idn: en if lang == "en" else idn
     en_url = SITE + "/" + (src if lang == "en" else alt_src)
     id_url = SITE + "/" + (src if lang == "id" else alt_src)
@@ -222,15 +222,17 @@ def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg", sche
 </body>
 </html>
 '''
-    html_doc = nobreak_hyphens(img_dims(webp_srcs(html_doc, src), src))
+    html_doc = nobreak_hyphens(img_srcset(img_dims(webp_srcs(html_doc, src), src), src))
     p = os.path.join(OUT, src)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(html_doc)
-    SITEMAP.append(clean(SITE + "/" + src))
+    SITEMAP.append((clean(SITE + "/" + src), lastmod))
 
 
 SITEMAP = []
 WEBP = set()  # output-relative paths of images that have a .webp twin
+VARIANT_WIDTHS = (480, 800, 1200)
+VARIANTS = {}  # original output-relative path -> [(width, webp path), ...] smallest first, full size last
 
 
 def make_webp():
@@ -255,7 +257,18 @@ def make_webp():
                 os.remove(dst)
                 continue
             before += os.path.getsize(src); after += os.path.getsize(dst)
-            WEBP.add(os.path.relpath(src, OUT).replace(os.sep, "/"))
+            key = os.path.relpath(src, OUT).replace(os.sep, "/")
+            WEBP.add(key)
+            # Smaller copies for phones: the browser picks the one that fits the screen (srcset)
+            w, h = im.size
+            sizes = []
+            for tw in VARIANT_WIDTHS:
+                if w > tw * 1.15:
+                    v = dst[:-5] + f"-{tw}.webp"
+                    im.resize((tw, round(h * tw / w)), Image.LANCZOS).save(v, "WEBP", quality=78, method=6)
+                    sizes.append((tw, os.path.relpath(v, OUT).replace(os.sep, "/")))
+            if sizes:
+                VARIANTS[key] = sizes + [(w, os.path.relpath(dst, OUT).replace(os.sep, "/"))]
     if before:
         print(f"WebP: {len(WEBP)} images, {before // 1024} KB -> {after // 1024} KB ({100 - after * 100 // before}% smaller)")
 
@@ -267,6 +280,27 @@ def webp_srcs(doc, page_src):
         target = os.path.normpath(os.path.join(os.path.dirname(page_src), url)).replace(os.sep, "/")
         return f'src="{re.sub(r"[.](jpe?g|png)$", ".webp", url)}"' if target in WEBP else m.group(0)
     return re.sub(r'src="([^"]+[.](?:jpe?g|png))"', sub, doc)
+
+def img_srcset(doc, page_src):
+    """Add srcset/sizes to photos that have smaller copies, so phones download a smaller file.
+    Full-width photos (banners, slider, article header) carry sizes="100vw" from where they are built;
+    everything else is at most half the screen wide on desktop."""
+    def sub(m):
+        tag = m.group(0)
+        url = re.search(r'\ssrc="([^"]+)[.]webp"', tag)
+        if not url or "srcset=" in tag:
+            return tag
+        base = url.group(1)
+        target = os.path.normpath(os.path.join(os.path.dirname(page_src), base)).replace(os.sep, "/")
+        orig = next((target + ext for ext in (".jpg", ".jpeg", ".png", ".JPG", ".PNG") if target + ext in VARIANTS), None)
+        if not orig:
+            return tag
+        prefix = base[: len(base) - len(os.path.basename(base))]
+        srcset = ", ".join(f"{prefix}{os.path.basename(v)} {w}w" for w, v in VARIANTS[orig])
+        extra = f' srcset="{srcset}"' + ("" if " sizes=" in tag else ' sizes="(max-width:760px) 100vw, 50vw"')
+        return tag[:-1] + extra + ">"
+    return re.sub(r"<img\b[^>]*>", sub, doc)
+
 
 IMG_SIZE = {}  # output-relative image path -> (width, height)
 
@@ -325,7 +359,7 @@ SIDE = {"slide-tarisa.jpg", "aidah.jpg", "slide-deri.jpg"}
 def banner(src, img, alt, h, p, tag="h2", extra="", cls="c"):
     if img in SIDE:
         cls = "side"
-    return f'<section class="banner {cls}"><img src="{rel(src, "assets/img/" + img)}" alt="{E(alt)}" style="object-position:{FOC.get(img, "center 40%")}"><div class="in"><{tag}>{h}</{tag}><p>{p}</p>{extra}</div></section>'
+    return f'<section class="banner {cls}"><img src="{rel(src, "assets/img/" + img)}" alt="{E(alt)}" sizes="100vw" style="object-position:{FOC.get(img, "center 40%")}"><div class="in"><{tag}>{h}</{tag}><p>{p}</p>{extra}</div></section>'
 
 
 def ptitle(t):
@@ -435,7 +469,7 @@ def p_home(lang, src, alt):
              "Ketimpangan pendidikan masih menjadi persoalan mendesak di Indonesia. Satu dari lima remaja usia 16–18 tahun saat ini tidak bersekolah (BPS, 2025), dan kesulitan ekonomi menjadi penyebab utama anak putus sekolah (UNICEF, 2020).")
     btns = f'<div class="row"><a class="btn btn-pink" href="{A("impact")}">{L("Explore Our Impact", "Lihat Dampak Kami")}</a><a class="btn btn-white" href="{A("involved")}">{L("Join the Movement", "Ikut Bergerak")}</a></div>'
     sl = "".join(
-        f'<div class="slide{" left" if s in SIDE else ""}"><img src="{rel(src, "assets/img/" + s)}" alt="{E(a)}" style="object-position:{FOC[s]}"{" fetchpriority=high" if i == 0 else " loading=lazy"}>'
+        f'<div class="slide{" left" if s in SIDE else ""}"><img src="{rel(src, "assets/img/" + s)}" alt="{E(a)}" sizes="100vw" style="object-position:{FOC[s]}"{" fetchpriority=high" if i == 0 else " loading=lazy"}>'
         f'<div class="cap"><div>{"<h2>" + h + "</h2>" if i == 0 else "<p class=h>" + h + "</p>"}<p>{ptxt}</p>{btns}</div></div></div>' for i, (s, a) in enumerate(slides))
     latest = "".join(card(p, lang, src) for p in POSTS[lang][:3])
     return dict(
@@ -450,7 +484,7 @@ def p_home(lang, src, alt):
 <div class="dots"></div></section>
 
 <section class="sec" style="padding-bottom:0"><div class="wrap">
-<div class="banner" style="border-radius:20px;min-height:460px"><img src="{rel(src, "assets/img/rv-full-team.jpg")}" alt="{L("Rumah Visioner team and beneficiaries posing together outdoors", "Tim dan anak dampingan Rumah Visioner berfoto bersama")}" style="object-position:center 72%"><div class="in">
+<div class="banner" style="border-radius:20px;min-height:460px"><img src="{rel(src, "assets/img/rv-full-team.jpg")}" sizes="(max-width:1140px) 100vw, 1140px" alt="{L("Rumah Visioner team and beneficiaries posing together outdoors", "Tim dan anak dampingan Rumah Visioner berfoto bersama")}" style="object-position:center 72%"><div class="in">
 <h1>{L("Empowering Out-of-School Youth to Reclaim Their Future", "Mendampingi Anak Putus Sekolah Meraih Kembali Masa Depannya")}</h1>
 <p style="margin:0">{L("Rumah Visioner is a social-educational organization committed to addressing educational inequality challenges faced by out-of-school youth in Indonesia. Through long-term, holistic support, we help drop out children return to education, rebuild their confidence, and pursue a dignified future.",
       "Rumah Visioner adalah organisasi sosial-pendidikan yang berkomitmen menjawab ketimpangan pendidikan yang dihadapi anak putus sekolah di Indonesia. Lewat pendampingan jangka panjang dan menyeluruh, kami membantu anak putus sekolah kembali belajar, membangun lagi rasa percaya dirinya, dan meraih masa depan yang bermartabat.")}</p>
@@ -839,8 +873,9 @@ def p_blog(lang, src, alt):
         f'<button class="chip" type="button" data-c="{c}" aria-pressed="false">{CATS[c][0 if lang == "en" else 1]}</button>' for c in used)
     n = len(POSTS[lang])
     return dict(
-        title=L("Blog · Rumah Visioner", "Blog · Rumah Visioner"),
-        desc=L("Insights, updates, and impactful stories from Rumah Visioner.", "Cerita, kabar, dan wawasan dari Rumah Visioner."),
+        title=L("Blog: Stories and News · Rumah Visioner", "Blog: Cerita dan Kabar · Rumah Visioner"),
+        desc=L("Stories of the children we support, news from our activities, and insights on out-of-school children in Indonesia, from Rumah Visioner.",
+               "Cerita anak dampingan, kabar kegiatan, dan wawasan tentang anak putus sekolah di Indonesia, dari tim Rumah Visioner."),
         body=f'''{ptitle("Blog")}
 <section class="sec" style="padding-top:12px"><div class="wrap">
 <p class="lead">{L("Insights, updates, and impactful stories from Rumah Visioner.", "Cerita, kabar kegiatan, dan wawasan dari Rumah Visioner.")}</p>
@@ -863,9 +898,10 @@ def p_post(lang, src, alt, p):
     more = [q for q in POSTS[lang] if q["slug"] != p["slug"]][:3]
     url = SITE + "/" + src
     from urllib.parse import quote as q
-    img = (f'<div class="hero-img"><img src="{rel(src, "assets/img/" + p["image"])}" alt="" style="object-position:{E(p.get("focus", "center 30%"))}"></div>') if p.get("image") else ""
+    img = (f'<div class="hero-img"><img src="{rel(src, "assets/img/" + p["image"])}" alt="" sizes="(max-width:760px) 100vw, 760px" style="object-position:{E(p.get("focus", "center 30%"))}"></div>') if p.get("image") else ""
     return dict(
-        title=p["title"] + " · Rumah Visioner", desc=p.get("excerpt", ""), og=p.get("image") or "rv-full-team.jpg",
+        # Search results cut titles at about 60 characters, so long titles go without the site name
+        title=p["title"] + (" · Rumah Visioner" if len(p["title"]) <= 44 else ""), desc=p.get("excerpt", ""), og=p.get("image") or "rv-full-team.jpg",
         body=f'''<section class="sec" style="padding-top:32px"><div class="wrap">
 <article class="article"><p><a href="{rel(src, out_path(lang, "blog.html"))}">← {L("Back to Blog", "Kembali ke Blog")}</a></p>
 <span class="kat {cls}">{E(en if lang == "en" else idn)}</span>
@@ -1164,16 +1200,17 @@ def main():
         for key, (f, *_names) in PAGES.items():
             src, alt = out_path(lang, f), out_path(other, f)
             d = BUILDERS[key](lang, src, alt)
-            page(lang, key, src, alt, d["title"], d["desc"], d["body"], d.get("og", "rv-full-team.jpg"), schema=org_schema() if key == "home" else None)
+            newest = POSTS[lang][0].get("date") if key == "blog" and POSTS[lang] else None
+            page(lang, key, src, alt, d["title"], d["desc"], d["body"], d.get("og", "rv-full-team.jpg"), schema=org_schema() if key == "home" else None, lastmod=newest)
         other_slugs = {p["slug"] for p in POSTS[other]}
         for p in POSTS[lang]:
             src = post_out(lang, p["slug"])
             alt = post_out(other, p["slug"]) if p["slug"] in other_slugs else out_path(other, "blog.html")
             d = p_post(lang, src, alt, p)
-            page(lang, "post", src, alt, d["title"], d["desc"], d["body"], d["og"], schema=post_schema(p, src))
-    today = date.today().isoformat()
+            page(lang, "post", src, alt, d["title"], d["desc"], d["body"], d["og"], schema=post_schema(p, src), lastmod=p.get("updated") or p.get("date"))
+    # lastmod only where the real date is known (article dates); a build date on every page would be wrong
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-                                                    "".join(f"<url><loc>{E(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in SITEMAP) + "</urlset>\n")
+                                                    "".join(f"<url><loc>{E(u)}</loc>" + (f"<lastmod>{E(m)}</lastmod>" if m else "") + "</url>\n" for u, m in SITEMAP) + "</urlset>\n")
     # Crawling stays allowed so search engines can see the noindex tag and drop any page they already indexed
     open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n" + (f"Sitemap: {SITE}/sitemap.xml\n" if LAUNCHED else ""))
     write_404()
