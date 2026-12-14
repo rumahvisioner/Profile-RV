@@ -806,6 +806,7 @@ def p_kakak(lang, src, alt):
 </div>
 <div>
 <form class="card" id="join" data-form="kakak" novalidate style="scroll-margin-top:100px">
+<div class="hp" aria-hidden="true"><label for="kv-web">Website</label><input id="kv-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <h2 id="kv-title" style="font-size:26px">{L("Join as Kakak Visioner", "Daftar jadi Kakak Visioner")}</h2>
 <p class="note" style="margin:-4px 0 14px">{L("Prefer a one-time gift?", "Ingin donasi sekali saja?")} <a href="#donate">{L("Use QRIS or bank transfer", "Pakai QRIS atau transfer")}</a></p><input type="hidden" name="child" value=""><p class="note picked" hidden style="margin:0 0 12px"></p><div class="opts" role="radiogroup" aria-labelledby="kv-title">{radios}</div>
 <div class="field"><label for="kv-name">{L("Full name", "Nama lengkap")}</label><input id="kv-name" name="name" autocomplete="name" required></div>
@@ -897,6 +898,7 @@ def p_contact(lang, src, alt):
 <section class="sec"><div class="wrap split" style="align-items:start">
 <div><h2>{L("Send us a message", "Kirim pesan")}</h2><p class="lead">{L("For partnerships, volunteering, media, donations or referring a child. The form opens a WhatsApp chat with our team.", "Untuk kemitraan, kerelawanan, media, donasi, atau merekomendasikan anak. Formulir akan membuka chat WhatsApp dengan tim kami.")}</p></div>
 <form class="card" id="contact-form" data-form="contact" novalidate>
+<div class="hp" aria-hidden="true"><label for="ct-web">Website</label><input id="ct-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="field"><label for="c-name">{L("Name or organization", "Nama atau lembaga")}</label><input id="c-name" name="name" autocomplete="name" required></div>
 <div class="field"><label for="c-phone">{L("WhatsApp or email (optional)", "WhatsApp atau email (opsional)")}</label><input id="c-phone" name="phone" autocomplete="tel"></div>
 <div class="field"><label for="c-topic">{L("Topic", "Topik")}</label><select id="c-topic" name="topic">{"".join("<option>" + t + "</option>" for t in topics)}</select></div>
