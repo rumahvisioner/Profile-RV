@@ -29,6 +29,8 @@ p{margin:0 0 1em}
 .center{text-align:center}
 .eyebrow{color:var(--red-t);font-weight:600;font-size:15px;margin:-6px 0 22px}
 .nw{white-space:nowrap}
+/* spam trap field: hidden from people, filled in by form bots */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:8px;z-index:99;background:#fff;padding:8px 12px}
 
 /* header */

@@ -109,9 +109,14 @@ const T = ID ? {
   kakak: d => `Hello Rumah Visioner, I would like to become a Kakak Visioner.\n\nName: ${d.name}\nWhatsApp: ${d.phone}\nCity: ${d.city || "-"}\nInterested in: ${d.type}${d.child ? "\nWould like to support: " + d.child : ""}\nMonthly contribution: ${d.amount || "to be discussed"}\n\nPlease share the next steps. Thank you.`,
   contact: d => `Hello Rumah Visioner, my name is ${d.name}.${d.phone ? "\nContact: " + d.phone : ""}\nTopic: ${d.topic}\n\n${d.message}`
 };
+const OPENED = Date.now();
+// A value starting with = + - @ would be read as a formula by Google Sheets; a leading ' keeps it plain text.
+// The phone number gets that ' from the Apps Script itself, so it is left as is here.
+const plain = (k, v) => (k !== "phone" && /^[=+\-@\t\r]/.test(v) ? "'" + v : v);
 const logToSheet = (form, data) => {
   if (!CFG.sheets) return;
-  const body = new URLSearchParams({ form, lang: CFG.lang, page: location.pathname, ...data });
+  const clean = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, plain(k, v)]));
+  const body = new URLSearchParams({ form, lang: CFG.lang, page: location.pathname, ...clean });
   try { if (!(navigator.sendBeacon && navigator.sendBeacon(CFG.sheets, body))) fetch(CFG.sheets, { method: "POST", mode: "no-cors", body, keepalive: true }); }
   catch (e) { /* logging must never block the WhatsApp step */ }
 };
@@ -120,7 +125,11 @@ $$("form[data-form]").forEach(form => form.addEventListener("submit", e => {
   const missing = $$("[required]", form).find(el => !el.value.trim());
   if (missing) { say(T.fill); missing.focus(); return; }
   const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()]));
-  logToSheet(form.dataset.form, data);
+  // Spam filter: bots fill the hidden "website" field or submit within seconds of the page opening.
+  // Such entries are not recorded in Google Sheets; people are never blocked from the WhatsApp step.
+  const bot = !!data.website || Date.now() - OPENED < 3000;
+  delete data.website;
+  if (!bot) logToSheet(form.dataset.form, data);
   const link = wa(T[form.dataset.form](data));
   const done = $(".sent", form); if (done) { done.hidden = false; $("a", done).href = link; }
   location.href = link;
