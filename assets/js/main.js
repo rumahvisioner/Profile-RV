@@ -131,6 +131,7 @@ $$("form[data-form]").forEach(form => form.addEventListener("submit", e => {
 document.querySelectorAll(".chips").forEach(g => g.addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
   const input = g.parentElement.querySelector("input[name=amount]");
+  if (!input) return; // the blog's category chips share the .chips class; they are handled by the blog filter above
   g.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false"));
   input.value = b.dataset.amt;
   if (!b.dataset.amt) input.focus();
@@ -159,4 +160,18 @@ document.querySelectorAll("[data-child]").forEach(a => a.addEventListener("click
     targets.forEach(t => io.observe(t));
   }
   addEventListener("scroll", upd, { passive: true }); upd();
+})();
+
+// Mobile WhatsApp button: hide while scrolling down so it does not cover text, show again on scroll up
+(() => {
+  const wa = document.querySelector(".wa-float"); if (!wa) return;
+  const mq = matchMedia("(max-width:760px)");
+  let last = scrollY, ticking = false;
+  const upd = () => {
+    const y = scrollY;
+    if (!mq.matches || y < 200 || y < last - 4) wa.classList.remove("off");
+    else if (y > last + 4) wa.classList.add("off");
+    last = y; ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
 })();

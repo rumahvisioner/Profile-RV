@@ -206,8 +206,7 @@ def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg", sche
 <meta property="og:locale" content="{"en_US" if lang == "en" else "id_ID"}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="{rel(src, "assets/img/favicon-32.png")}"><link rel="icon" type="image/png" sizes="48x48" href="{rel(src, "assets/img/favicon-48.png")}"><link rel="apple-touch-icon" href="{rel(src, "assets/img/apple-touch-icon.png")}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="{rel(src, "assets/fonts/inter-latin.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel(src, "assets/css/style.css")}">
 {analytics}
 {('<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace("</", "<\\/") + '</script>') if schema else ""}
@@ -223,7 +222,7 @@ def page(lang, key, src, alt_src, title, desc, body, og="rv-full-team.jpg", sche
 </body>
 </html>
 '''
-    html_doc = webp_srcs(html_doc, src)
+    html_doc = nobreak_hyphens(img_dims(webp_srcs(html_doc, src), src))
     p = os.path.join(OUT, src)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(html_doc)
@@ -268,6 +267,54 @@ def webp_srcs(doc, page_src):
         target = os.path.normpath(os.path.join(os.path.dirname(page_src), url)).replace(os.sep, "/")
         return f'src="{re.sub(r"[.](jpe?g|png)$", ".webp", url)}"' if target in WEBP else m.group(0)
     return re.sub(r'src="([^"]+[.](?:jpe?g|png))"', sub, doc)
+
+IMG_SIZE = {}  # output-relative image path -> (width, height)
+
+
+HEAD_RE = re.compile(r'(<(h[1-4])\b[^>]*>)(.*?)(</\2>)|(<p class=h>)(.*?)(</p>)', re.S)
+
+
+def nobreak_hyphens(doc):
+    """Keep hyphenated words in headings on one line (long-term, out-of-school):
+    wrap such words in a no-wrap span, in text only, never inside tags."""
+    def fix_text(t):
+        return re.sub(r"\w+(?:-\w+)+", lambda w: '<span class="nw">' + w.group(0) + "</span>", t)
+
+    def fix_inner(inner):
+        return "".join(part if part.startswith("<") else fix_text(part) for part in re.split(r"(<[^>]+>)", inner))
+
+    def rep(m):
+        if m.group(1):
+            return m.group(1) + fix_inner(m.group(3)) + m.group(4)
+        return m.group(5) + fix_inner(m.group(6)) + m.group(7)
+    return HEAD_RE.sub(rep, doc)
+
+
+def img_dims(doc, page_src):
+    """Give every <img> its real width/height so the browser reserves space before the photo loads (no layout jump)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return doc
+    def sub(m):
+        tag = m.group(0)
+        if re.search(r"\swidth=", tag):
+            return tag
+        url = re.search(r'\ssrc="([^"]+)"', tag)
+        if not url or re.match(r"(https?:|data:|//)", url.group(1)):
+            return tag
+        target = os.path.normpath(os.path.join(os.path.dirname(page_src), url.group(1))).replace(os.sep, "/")
+        if target not in IMG_SIZE:
+            try:
+                with Image.open(os.path.join(OUT, target)) as im:
+                    IMG_SIZE[target] = im.size
+            except Exception:
+                IMG_SIZE[target] = None
+        if not IMG_SIZE[target]:
+            return tag
+        w, h = IMG_SIZE[target]
+        return tag[:-1] + f' width="{w}" height="{h}">'
+    return re.sub(r"<img\b[^>]*>", sub, doc)
 
 # ------------------------------------------------------------------ building blocks
 FOC = {"kegiatan-board-games.jpg": "center 45%", "salman-itb.jpg": "center 68%", "lets-collaborate.jpg": "center 35%", "slide-tarisa.jpg": "center 30%", "aidah.jpg": "center 30%",
@@ -405,10 +452,8 @@ def p_home(lang, src, alt):
 <section class="sec" style="padding-bottom:0"><div class="wrap">
 <div class="banner" style="border-radius:20px;min-height:460px"><img src="{rel(src, "assets/img/rv-full-team.jpg")}" alt="{L("Rumah Visioner team and beneficiaries posing together outdoors", "Tim dan anak dampingan Rumah Visioner berfoto bersama")}" style="object-position:center 72%"><div class="in">
 <h1>{L("Empowering Out-of-School Youth to Reclaim Their Future", "Mendampingi Anak Putus Sekolah Meraih Kembali Masa Depannya")}</h1>
-<p>{L("Rumah Visioner is a social-educational organization committed to addressing educational inequality challenges faced by out-of-school youth in Indonesia. Through long-term, holistic support, we help drop out children return to education, rebuild their confidence, and pursue a dignified future.",
+<p style="margin:0">{L("Rumah Visioner is a social-educational organization committed to addressing educational inequality challenges faced by out-of-school youth in Indonesia. Through long-term, holistic support, we help drop out children return to education, rebuild their confidence, and pursue a dignified future.",
       "Rumah Visioner adalah organisasi sosial-pendidikan yang berkomitmen menjawab ketimpangan pendidikan yang dihadapi anak putus sekolah di Indonesia. Lewat pendampingan jangka panjang dan menyeluruh, kami membantu anak putus sekolah kembali belajar, membangun lagi rasa percaya dirinya, dan meraih masa depan yang bermartabat.")}</p>
-<p style="margin:0">{L("Rumah Visioner provides an integrated support system that enables out-of-school children to return to education, build resilience, and rebuild their future.",
-                         "Rumah Visioner menghadirkan sistem dukungan terpadu agar anak putus sekolah bisa kembali belajar, tumbuh tangguh, dan menata ulang masa depannya.")}</p>
 </div></div></div></section>
 
 <section class="sec"><div class="wrap">
@@ -427,7 +472,7 @@ def p_home(lang, src, alt):
 
 <section class="sec"><div class="wrap">
 <h2>{L("Our Journey - Milestones", "Perjalanan Kami")}</h2>
-<div class="grid g3 m-scroll" style="margin-top:28px">
+<div class="grid g3 m-tl" style="margin-top:28px">
 <div class="card"><span class="yr">2017</span><p>{L("Rumah Visioner began with activities as a learning initiative for drop out school children, initiated by a student association in Bogor.", "Rumah Visioner berawal dari kegiatan belajar untuk anak putus sekolah yang digagas sebuah organisasi mahasiswa di Bogor.")}</p></div>
 <div class="card"><span class="yr">2018</span><p>{L("The learning program expanded and led to the establishment of the Free Equivalency Program (Kejar Paket Gratis).", "Program belajar berkembang dan melahirkan Program Kesetaraan Gratis (Kejar Paket Gratis).")}</p></div>
 <div class="card"><span class="yr">2019</span><p>{L("The launch of the Visi Anak Indonesia Scholarship (BVAI) for formal education.", "Peluncuran Beasiswa Visi Anak Indonesia (BVAI) untuk pendidikan formal.")}</p></div>
@@ -824,7 +869,7 @@ def p_post(lang, src, alt, p):
         body=f'''<section class="sec" style="padding-top:32px"><div class="wrap">
 <article class="article"><p><a href="{rel(src, out_path(lang, "blog.html"))}">← {L("Back to Blog", "Kembali ke Blog")}</a></p>
 <span class="kat {cls}">{E(en if lang == "en" else idn)}</span>
-<h1 style="margin-top:14px;font-size:clamp(28px,4vw,42px)">{E(p["title"])}</h1>
+<h1 style="margin-top:14px;font-size:clamp(24px,4vw,42px)">{E(p["title"])}</h1>
 <p class="muted" style="font-size:15px">{E(p.get("author", ""))} · <time datetime="{E(p.get("date", ""))}">{fmt_date(p.get("date", ""), lang)}</time></p>
 {img}
 {md(p["body"])}
