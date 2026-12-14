@@ -1186,8 +1186,15 @@ def write_404():
     SITEMAP.pop()
     p = os.path.join(OUT, "404.html")
     doc = open(p, encoding="utf-8").read()
-    # GitHub Pages serves this file for any missing path, so resolve every relative link from the site root
-    doc = doc.replace("<head>\n", f'<head>\n<base href="{E(SITE)}/">\n' + ('<meta name="robots" content="noindex">\n' if LAUNCHED else ""), 1)
+    # This file is served for any missing path, so every relative link must resolve from the site root.
+    # The root differs by host (github.io/Profile-RV/ vs / on AI Studio or a custom domain), so it is set
+    # in the browser; the same file then works on every host and copies need no edit.
+    from urllib.parse import urlsplit
+    u = urlsplit(SITE)
+    base = ('<script>(function(){var b=document.createElement("base");'
+            f'b.href=location.hostname==={json.dumps(u.hostname)}?{json.dumps(u.path.rstrip("/") + "/")}:"/";'
+            'document.head.appendChild(b)})()</script>')
+    doc = doc.replace("<head>\n", "<head>\n" + base + "\n" + ('<meta name="robots" content="noindex">\n' if LAUNCHED else ""), 1)
     open(p, "w", encoding="utf-8").write(doc)
 
 
